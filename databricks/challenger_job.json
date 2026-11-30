@@ -21,7 +21,7 @@
       "spec": {
         "environment_version": "4",
         "dependencies": [
-          "STAGE_FIRST",
+          "/Volumes/workspace/cdm/raw/deploy/5f34d97/cdm-0.1.0-py3-none-any.whl",
           "torch==2.14.0",
           "torchvision==0.29.0",
           "mlflow==3.17.1"
@@ -42,11 +42,11 @@
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/retrain",
         "base_parameters": {
-          "code_version": "STAGE_FIRST",
-          "wheel": "STAGE_FIRST",
-          "wheel_sha256": "STAGE_FIRST",
-          "repo": "STAGE_FIRST",
-          "files_sha256": "STAGE_FIRST",
+          "code_version": "5f34d97",
+          "wheel": "/Volumes/workspace/cdm/raw/deploy/5f34d97/cdm-0.1.0-py3-none-any.whl",
+          "wheel_sha256": "ef30b2ffab046d0212d842a6c08196618546c8c308fb2489f5c980833a0d3de7",
+          "repo": "/Volumes/workspace/cdm/raw/deploy/5f34d97/repo",
+          "files_sha256": "{\"results/phase3/challenger/spec.json\": \"9944362d1daa1781b2198839230c2001676d09afc67fd2a529b7241a0d0b0a3b\", \"results/phase3/retrain/spec.json\": \"1d3d355f8f19f0c9417b3fd599eebb1232dc25fb8965d0cda841fb044787c49b\", \"results/phase3/serving/results.json\": \"81a5906e4d081312f4c17a70af2940af2691cb0ada1aaa86ff7e51eafd41609e\", \"results/phase3/serving/spec.json\": \"2154dc4367fefc6d2db66402b158af124ab7b784d9069c96740ee5b626a7c3ae\", \"results/phase2/triage/threshold.json\": \"af3685fe03eb5588c6f044a819e841b5437c9652edc2007eec05efd5021fa4ff\", \"databricks/notebooks/retrain.py\": \"a9a32843e8fbe790a5ab40f99e57cec8f411e76d787a2e22e7010e85fd4ad134\", \"databricks/notebooks/serving_bundle.py\": \"bf4de5619d7d21f2219df10e8fcd28a5749573e0d7045e8b9b3be58c6bcce633\", \"databricks/notebooks/register_model.py\": \"1e81f6c80bc6e5bd8319f185eeb83afe255428c0576762644a2a4ad127486a5c\"}",
           "models_file": "/Volumes/workspace/cdm/raw/results/phase2/overnight/v2/final_models.json",
           "out": "/Volumes/workspace/cdm/raw/results/phase3/challenger",
           "deadline_minutes": "45",
@@ -70,11 +70,11 @@
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/serving_bundle",
         "base_parameters": {
-          "code_version": "STAGE_FIRST",
-          "wheel": "STAGE_FIRST",
-          "wheel_sha256": "STAGE_FIRST",
-          "repo": "STAGE_FIRST",
-          "files_sha256": "STAGE_FIRST",
+          "code_version": "5f34d97",
+          "wheel": "/Volumes/workspace/cdm/raw/deploy/5f34d97/cdm-0.1.0-py3-none-any.whl",
+          "wheel_sha256": "ef30b2ffab046d0212d842a6c08196618546c8c308fb2489f5c980833a0d3de7",
+          "repo": "/Volumes/workspace/cdm/raw/deploy/5f34d97/repo",
+          "files_sha256": "{\"results/phase3/challenger/spec.json\": \"9944362d1daa1781b2198839230c2001676d09afc67fd2a529b7241a0d0b0a3b\", \"results/phase3/retrain/spec.json\": \"1d3d355f8f19f0c9417b3fd599eebb1232dc25fb8965d0cda841fb044787c49b\", \"results/phase3/serving/results.json\": \"81a5906e4d081312f4c17a70af2940af2691cb0ada1aaa86ff7e51eafd41609e\", \"results/phase3/serving/spec.json\": \"2154dc4367fefc6d2db66402b158af124ab7b784d9069c96740ee5b626a7c3ae\", \"results/phase2/triage/threshold.json\": \"af3685fe03eb5588c6f044a819e841b5437c9652edc2007eec05efd5021fa4ff\", \"databricks/notebooks/retrain.py\": \"a9a32843e8fbe790a5ab40f99e57cec8f411e76d787a2e22e7010e85fd4ad134\", \"databricks/notebooks/serving_bundle.py\": \"bf4de5619d7d21f2219df10e8fcd28a5749573e0d7045e8b9b3be58c6bcce633\", \"databricks/notebooks/register_model.py\": \"1e81f6c80bc6e5bd8319f185eeb83afe255428c0576762644a2a4ad127486a5c\"}",
           "models_file": "/Volumes/workspace/cdm/raw/results/phase3/challenger/challenger_models.json",
           "out": "/Volumes/workspace/cdm/raw/results/phase3/challenger/serving",
           "job_run_id": "{{job.run_id}}",
@@ -97,11 +97,11 @@
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/register_model",
         "base_parameters": {
-          "code_version": "STAGE_FIRST",
-          "wheel": "STAGE_FIRST",
-          "wheel_sha256": "STAGE_FIRST",
-          "repo": "STAGE_FIRST",
-          "files_sha256": "STAGE_FIRST",
+          "code_version": "5f34d97",
+          "wheel": "/Volumes/workspace/cdm/raw/deploy/5f34d97/cdm-0.1.0-py3-none-any.whl",
+          "wheel_sha256": "ef30b2ffab046d0212d842a6c08196618546c8c308fb2489f5c980833a0d3de7",
+          "repo": "/Volumes/workspace/cdm/raw/deploy/5f34d97/repo",
+          "files_sha256": "{\"results/phase3/challenger/spec.json\": \"9944362d1daa1781b2198839230c2001676d09afc67fd2a529b7241a0d0b0a3b\", \"results/phase3/retrain/spec.json\": \"1d3d355f8f19f0c9417b3fd599eebb1232dc25fb8965d0cda841fb044787c49b\", \"results/phase3/serving/results.json\": \"81a5906e4d081312f4c17a70af2940af2691cb0ada1aaa86ff7e51eafd41609e\", \"results/phase3/serving/spec.json\": \"2154dc4367fefc6d2db66402b158af124ab7b784d9069c96740ee5b626a7c3ae\", \"results/phase2/triage/threshold.json\": \"af3685fe03eb5588c6f044a819e841b5437c9652edc2007eec05efd5021fa4ff\", \"databricks/notebooks/retrain.py\": \"a9a32843e8fbe790a5ab40f99e57cec8f411e76d787a2e22e7010e85fd4ad134\", \"databricks/notebooks/serving_bundle.py\": \"bf4de5619d7d21f2219df10e8fcd28a5749573e0d7045e8b9b3be58c6bcce633\", \"databricks/notebooks/register_model.py\": \"1e81f6c80bc6e5bd8319f185eeb83afe255428c0576762644a2a4ad127486a5c\"}",
           "bundle": "/Volumes/workspace/cdm/raw/deploy/serving/challenger-item3",
           "out": "/Volumes/workspace/cdm/raw/results/phase3/challenger/registry",
           "job_run_id": "{{job.run_id}}",
