@@ -15,9 +15,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 BUNDLE_DIR=/
 # mirror, so every build of this file installs the same Debian package versions (the pip layers
 # are item 27). Release files are still signature-checked with the image's Debian keyring. Raise
 # both timestamps (existing imports, listed on snapshot.debian.org) and the base digest together,
-# then rebuild and re-run Trivy.
-ARG DEBIAN_SNAPSHOT=20261111T083534Z
-ARG DEBIAN_SECURITY_SNAPSHOT=20261111T085431Z
+# then rebuild and re-run Trivy. Raised 2026-11-30 for libzstd1 1.5.7+dfsg-1+deb13u1
+# (CVE-2026-124851, HIGH): both stamps are that package's first imports on snapshot.debian.org.
+ARG DEBIAN_SNAPSHOT=20261127T203736Z
+ARG DEBIAN_SECURITY_SNAPSHOT=20261124T215723Z
 RUN sed -i \
       -e "s|^URIs: http://deb.debian.org/debian-security$|URIs: https://snapshot.debian.org/archive/debian-security/${DEBIAN_SECURITY_SNAPSHOT}|" \
       -e "s|^URIs: http://deb.debian.org/debian$|URIs: https://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}|" \
