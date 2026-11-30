@@ -1168,6 +1168,12 @@ change only the owner can make (repository settings, accounts, consoles).
       stops if any apt source still points at `deb.debian.org`. A newer
       base alone was not enough: `python:3.11.18-slim` has the fixed apt but not the fixed
       zlib1g (read from its registry layers). Raise the timestamp and the base digest together.
+    - **2026-11-30:** the image scan failed on a new HIGH finding, CVE-2026-124851 in
+      `libzstd1` 1.5.7+dfsg-1, fixed in 1.5.7+dfsg-1+deb13u1 (seen on PR #166, a Databricks job
+      file change; `main` builds the same image). The snapshots are raised to that package's
+      first imports: `debian-security` 20261124T215723Z and `debian` 20261127T203736Z (from
+      snapshot.debian.org's `binfiles?fileinfo=1` record). The base digest is unchanged; the
+      PR's own Trivy run is the check. `.trivyignore` stays empty.
 40. [x] **`.gitignore` covers Section 3.1's secret and state files.**
     - **Done when:** `git check-ignore` matches `.env.local`, `x.pem`, `x.key`, `x.p12`,
       `secrets/a` and `.databrickscfg`, checked by a test.
