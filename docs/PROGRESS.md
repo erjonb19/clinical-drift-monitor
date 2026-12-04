@@ -24,6 +24,7 @@ dropped and int8 kept for later; item 8, the Gemini-written report counts.
 
 | Date | Item | What changed | How to check |
 | --- | --- | --- | --- |
+| 2026-12-04 | 49 | Demo walkthrough (three minutes, six scenes), owner step S20 to record it, and a one-page alert guide for a non-technical recipient | Read `docs/demos/walkthrough.md` and `docs/ALERT_GUIDE.md`; run scene 4 and scene 5's commands |
 | 2026-12-04 | 48 | README front page: the problem, one diagram, three numbers (the verdict with its run; two pending item 15's run) | Open the README on GitHub; follow each number's link |
 | 2026-12-04 | 3 | Champion vs challenger on Databricks (job run 166753628676131, one A10): the challenger gained 6.23 points on held-out Buenos Aires but lost 1.59 on client validation (limit 1.0), so it was not promoted; it is registered as v2 (`decision=rejected`) and the `champion` alias stays on v1 | Read `results/phase3/challenger/decision.json` (`promoted: false`) and `registry/lineage.json`; `pytest tests/test_challenger_job.py` |
 | 2026-12-04 | 18 | The monthly job runs the input contract before scoring; on Databricks (rehearsal run 231655495601542, months 2 to 10) each month carries the counts: 1 to 9 of 300 images quarantined as near-duplicates, no spike | Read `input_contract` in `results/phase3/rehearsal/month_02.json` to `month_10.json`; `pytest tests/test_contract.py` |

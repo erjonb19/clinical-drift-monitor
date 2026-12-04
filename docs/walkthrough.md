@@ -1,5 +1,7 @@
 # Project walkthrough: 3-minute script
 
+**Replaced (2026-12-04)** by [`docs/demos/walkthrough.md`](demos/walkthrough.md); kept for its history.
+
 For a screen recording of the repository on GitHub, about 3 minutes at a normal pace. Words to
 say are in quotes; what to show is in brackets. Every number is from a committed results file,
 named on screen when it appears. (The cohort demo has its own script:

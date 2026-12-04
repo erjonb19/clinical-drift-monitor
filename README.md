@@ -48,7 +48,7 @@ further down.
 | Does a medical vision-language model do better? | No: a BiomedCLIP linear probe trails the shipped model by 15 to 16 points on the clients' test split | `results/research/b_vlm/results.json` |
 
 **Start here:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (one page: what runs where, how it
-scales, where it breaks), [docs/walkthrough.md](docs/walkthrough.md) (a 3-minute tour) and the
+scales, where it breaks), [docs/demos/walkthrough.md](docs/demos/walkthrough.md) (a 3-minute demo) and the
 [one-command demo](#one-command-demo-docker-compose-up-backlog-item-21) (`docker compose up`).
 
 **Status (2026-11-25):** Phases 0 to 2 are done; research Phases A to E and G are built, and
@@ -1017,6 +1017,7 @@ Backlog items (docs/BACKLOG.md) whose "Done when" is met. One line each; how to 
 - [x] Item 3: champion vs challenger on the same images under a rule committed first: the challenger was not promoted (+6.23 held out, -1.59 on client validation against a -1.0 limit), registered as v2 and rejected ([decision](results/phase3/challenger/decision.json)).
 - [x] Item 18: an input contract for images in the API and the monthly job; the Databricks rehearsal's months carry the quarantine counts ([month 7](results/phase3/rehearsal/month_07.json)).
 - [x] Item 48: a front page for a hiring manager: the problem, one diagram, three numbers with evidence or "pending".
+- [x] Item 49: a three-minute demo script (recording is owner step S20) and a one-page alert guide for the person who gets the alert.
 - [x] Item 23: Claude Code permission rules (`.claude/settings.json`) deny secret reads, force pushes, pushes to `main` and curl or `gh api` writes; a guard against mistakes, not a security boundary (known gaps under item 23 in docs/BACKLOG.md).
 
 ## Reviewer feedback

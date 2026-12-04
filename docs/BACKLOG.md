@@ -1354,7 +1354,7 @@ Each item ends with one "why" question to the owner, which Claude does not answe
       its run ID; a number with no committed run reads "pending" and names the run that will
       produce it. No estimate appears as a result.
     - **Done 2026-12-04:** the README opens with the problem in two sentences, one diagram and three numbers; the champion vs challenger verdict links `results/phase3/challenger/decision.json` (run 166753628676131); time to detect and the false-alarm rate read pending, naming item 15's split run.
-49. [ ] **Demo and alert guide.** The owner reverses the 2026-12-03 decision to drop the demo
+49. [x] **Demo and alert guide.** The owner reverses the 2026-12-03 decision to drop the demo
     recording (2026-12-04). `docs/demos/walkthrough.md`: a three-minute script, scene by scene,
     with the exact commands and what the owner says in plain words; an owner step to record it.
     `docs/ALERT_GUIDE.md`: one page for a non-technical person who receives the alert.
@@ -1362,6 +1362,7 @@ Each item ends with one "why" question to the owner, which Claude does not answe
       with its exact command and plain words, and every command runs on `main`; an owner step in
       `docs/OWNER_STEPS.md` says how to record it; the alert guide fits one page and covers what
       is monitored, what an alert means, what to do, the limits and a short definitions list.
+    - **Done 2026-12-04:** `docs/demos/walkthrough.md` (six timed scenes, three minutes, exact commands and plain words), owner step S20 to record it, and `docs/ALERT_GUIDE.md` (one page: what is monitored, what an alert looks like and means, what to do, limits, words used). The demo's commands: `json.tool` and `pytest` run locally on 2026-12-04; the compose demo ran in CI run 44241541700 (not rerun locally).
 50. [ ] **Eval report.** `docs/EVAL_REPORT.md` from committed runs only: how the
     incident-report writer is scored (is every number grounded in the run's data), the pass
     rate, real failure examples, what was not evaluated, and the detector-quality results.
