@@ -216,8 +216,10 @@ def post_replay_counts(
 
 
 def combine_post_replay(parts: Sequence[Mapping[str, Any]], months: int) -> dict[str, Any]:
-    """The whole run's false-alarm rate from its slices; refuses gaps, overlaps or a slice of
-    another run (a missing part would otherwise give a rate over fewer months, silently)."""
+    """The whole run's false-alarm rate from its slices; refuses gaps, overlaps or a slice
+    with a different month count (a missing part would otherwise give a rate over fewer months,
+    silently). It cannot tell two runs with the same month count apart: the workflow passes it
+    one run's artifacts only."""
     spans = sorted((int(p["first"]), int(p["last"])) for p in parts)
     if any(int(p["months"]) != months for p in parts) or not spans or spans[0][0] != 0:
         raise ValueError(f"post-replay parts do not cover 0:{months}: {spans}")
