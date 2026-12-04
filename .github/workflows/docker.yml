@@ -29,7 +29,7 @@ jobs:
       # uv.lock records, hash-checked, from releases at least 7 days old. 0.13.4 or later: older
       # uv trusts a compromised root CA (GHSA-hq85-5cpj-mr62). The project's own build backend
       # (setuptools) is pinned by version, not hash: uv does not lock build dependencies.
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
         with:
           version: "0.13.7"
           checksum: "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
