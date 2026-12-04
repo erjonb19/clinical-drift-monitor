@@ -1018,6 +1018,7 @@ Backlog items (docs/BACKLOG.md) whose "Done when" is met. One line each; how to 
 - [x] Item 18: an input contract for images in the API and the monthly job; the Databricks rehearsal's months carry the quarantine counts ([month 7](results/phase3/rehearsal/month_07.json)).
 - [x] Item 48: a front page for a hiring manager: the problem, one diagram, three numbers with evidence or "pending".
 - [x] Item 49: a three-minute demo script (recording is owner step S20) and a one-page alert guide for the person who gets the alert.
+- [x] Item 50: an eval report from committed runs, with the unrun parts marked pending.
 - [x] Item 23: Claude Code permission rules (`.claude/settings.json`) deny secret reads, force pushes, pushes to `main` and curl or `gh api` writes; a guard against mistakes, not a security boundary (known gaps under item 23 in docs/BACKLOG.md).
 
 ## Reviewer feedback
