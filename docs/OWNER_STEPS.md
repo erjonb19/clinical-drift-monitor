@@ -21,7 +21,7 @@ logged in, as for earlier deploys.
   `disable_auto_optimization: true` on every task with a test (#174), and ask before redeploying
   each job, the live monthly job first. S15's evidence is attempt 0 only, shown by file times;
   months 11 to 28 are an unintended retry; no deletes. Items 4 and 5 are not ticked yet. #173
-  merges with its three nits fixed. The detector-quality run is not rerun as is: time a sample,
+  merges with its three nits fixed (open on 2026-12-04). The detector-quality run is not rerun as is: time a sample,
   estimate, split into parts, and show the estimate before starting. Item 2 keeps waiting for a
   promoted challenger (no rule change). Write the incident up (silent failures, 8D). Ignore
   `mlflow.db` (the owner deletes the local file).
