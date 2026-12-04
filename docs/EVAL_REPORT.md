@@ -61,17 +61,17 @@ images in an order we chose, not drift over time;
 
 | Months | Images | Alert rule (KS p < 0.01 and PSI >= 0.2) |
 | --- | --- | --- |
-| 1 to 4 | 300 from the training hospitals | no alert (PSI 0.020 to 0.032) |
+| 1 to 4 | 300 from the training hospitals | no alert (PSI 0.019 to 0.032) |
 | 5 and 6 | 240 training, 60 Buenos Aires | no alert (PSI 0.059, 0.093) |
-| 7 and 8 | 150 and 150 | warning only (PSI 0.140, 0.137) |
+| 7 and 8 | 150 training, 150 Buenos Aires | overall: warning only (PSI 0.140, 0.137); skin type II alerts, which detect the site, not skin type |
 | 9 | 300 Buenos Aires | alert (PSI 0.625) |
 | 10 to 12 | 300 PAD-UFES-20 smartphone photos | alert (PSI 3.11 to 4.01) |
 
 So it alerted on every fully shifted month and on none of the in-distribution ones. Twelve
 months cannot give a false-alarm rate.
 
-**On staged shifts** (time to detect, and the false-alarm rate over 2,400 months with no
-shift): **pending**. It needs backlog item 15's split run on GitHub Actions
+**On staged shifts** (time to detect, and the false-alarm rate over the unshifted months:
+months 1 to 3 of every sequence and all months of the no-shift control): **pending**. It needs backlog item 15's split run on GitHub Actions
 (`detector-quality.yml`, `mode=full`, PR #177), not started. Its plan is fixed in
 [`results/phase3/detector_quality/spec.json`](../results/phase3/detector_quality/spec.json).
 
