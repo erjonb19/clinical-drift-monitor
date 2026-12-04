@@ -781,6 +781,15 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       saying which is missing, until both exist.
     - **2026-11-24:** (1) is met: the champion bundle is a release asset (S1, 2026-11-18). (2)
       is owner step S17 in `docs/OWNER_STEPS.md`.
+    - **2026-12-04, the first run did not finish:** run 47272443156 (main at 6d94a48) fetched the
+      6,472 images (37 min) and scored them (69 min), then hit the job's 340-minute limit in the
+      simulate step; no artifact, no result. **Split (#177):** a timing run on a runner
+      (47355353912; made-up arrays of the real shapes, 5 samples, speed only) measured 8.02 s per
+      post-replay month and 0.0255 s per sequence: about 321 min for the 2,400 post-replay months
+      and 7 min for the 15,800 sequences, an estimate, not a result. The workflow now scores in
+      one job, then runs the cells and 4 slices of the post-replay months (about 80 min each by
+      that estimate) in parallel, each uploading its part, and combines them (exactly the
+      one-process result, tested). The full run waits for the owner's go.
 
 16. [ ] **Shadow scoring.** The challenger scores the same monthly images as the champion
     without serving them; both scores land in the audit table with the model version, and a
