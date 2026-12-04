@@ -1361,12 +1361,13 @@ Each item ends with one "why" question to the owner, which Claude does not answe
       with its exact command and plain words, and every command runs on `main`; an owner step in
       `docs/OWNER_STEPS.md` says how to record it; the alert guide fits one page and covers what
       is monitored, what an alert means, what to do, the limits and a short definitions list.
-50. [ ] **Eval report.** `docs/EVAL_REPORT.md` from committed runs only: how the
+50. [x] **Eval report.** `docs/EVAL_REPORT.md` from committed runs only: how the
     incident-report writer is scored (is every number grounded in the run's data), the pass
     rate, real failure examples, what was not evaluated, and the detector-quality results.
     - **Done when:** every number in the report links to a committed file and run; results that
       need a run not yet made (the Gemini eval, S18; the detector-quality run, item 15) read
       "pending" with the run named; the owner is told which.
+    - **Done 2026-12-04:** `docs/EVAL_REPORT.md`: how the incident-report writer is scored (groundedness, correctness, the 27 of 30 pass rule, outages kept apart), the template report's 19 of 19 grounded numbers, G5 extraction results with error types, the real replay's alerts, and what was not evaluated. Pending: the Gemini eval (S18) and detector quality (item 15).
 51. [ ] **The owner's hand-written piece (brief only; Claude writes no solution code).**
     `docs/briefs/incremental_load.md`: an incremental load with a watermark, a lookback window
     and a MERGE that handles one late-arriving row, on this project's tables, run locally on
