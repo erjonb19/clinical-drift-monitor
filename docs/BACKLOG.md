@@ -351,9 +351,9 @@ gets a **Blocked:** line with the reason.
      `results/phase3/challenger/registry/lineage.json`); the `champion` alias stays on v1
      (read back from Unity Catalog on 2026-12-04, `results/phase3/registry/readback_2026-12-04.json`,
      transcribed from the printed output). The verdict is the one the spec expected (not
-     promoted); the gains also equal the 2026-10-23 run's to every printed digit, which follows
-     from deterministic training on the same data and seeds (`results/phase2/gpu_check.json`:
-     `same_seed_identical_weights: true`), not from a reused file (new fields, run ID and
+     promoted); the gains also equal the 2026-10-23 run's to every printed digit, consistent
+     with deterministic training on the same data and seeds (`results/phase2/gpu_check.json`, a
+     synthetic same-seed check on older code: `same_seed_identical_weights: true`), not a reused file (new fields, run ID and
      weights hashes). This time the weights are kept (`challenger_models.json`). **Stale text in
      the record:** `decision.json`'s `next_step` says "champion kept; no registry change", but
      the job's `register` task did register v2; the text is hard-coded in
