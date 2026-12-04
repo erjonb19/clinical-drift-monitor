@@ -1,0 +1,183 @@
+{
+  "registered_model": {
+    "name": "workspace.cdm.skin_lesion_classifier",
+    "version": 2,
+    "alias": null,
+    "uri": "models:/workspace.cdm.skin_lesion_classifier/2",
+    "tags": {
+      "bundle_manifest_sha256": "ae07819eeb243dcc49055175277ce07f4548ef6d83a11425ca0c3d76d8045382",
+      "evaluated_in": "/Volumes/workspace/cdm/raw/results/phase3/challenger/serving/results.json",
+      "code_version": "5f34d97",
+      "model_gen": "v3",
+      "training_data": "the clients' training split plus the labelled Buenos Aires images the monthly job scored in replay months 5 to 9",
+      "decision_sha256": "8f8a076c192ce764f8a035c80886a8323773fdf77cd86c5b1ffeab09539ff97d",
+      "decision": "rejected",
+      "serving_bundle_sha256": "ae07819eeb243dcc49055175277ce07f4548ef6d83a11425ca0c3d76d8045382"
+    },
+    "mlflow_run": "4b97eb8de20741dd91b3338bf10b69ce",
+    "training_input": "workspace.cdm.silver_images (clients' training split)",
+    "bundle_manifest_sha256": "ae07819eeb243dcc49055175277ce07f4548ef6d83a11425ca0c3d76d8045382"
+  },
+  "table_lineage_edges": [
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.gate_results"
+    },
+    {
+      "source": "workspace.cdm.silver_images",
+      "target": "workspace.cdm.gold_drift_baseline"
+    },
+    {
+      "source": "workspace.cdm.gold_drift_baseline",
+      "target": "workspace.cdm.gold_drift_monthly"
+    },
+    {
+      "source": "workspace.cdm.gold_prediction_audit",
+      "target": "workspace.cdm.gold_drift_monthly"
+    },
+    {
+      "source": "system.billing.list_prices",
+      "target": "workspace.cdm.gold_job_costs"
+    },
+    {
+      "source": "system.billing.usage",
+      "target": "workspace.cdm.gold_job_costs"
+    },
+    {
+      "source": "system.lakeflow.job_run_timeline",
+      "target": "workspace.cdm.gold_job_costs"
+    },
+    {
+      "source": "system.lakeflow.jobs",
+      "target": "workspace.cdm.gold_job_costs"
+    },
+    {
+      "source": "workspace.cdm.silver_images",
+      "target": "workspace.cdm.gold_prediction_audit"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_cdm_source"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_cdm_source"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_concept"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_concept"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_condition_occurrence"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_condition_occurrence"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_gate_results"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_gate_results"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_image_occurrence"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_image_occurrence"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_observation_period"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_observation_period"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_person"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_person"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_procedure_occurrence"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_procedure_occurrence"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.omop_profile"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.omop_profile"
+    },
+    {
+      "source": "workspace.cdm.silver_images",
+      "target": "workspace.cdm.rehearsal_drift_baseline"
+    },
+    {
+      "source": "workspace.cdm.rehearsal_drift_baseline",
+      "target": "workspace.cdm.rehearsal_drift_monthly"
+    },
+    {
+      "source": "workspace.cdm.rehearsal_prediction_audit",
+      "target": "workspace.cdm.rehearsal_drift_monthly"
+    },
+    {
+      "source": "workspace.cdm.silver_images",
+      "target": "workspace.cdm.rehearsal_prediction_audit"
+    },
+    {
+      "source": "workspace.cdm.bronze_images",
+      "target": "workspace.cdm.silver_decoded"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.silver_images"
+    },
+    {
+      "source": "workspace.cdm.silver_metadata",
+      "target": "workspace.cdm.silver_images"
+    },
+    {
+      "source": "workspace.cdm.silver_images",
+      "target": "workspace.cdm.silver_images_v1_snapshot"
+    },
+    {
+      "source": "workspace.cdm.bronze_images",
+      "target": "workspace.cdm.silver_metadata"
+    },
+    {
+      "source": "workspace.cdm.bronze_manifest",
+      "target": "workspace.cdm.silver_metadata"
+    },
+    {
+      "source": "workspace.cdm.bronze_metadata",
+      "target": "workspace.cdm.silver_metadata"
+    },
+    {
+      "source": "workspace.cdm.silver_decoded",
+      "target": "workspace.cdm.silver_quarantine"
+    }
+  ],
+  "read_from": "system.access.table_lineage",
+  "code_version": "5f34d97",
+  "ran_on": "Databricks serverless CPU, job run 166753628676131",
+  "completed_utc": "2026-12-04T05:17:28+00:00"
+}

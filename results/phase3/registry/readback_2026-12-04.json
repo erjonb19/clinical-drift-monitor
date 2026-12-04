@@ -1,0 +1,15 @@
+{
+  "what": "Unity Catalog read-back of workspace.cdm.skin_lesion_classifier after owner step S16, read by Claude from the owner's laptop on 2026-12-04 with MlflowClient(registry_uri='databricks-uc'): get_model_version for versions 1 and 2 and get_model_version_by_alias('champion'). Transcribed from the printed output; not a file written by Databricks.",
+  "challenger_job": {"name": "cdm-item3-challenger", "job_id": "958306547283641", "run_id": "166753628676131"},
+  "tag_command": "scripts/move_champion.py --tag 1 model_gen v2 --apply (printed: tag v1 model_gen=v2)",
+  "printed": [
+    "1 {'model_gen': 'v2', 'decision': None} ['champion']",
+    "2 {'model_gen': 'v3', 'decision': 'rejected'} []",
+    "champion -> 1"
+  ],
+  "versions": {
+    "1": {"model_gen": "v2", "aliases": ["champion"]},
+    "2": {"model_gen": "v3", "decision": "rejected", "aliases": []}
+  },
+  "champion": 1
+}
