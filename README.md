@@ -2,12 +2,36 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23600425.svg)](https://doi.org/10.5281/zenodo.23600425)
 
-**Reviewing for a role?** [docs/FOR_REVIEWERS.md](docs/FOR_REVIEWERS.md) maps the duties of clinical
-research informatics and AI engineering roles to the file, PR and result that show each one, with a 2-minute tour.
+**The problem.** A skin-lesion classifier that is accurate at the hospitals it learned from gets
+worse at a new hospital, and nobody finds out until the diagnoses come back months later. This
+repo watches each month's images for that shift before any label arrives, raises an alert a
+person acts on, and lets a retrained model replace the current one only if it wins under a rule
+written down before the run.
 
-A skin lesion classifier trained across hospitals, with an out-of-distribution (drift) score
-tested on real new hospitals. Built on Databricks Free Edition at zero cost. A personal
-portfolio project and research prototype: **not for clinical use**.
+```mermaid
+flowchart LR
+  ISIC[Public ISIC images] --> LAKE[(Databricks Delta<br/>bronze, silver, gold)]
+  LAKE --> TRAIN[Training on serverless GPU]
+  TRAIN --> REG[Unity Catalog registry<br/>alias champion]
+  REG --> MONTH[Monthly job: input checks,<br/>scoring, drift test, targets]
+  MONTH -->|alert| HUMAN[A person: runbook,<br/>report review queue]
+  MONTH --> CHAL[Challenger retrained<br/>scored on the same images]
+  CHAL -->|promoted only if it wins<br/>and the owner approves| REG
+```
+
+The monthly job's input checks and alert path have run on Databricks in its rehearsal copy
+([run 231655495601542](results/phase3/rehearsal/run_s15.json), 2026-12-04, pending merge of #175);
+the scheduled job runs an older copy until it is redeployed.
+
+| The three numbers | Result | Evidence (committed file, run) |
+| --- | --- | --- |
+| Time to detect drift (staged image shifts) | **pending** | item 15's split run on GitHub Actions (`detector-quality.yml`, `mode=full`, #177), not started |
+| False-alarm rate (months with no shift) | **pending** | the same run |
+| Champion vs challenger | **Not promoted:** +6.23 points at the held-out hospital, -1.59 on the original hospitals (limit -1.0) | [`results/phase3/challenger/decision.json`](results/phase3/challenger/decision.json), Databricks job run 166753628676131 |
+
+Built on Databricks Free Edition at $0. A portfolio project and research prototype, **not for
+clinical use**. Reviewing for a role? [docs/FOR_REVIEWERS.md](docs/FOR_REVIEWERS.md) maps each
+duty to the file that shows it.
 
 ## Results at a glance
 
