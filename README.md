@@ -20,7 +20,7 @@ flowchart LR
 ```
 
 The monthly job's input checks and alert path have run on Databricks in its rehearsal copy
-([run 231655495601542](results/phase3/rehearsal/run_s15.json), 2026-12-04, pending merge of #175);
+([run 231655495601542](results/phase3/rehearsal/run_s15.json), 2026-12-04);
 the scheduled job runs an older copy until it is redeployed.
 
 | The three numbers | Result | Evidence (committed file, run) |
