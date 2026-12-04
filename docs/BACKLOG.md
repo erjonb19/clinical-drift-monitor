@@ -33,6 +33,7 @@ gets a **Blocked:** line with the reason.
 9. **Item 19** (least-privilege access) when the owner has made the accounts and decisions.
    Item 12 (a live endpoint) was dropped and item 20 is on hold (owner, 2026-12-03).
 10. **Item 21** (showcase) last.
+11. **Items 48 to 52** (Showcase, owner, 2026-12-04), in that order.
 
 **Rules for items 11 to 21 (owner, 2026-11-08):**
 - **(ask)** before: a GPU run, a new account or hosted service, anything that could bill,
@@ -1280,6 +1281,50 @@ change only the owner can make (repository settings, accounts, consoles).
       `main`. The live page was not checked from the cloud session (its network proxy refuses
       the demo's host); how to check it is in `docs/PROGRESS.md`.
 
+## Showcase (owner, 2026-12-04)
+
+Goal (owner): the repo helps the owner get a data engineering, AI engineering or forward deployed
+engineering job. A hiring manager understands it in two minutes, and the owner can explain every
+part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04.
+Each item ends with one "why" question to the owner, which Claude does not answer.
+
+48. [ ] **README front page.** The top of the README, about 40 lines: the problem in two
+    sentences, one diagram of the system, and three numbers: time to detect drift, the
+    false-alarm rate, and the champion vs challenger verdict.
+    - **Done when:** the top of `README.md` (about 40 lines) has the two-sentence problem, one
+      diagram and the three numbers; every number links to a committed evidence file and names
+      its run ID; a number with no committed run reads "pending" and names the run that will
+      produce it. No estimate appears as a result.
+49. [ ] **Demo and alert guide.** The owner reverses the 2026-12-03 decision to drop the demo
+    recording (2026-12-04). `docs/demos/walkthrough.md`: a three-minute script, scene by scene,
+    with the exact commands and what the owner says in plain words; an owner step to record it.
+    `docs/ALERT_GUIDE.md`: one page for a non-technical person who receives the alert.
+    - **Done when:** the walkthrough has timed scenes adding up to about three minutes, each
+      with its exact command and plain words, and every command runs on `main`; an owner step in
+      `docs/OWNER_STEPS.md` says how to record it; the alert guide fits one page and covers what
+      is monitored, what an alert means, what to do, the limits and a short definitions list.
+50. [ ] **Eval report.** `docs/EVAL_REPORT.md` from committed runs only: how the
+    incident-report writer is scored (is every number grounded in the run's data), the pass
+    rate, real failure examples, what was not evaluated, and the detector-quality results.
+    - **Done when:** every number in the report links to a committed file and run; results that
+      need a run not yet made (the Gemini eval, S18; the detector-quality run, item 15) read
+      "pending" with the run named; the owner is told which.
+51. [ ] **The owner's hand-written piece (brief only; Claude writes no solution code).**
+    `docs/briefs/incremental_load.md`: an incremental load with a watermark, a lookback window
+    and a MERGE that handles one late-arriving row, on this project's tables, run locally on
+    DuckDB with synthetic rows first; every table in the project with its columns and current
+    key, with the grain sentence left blank for the owner.
+    - **Done when:** the brief states the goal, the tables involved, a "done when" that is a test
+      the owner can run, and hints with no solution; the table list covers every table with its
+      columns and key and a blank grain line each. When the owner sends code and grain
+      sentences, Claude reviews them with "why" questions and does not fix the code.
+52. [ ] **Briefing facts.** `docs/briefing_facts.md`: for six beats (the problem, the approach,
+    the alternative rejected, how the owner would know they were wrong, where the human sits,
+    what is still open), the facts with file pointers; then ten "explain it" questions with
+    pointers and no answers. The owner writes and says the spoken version.
+    - **Done when:** each beat's facts point to committed files, and the ten questions have
+      pointers and no answers.
+
 ## Later (kept, not started)
 
 - Abstain and risk-coverage analysis (referral workload vs accuracy and melanoma sensitivity).
@@ -1303,8 +1348,11 @@ change only the owner can make (repository settings, accounts, consoles).
   - *Already built, so not listed:* the change-control plan (PCCP), the CHAI-aligned model card
     and the technical report (`docs/report/report.tex`).
 
-- From PLAN.md, kept as later (owner, 2026-12-03): Phase 6 (CMS readmission drift), Phase 3's
-  CPU batch-level drift, and `diagnosis_confirm_type` in bronze and silver.
+- From PLAN.md, kept as later (owner, 2026-12-03; confirmed 2026-12-04): Phase 6 (CMS
+  readmission drift), Phase 3's CPU batch-level drift, and `diagnosis_confirm_type` in bronze
+  and silver.
+- The cohort link to governed-clinical-agent (owner, 2026-12-04), as its thinnest slice:
+  `cohort_count` with three saved definitions and no `cohort_propose`.
 
 ## Open from PLAN.md, not placed (owner to decide)
 

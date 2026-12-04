@@ -7,23 +7,16 @@ Nothing goes here until the item's "Done when" is met.
 
 Blocked items and decisions waiting on the owner, newest first. Each has a recommendation.
 
-- **Phase F (2026-11-25): have you reviewed `docs/cohort_contract.md`, and does
-  governed-clinical-agent's plan note the item?** Those are its Done when; only your 2026-10-22
-  approval of the routing is recorded. Recommendation: read the contract (it is short), say
-  "reviewed" in chat, and add one line to the agent repo's plan; Claude then ticks F.
-- **Item 18 (2026-11-25): the monthly job now runs the input contract, but no Databricks run
-  has carried the counts, which the Done when needs.** Only a month that scores images can carry
-  them, and after month 12 only the rehearsal scores. Recommendation: before S15, restage the
-  rehearsal notebook from `main` (S11 step 2's command) so its months 2 to 10 carry the counts;
-  Claude then fills the rehearsal job file, and S15 runs as written.
-- **Item 13 (2026-11-25): ticked on its Done when (numbers and a measured bottleneck). Do the
-  ONNX and int8 runs in its description still matter?** Recommendation: drop ONNX (it failed
-  parity, so its speed would describe a different model) and keep int8 as a follow-up once
-  S17's validation IDs exist, since it needs a validation accuracy check.
+- **S15 (2026-12-04): did the rehearsal's failure email arrive, how many (the task ran three
+  times; silent failure #17), and what was the subject line?** Items 4 and 5 need the alert to
+  reach you. Recommendation: check the inbox for 4 December around 05:25 to 05:34 UTC.
+- **Item 15 (2026-12-04): start the split detector-quality run (#177)?** About 3.3 hours of
+  free GitHub-hosted runners by the timing run's estimate. Recommendation: yes, once #177 is
+  merged.
 
-- **Item 8 (2026-11-25): does a report from the template writer count as "report written" for
-  the Done when, or must it be the Gemini one?** Recommendation: the Gemini one, since PLAN.md
-  Phase 4 says the LLM writes it; keep the template report as the grounded baseline.
+Answered on 2026-12-03 and 04 (recorded in `docs/OWNER_STEPS.md` and the backlog items): Phase F
+reviewed; item 18 restaged and done; item 13, ONNX dropped and int8 kept for later; item 8, the
+Gemini-written report counts.
 
 | Date | Item | What changed | How to check |
 | --- | --- | --- | --- |
