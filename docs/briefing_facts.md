@@ -45,7 +45,7 @@ from the committed files named; if a file changes, the file wins.
 - Specifications are committed before each evaluation runs, and test looks are locked against
   a second run (`docs/EVAL_PLAN.md`; `results/**/spec.json`).
 - Every bug that reported success while wrong is written down with the check that now catches it
-  (`docs/silent-failures.md`, 17 entries by 2026-12-04 once #176 merges).
+  (`docs/silent-failures.md`, 17 entries by 2026-12-04).
 - A result that looks too good or too bad stops the work: the ECE 570 notebook's 4.1% AUROC was
   investigated, not reported (`docs/silent-failures.md` #2).
 - Splits are by lesion, and a test enforces it (`tests/test_splits.py`); patients across splits
@@ -56,7 +56,7 @@ from the committed files named; if a file changes, the file wins.
 ## 5. Where the human sits
 
 - An alert fails the job on purpose, and Databricks emails the owner (`README.md`, "How an alert
-  reaches the owner"; `docs/ALERT_GUIDE.md` once item 49 merges).
+  reaches the owner"; `docs/ALERT_GUIDE.md`, item 49).
 - The runbook says what a person checks and holds (`docs/runbook.md`, D3 containment).
 - Incident reports wait in a review queue until a person approves them
   (`results/phase4/review_queue/`, owner step S19).
@@ -70,7 +70,7 @@ from the committed files named; if a file changes, the file wins.
 - No LLM has written an incident report or run the eval (owner step S18).
 - The API is built and scanned but not deployed (`docs/BUILT_VS_PLANNED.md`).
 - The monthly job is not idempotent across retries; the guard is proposed, not built
-  (`docs/incidents/2026-12-04-serverless-retries.md` once #176 merges).
+  (`docs/incidents/2026-12-04-serverless-retries.md`).
 - Every month so far is a replay of real images in an order chosen by us, not live drift.
 
 ## Ten "explain it" questions

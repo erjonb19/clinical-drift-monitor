@@ -1376,12 +1376,13 @@ Each item ends with one "why" question to the owner, which Claude does not answe
       the owner can run, and hints with no solution; the table list covers every table with its
       columns and key and a blank grain line each. When the owner sends code and grain
       sentences, Claude reviews them with "why" questions and does not fix the code.
-52. [ ] **Briefing facts.** `docs/briefing_facts.md`: for six beats (the problem, the approach,
+52. [x] **Briefing facts.** `docs/briefing_facts.md`: for six beats (the problem, the approach,
     the alternative rejected, how the owner would know they were wrong, where the human sits,
     what is still open), the facts with file pointers; then ten "explain it" questions with
     pointers and no answers. The owner writes and says the spoken version.
     - **Done when:** each beat's facts point to committed files, and the ten questions have
       pointers and no answers.
+    - **Done 2026-12-04:** `docs/briefing_facts.md`: six beats (the problem, the approach, the alternative rejected, how I'd know I was wrong, where the human sits, what is still open), each fact with its file; ten explain-it questions with pointers and no answers.
 
 ## Later (kept, not started)
 
