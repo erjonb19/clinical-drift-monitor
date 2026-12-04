@@ -111,6 +111,15 @@ Known limits:
   limit; `results/phase3/challenger/decision.json`); registered as v2, `decision=rejected`.
   Items 2 (rollback drill) and 17 (start by a drift alert) stay open: see `docs/BACKLOG.md`.
 
+### Backlog item 18: input contract (built 2026-11-09; first Databricks run 2026-12-04)
+
+- `cdm.contract`: enforced checks (format, resolution, aspect ratio, near-duplicates) quarantine
+  with a reason; blur and exposure only flag (uncalibrated). In the API (422, a `quarantined`
+  count, `input_flags`) and in the monthly notebook (quarantined images are not scored; counts go
+  in the month's row; a spike alerts). Run on Databricks in the rehearsal (S15, run
+  231655495601542): months 2 to 10 quarantined 1 to 9 of 300 images each, all near-duplicates,
+  no spike (`results/phase3/rehearsal/month_02.json` to `month_10.json`).
+
 ### Research Phase A: OMOP tables (built 2026-10-21)
 
 - `config/omop_concepts.csv`: 107 source values mapped to 67 OMOP concepts, each checked
@@ -379,21 +388,16 @@ Built and checked by tests in CI; what each item does is in `docs/BACKLOG.md` (i
 - `cdm.slo`, `config/slo.json`, `scripts/slo_report.py`: three targets (melanoma referral
   sensitivity over a pooled window with a Wilson interval, delayed balanced accuracy, abstain
   share) and the alert path (a failed run with an "ALERT" message, which Databricks emails).
-  Wired into `databricks/notebooks/monthly_drift.py`; not deployed, so no alert has been sent.
-  Checked on the committed replay months only. Targets accepted by the owner (2026-11-09),
-  provisional until the backfill below has run.
+  Wired into `databricks/notebooks/monthly_drift.py`. First raised on Databricks in the rehearsal
+  (S15, 2026-12-04, `results/phase3/rehearsal/run_s15.json`); the real monthly job has sent none.
+  Checked on the committed replay months, and on Databricks in the rehearsal's months 2 to 10
+  (S15, 2026-12-04), which judged melanoma referral sensitivity from live referral counts: met in
+  months 4 to 8, broken in 9 and 10. Targets accepted by the owner (2026-11-09), provisional until
+  the backfill below has run.
 - `cdm.backfill`, `databricks/notebooks/melanoma_backfill.py` and its job: the melanoma
   referral count of replay months 1 to 12, rebuilt from the audit table and checked against the
   committed months. Written and tested on synthetic data; not run (the owner runs it with the
-  redeploy), so the melanoma target still reads "insufficient data".
-
-### Backlog item 18: input contract (2026-11-09)
-
-- `cdm.contract`: enforced checks (format, resolution, aspect ratio, near-duplicates) quarantine
-  with a reason; blur and exposure only flag (uncalibrated). In the API (422, a `quarantined`
-  count, `input_flags`); in the monthly notebook since 2026-11-25 (quarantined images are not
-  scored; counts go in the month's row; a spike alerts), not yet run on Databricks. Tested on
-  synthetic images only.
+  redeploy), so the replay months' melanoma target still reads "insufficient data".
 
 ### Phase 4: eval scenarios (2026-11-03)
 

@@ -1,0 +1,81 @@
+{
+  "month": 5,
+  "run_utc": "2026-12-04T05:20:07+00:00",
+  "job_run": "231655495601542",
+  "code_version": "a6900f8",
+  "bundle_version": "v2-ensemble-cpu-d7191f4",
+  "live": {
+    "count": 581002,
+    "new_since_last_run": 0
+  },
+  "sizes": {
+    "baseline_images": 3210,
+    "pool_client_test": 3262,
+    "pool_buenos_aires": 1616,
+    "pool_pad_ufes": 2298
+  },
+  "rehearsal": "backlog item 1's scheduled rehearsal: separate tables and folder",
+  "delayed_accuracy_of_month": {
+    "month": 4,
+    "labelled": 297,
+    "melanoma_images": 47,
+    "balanced_accuracy": 0.6612389738892439,
+    "melanoma_correct": 34,
+    "melanoma_referred": 46
+  },
+  "input_contract": {
+    "images": 300,
+    "quarantined": 9,
+    "by_reason": {
+      "duplicate": 9
+    },
+    "flagged": {
+      "blur": 92,
+      "exposure": 31
+    },
+    "quarantine_share": 0.03,
+    "spike": false,
+    "scored": 291
+  },
+  "by_source": {
+    "client_test": 231,
+    "buenos_aires": 60,
+    "pad_ufes": 0
+  },
+  "drift": {
+    "images": 291,
+    "ks_statistic": 0.05868901949449208,
+    "ks_p": 0.3040987022544425,
+    "psi": 0.06391971331723847,
+    "alert": false,
+    "warning": false
+  },
+  "by_skin_type": {
+    "I": {
+      "images": 2,
+      "alert": false,
+      "note": "counts only (under 100 images or not recorded)"
+    },
+    "II": {
+      "images": 38,
+      "alert": false,
+      "note": "counts only (under 100 images or not recorded)"
+    },
+    "III": {
+      "images": 11,
+      "alert": false,
+      "note": "counts only (under 100 images or not recorded)"
+    },
+    "IV": {
+      "images": 3,
+      "alert": false,
+      "note": "counts only (under 100 images or not recorded)"
+    },
+    "not recorded": {
+      "images": 237,
+      "alert": false,
+      "note": "counts only (under 100 images or not recorded)"
+    }
+  },
+  "abstain_share": 0.08934707903780069
+}

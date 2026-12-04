@@ -9,6 +9,7 @@
   "tasks": [
     {
       "task_key": "ingest",
+      "disable_auto_optimization": true,
       "environment_key": "core",
       "python_wheel_task": {
         "package_name": "cdm",
@@ -18,11 +19,13 @@
     },
     {
       "task_key": "pipeline",
+      "disable_auto_optimization": true,
       "depends_on": [{"task_key": "ingest"}],
       "pipeline_task": {"pipeline_id": "{{PIPELINE_ID}}"}
     },
     {
       "task_key": "gold",
+      "disable_auto_optimization": true,
       "depends_on": [{"task_key": "pipeline"}],
       "environment_key": "torch",
       "python_wheel_task": {
