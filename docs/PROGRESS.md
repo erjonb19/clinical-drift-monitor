@@ -24,6 +24,7 @@ dropped and int8 kept for later; item 8, the Gemini-written report counts.
 
 | Date | Item | What changed | How to check |
 | --- | --- | --- | --- |
+| 2026-12-04 | 51 | Brief for the owner's hand-written incremental load; every table listed with its key and a blank grain line | Read `docs/briefs/incremental_load.md` |
 | 2026-12-04 | 50 | Eval report from committed runs only; the Gemini eval (S18) and detector quality (item 15) read pending | Read `docs/EVAL_REPORT.md`; follow each link |
 | 2026-12-04 | 49 | Demo walkthrough (three minutes, six scenes), owner step S20 to record it, and a one-page alert guide for a non-technical recipient | Read `docs/demos/walkthrough.md` and `docs/ALERT_GUIDE.md`; run scene 4 and scene 5's commands |
 | 2026-12-04 | 48 | README front page: the problem, one diagram, three numbers (the verdict with its run; two pending item 15's run) | Open the README on GitHub; follow each number's link |
