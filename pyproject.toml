@@ -45,6 +45,7 @@ demo = [
 # offline check with open_clip 3.3.0 (a 2-layer random-init BERT text tower with BiomedCLIP's
 # pooler, projection and context length, and a toy vocabulary) loads a 4.57.6 state dict
 # strictly under 5.10.1 with identical tokens and embeddings; the real weights are untested.
+# Bumped to 5.10.4 by Dependabot (#169, 2026-12-03); the offline check was not rerun on 5.10.4.
 vlm = [
     "open_clip_torch==3.3.0",
     "transformers==5.10.4",
