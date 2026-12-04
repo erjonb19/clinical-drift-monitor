@@ -30,8 +30,8 @@ gets a **Blocked:** line with the reason.
 7. **Item 7**, then **items 15, 17, 16, 14** (detector quality, an automated retraining
    pipeline, shadow scoring, batch scoring at scale).
 8. **Item 8** (PR #50's thresholds approved by the owner 2026-11-24), then **items 9 and 10**.
-9. **Item 12** (a live endpoint) and **item 19** (least-privilege access) when the owner has
-   made their accounts and decisions; **item 20** after the governed clinical agent's item 22.
+9. **Item 19** (least-privilege access) when the owner has made the accounts and decisions.
+   Item 12 (a live endpoint) was dropped and item 20 is on hold (owner, 2026-12-03).
 10. **Item 21** (showcase) last.
 
 **Rules for items 11 to 21 (owner, 2026-11-08):**
@@ -279,6 +279,7 @@ gets a **Blocked:** line with the reason.
      the newer one and back" cannot be shown with it. **For the owner:** keep waiting for a
      promoted challenger, or accept the rollback drill on a rejected version (a rule change,
      not made here).
+   - **Owner decision, 2026-12-03:** wait for the S16 challenger run's result before choosing.
 
 3. [ ] **Champion vs challenger.** The current model (v1) is the champion and v2 is the
    challenger. Score both on the same data, compare them, and promote the challenger only if it
@@ -471,6 +472,14 @@ gets a **Blocked:** line with the reason.
      model loaded with MLflow in a notebook is not checked against the docs. **For the owner:**
      wire the registry load into the post-replay scoring when that is built, or into the
      rehearsal now (its audit rows are a rehearsal's, not the real table's).
+   - **Owner decision, 2026-12-03:** wire it into the rehearsal before S15 if it fits in the
+     restage. **Not wired (Claude, 2026-12-03):** it did not fit. It changes the notebook's model
+     load (download the `@champion` version's artifacts with MLflow, check the bundle's manifest
+     SHA-256, keep the baseline keyed by bundle version) and adds MLflow to the rehearsal's
+     environment, a change that can only be tried on Databricks, so S15's one run, which is the
+     live evidence for items 4, 5 and 18, would also be its first test. And whether Unity
+     Catalog records a model-to-table edge for a model loaded this way is still not checked
+     against the docs. Left for the post-replay scoring wiring.
 
 8. [ ] **8D incident reports as postmortems:** run one real drift incident end to end and write
    it up.
@@ -514,6 +523,8 @@ gets a **Blocked:** line with the reason.
      matching the rules, awaiting the owner's review. **Not done:** the Done when needs the
      owner's review in the queue and the runbook's containment checks (S19), and PLAN.md's
      Phase 4 needs the Gemini eval run and report (S18: a key and the environment).
+   - **Owner decision, 2026-12-03:** the Gemini-written report (`month_09_gemini.json`, after
+     S18) counts as the item's report once it is reviewed in the queue (S19).
 
 9. [x] **Model card and change-control plan:** a CHAI-format applied model card, and a one-page
    change-control plan mapped to FDA's Predetermined Change Control Plan guidance.
@@ -653,6 +664,7 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
     CPU only, limits to check), and the ONNX export on a small free host such as Render
     (512 MB; the ONNX model's memory measured first). Write the choice under this item; the
     owner creates any account.
+    - **Dropped (owner, 2026-12-03):** no live endpoint. The item stays unticked as a record.
     - **Done when:** a public URL answers `/health` and a scoring request, the README says
       where it runs and its limits (cold starts, quotas), and every request is logged.
     - **Today:** the API runs only in the CI smoke test and locally.
@@ -701,6 +713,8 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       when):** the ONNX numbers (the export failed parity in Phase 3, so it is not a servable
       model) and int8 quantization (its accuracy check needs the validation images; the IDs come
       with owner step S17). Listed under "Questions for the owner" in `docs/PROGRESS.md`.
+    - **Owner decision, 2026-12-03:** the ONNX benchmark is dropped. int8 quantization is kept,
+      after S17 (the validation image IDs it needs for its accuracy check).
 
 14. [ ] **Batch scoring at scale.** Score a large slice of the public ISIC archive (for example
     50,000 images) on Databricks serverless as a distributed job (Spark with a pandas UDF, or
@@ -853,6 +867,7 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
     source there, so a person can ask in plain English which month and which site drifted,
     through its guard.
     - **Done when:** one question about a drift month answers correctly from the other repo.
+    - **On hold (owner, 2026-12-03).**
 
 21. [x] **Showcase.** A one-page `docs/ARCHITECTURE.md` (one diagram; how it scales and where
     it breaks, using items 13 to 15's numbers), the README refreshed results-first (an open
@@ -1288,16 +1303,16 @@ change only the owner can make (repository settings, accounts, consoles).
   - *Already built, so not listed:* the change-control plan (PCCP), the CHAI-aligned model card
     and the technical report (`docs/report/report.tex`).
 
+- From PLAN.md, kept as later (owner, 2026-12-03): Phase 6 (CMS readmission drift), Phase 3's
+  CPU batch-level drift, and `diagnosis_confirm_type` in bronze and silver.
+
 ## Open from PLAN.md, not placed (owner to decide)
 
 These were open in PLAN.md and are not in the list above. They stay here until the owner adds
-them to the list or drops them.
-
-- Recompute the gold embeddings and baseline score distributions with the registered model (a
-  Phase 2 item moved to Phase 3).
-- Phase 3: CPU batch-level drift, staged shifts scored for time to detect and false-alarm rate,
-  `diagnosis_confirm_type` in bronze and silver, and the free public API deploy (blocked by
-  free hosting limits, 2026-10-23).
+them to the list or drops them. Settled on 2026-12-03 (owner): Phase 6, batch-level drift and
+`diagnosis_confirm_type` moved to "Later" above; staged shifts are item 15; the free public API
+deploy went with item 12 (dropped); the gold recompute, the demo recording and PLAN.md's two
+open questions are settled in PLAN.md (the baseline half done, the rest dropped).
 - Phase 4 (status 2026-11-25): all built under item 8 (the generator, groundedness check,
   scorer, review queue and the manual eval workflow), none ticked: open until the Gemini eval
   runs and a report is reviewed (owner steps S18 and S19).

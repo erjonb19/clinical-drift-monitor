@@ -39,3 +39,6 @@ __pycache__/
 results/phase2/label_provenance/raw/
 # Athena-resolved concepts (SNOMED names): private, never in git
 cdm_resolved_concepts.csv
+
+# Claude Code local settings (Security Standards 17.4: the global ignore does not travel with the repo)
+.claude/settings.local.json
