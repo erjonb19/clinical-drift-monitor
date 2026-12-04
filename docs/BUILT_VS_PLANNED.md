@@ -388,12 +388,14 @@ Built and checked by tests in CI; what each item does is in `docs/BACKLOG.md` (i
   share) and the alert path (a failed run with an "ALERT" message, which Databricks emails).
   Wired into `databricks/notebooks/monthly_drift.py`. First raised on Databricks in the rehearsal
   (S15, 2026-12-04, `results/phase3/rehearsal/run_s15.json`); the real monthly job has sent none.
-  Checked on the committed replay months only. Targets accepted by the owner (2026-11-09),
-  provisional until the backfill below has run.
+  Checked on the committed replay months, and on Databricks in the rehearsal's months 2 to 10
+  (S15, 2026-12-04), which judged melanoma referral sensitivity from live referral counts: met in
+  months 4 to 8, broken in 9 and 10. Targets accepted by the owner (2026-11-09), provisional until
+  the backfill below has run.
 - `cdm.backfill`, `databricks/notebooks/melanoma_backfill.py` and its job: the melanoma
   referral count of replay months 1 to 12, rebuilt from the audit table and checked against the
   committed months. Written and tested on synthetic data; not run (the owner runs it with the
-  redeploy), so the melanoma target still reads "insufficient data".
+  redeploy), so the replay months' melanoma target still reads "insufficient data".
 
 ### Phase 4: eval scenarios (2026-11-03)
 

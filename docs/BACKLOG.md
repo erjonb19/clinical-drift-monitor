@@ -410,8 +410,11 @@ gets a **Blocked:** line with the reason.
      #17; fixed in #174, live jobs not yet redeployed). Only attempt 0 is evidence. **Differs
      from the October record:** month 7 did not alert (the input contract quarantined 3
      near-duplicates, leaving 98 skin type II images, under the 100 minimum), and months 9 and 10
-     broke melanoma referral sensitivity (0.892 on months 7 and 8, 111 melanomas, against 0.90;
-     October's records had no referral count, so it was never judged). **Not ticked (owner,
+     broke melanoma referral sensitivity: month 9 0.892 (months 7 and 8, 99 of 111 melanomas;
+     judged on the point estimate, its Wilson interval 0.820 to 0.937 includes 0.90), month 10
+     0.843 (months 8 and 9, 91 of 108; interval 0.762 to 0.899). October's records had no
+     referral count, so it was never judged; the rehearsal also judged months 4 to 8, all met
+     (0.922 to 0.958). **Not ticked (owner,
      2026-12-04):** items 4 and 5 wait; whether the failure email reached the owner is not
      reported yet.
 
