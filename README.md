@@ -1020,6 +1020,7 @@ Backlog items (docs/BACKLOG.md) whose "Done when" is met. One line each; how to 
 - [x] Item 49: a three-minute demo script (recording is owner step S20) and a one-page alert guide for the person who gets the alert.
 - [x] Item 50: an eval report from committed runs, with the unrun parts marked pending.
 - [x] Item 51: a brief for the owner's own incremental load (watermark, lookback, MERGE), with every table's key; the code is the owner's.
+- [x] Item 52: briefing facts with file pointers, and ten explain-it questions for the owner to answer aloud.
 - [x] Item 23: Claude Code permission rules (`.claude/settings.json`) deny secret reads, force pushes, pushes to `main` and curl or `gh api` writes; a guard against mistakes, not a security boundary (known gaps under item 23 in docs/BACKLOG.md).
 
 ## Reviewer feedback
