@@ -46,7 +46,8 @@ agent on each PR.
   (`results/phase3/rehearsal/run_s15.json`). Months 11 to 28 are recorded as an unintended retry
   and are not used.
 - The live monthly job (524433148303929) checked: its two runs each had one attempt, so the
-  real tables were not affected.
+  real tables were not affected (`results/phase3/monthly/live_job_attempts_2026-12-04.json`,
+  transcribed from the CLI).
 
 ## D4. Root cause
 
@@ -60,8 +61,11 @@ agent on each PR.
    retry of the same run therefore continues instead of repeating the same months, so each retry
    advanced the replay. An idempotent job would have rewritten months 2 to 10 three times.
 3. **Why it was not seen before:** the alert path fails the run on purpose, and this was its
-   first live failure on serverless; the 20 November rehearsal and the real job's runs all
-   succeeded, so nothing was retried.
+   first live failure of notebook code on serverless; the 20 November rehearsal and the real
+   job's runs all succeeded. One earlier sign was missed: on 2026-10-23 the retraining job's
+   run 348183905966601 tried to start its compute twice in one run
+   (`results/phase3/retrain/attempts.json`; no notebook code ran), which may have been the same
+   automatic retry; it was not recognised as such then.
 
 ## D5. Permanent fix
 

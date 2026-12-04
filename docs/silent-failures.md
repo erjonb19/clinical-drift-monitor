@@ -416,8 +416,8 @@ the retry policy, and `max_retries: 0` does not turn it off; the task setting
 policy). A second fault made it worse: the monthly notebook is **not idempotent** per run. A
 rerun of the same run continues from its saved state (`START` is the last saved month plus 1)
 instead of repeating the same months, so every retry advanced the replay. The live monthly job's
-two runs (23 October, 1 December) each had a single attempt (checked 2026-12-04), so it was
-not hit; any failed serverless task in this repo could have been.
+two runs (23 October, 1 December) each had a single attempt (checked 2026-12-04,
+`results/phase3/monthly/live_job_attempts_2026-12-04.json`), so it was not hit; any failed serverless task in this repo could have been.
 
 **Caught by.** `tests/test_job_retries.py` (#174) fails if any task in any
 `databricks/*job*.json` lacks `disable_auto_optimization: true`. The live jobs carry it only
