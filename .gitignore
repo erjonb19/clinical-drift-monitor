@@ -42,3 +42,6 @@ cdm_resolved_concepts.csv
 
 # Claude Code local settings (Security Standards 17.4: the global ignore does not travel with the repo)
 .claude/settings.local.json
+
+# MLflow 3 creates a local tracking database when no tracking URI is set (owner, 2026-12-04)
+mlflow.db
