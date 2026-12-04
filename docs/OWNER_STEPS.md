@@ -34,6 +34,14 @@ Given in chat to the laptop session of 2026-12-03, which ran the Databricks CLI 
   questions dropped.
 - Check runs with one-off commands, no background watchers; stage files by name; fix or merge
   Dependabot #169.
+- Later the same day: reset the rehearsal job (`scripts/deploy_databricks.py`) only after #170
+  is merged, so it is reset from the reviewed file, then run S15 once with count 9. Run
+  `move_champion.py --tag 1 model_gen v2 --apply` (S16 step 8) only after the challenger run
+  ends with all three tasks SUCCESS and its four record files are collected (S16 step 7); on any
+  task failure, stop, show the error, do not rerun. The gold embeddings stay dropped; item 7
+  stays unwired. Before starting the `detector-quality` workflow, say what it runs, where, and
+  whether it costs anything. Add `.claude/settings.local.json` to the repo's `.gitignore`
+  (Security Standards 17.4). Still ask before S14 and any other delete.
 
 ## Open
 
