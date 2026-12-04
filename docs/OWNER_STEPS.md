@@ -66,6 +66,37 @@ Given in chat to the laptop session of 2026-12-03, which ran the Databricks CLI 
 
 ## Open
 
+### S20. Record the three-minute demo (item 49)
+
+- [ ] Done
+
+**Why it matters:** a hiring manager sees the project work in three minutes, in your
+  voice. The script is `docs/demos/walkthrough.md`; it reverses the 2026-12-03 drop (owner,
+  2026-12-04).
+
+1. Open Windows PowerShell in the repo folder and get the latest `main`:
+
+   ```powershell
+   git switch main
+   git pull
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+2. Run the setup once, before recording (it downloads the champion bundle and builds the
+   images; Docker Desktop must be running):
+
+   ```powershell
+   python scripts/fetch_champion_bundle.py
+   docker compose build
+   ```
+
+3. Start the screen recorder (Windows: press `Win+Alt+R` in the Xbox Game Bar, or use any
+   recorder you like), follow the six scenes in `docs/demos/walkthrough.md`, and stop near
+   three minutes.
+4. Watch it once. Check no window shows a secret, an email address or a private tab.
+5. Tell Claude where you put it (an unlisted video link or a file outside the repo). Video files
+   are not committed.
+
 ### S2. Create the watchdog's view-only service principal (item 1; after Thanksgiving)
 
 Waits until after Thanksgiving (owner, 2026-11-16); not needed for item 1 to close.

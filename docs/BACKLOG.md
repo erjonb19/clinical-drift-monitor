@@ -1346,14 +1346,15 @@ engineering job. A hiring manager understands it in two minutes, and the owner c
 part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04.
 Each item ends with one "why" question to the owner, which Claude does not answer.
 
-48. [ ] **README front page.** The top of the README, about 40 lines: the problem in two
+48. [x] **README front page.** The top of the README, about 40 lines: the problem in two
     sentences, one diagram of the system, and three numbers: time to detect drift, the
     false-alarm rate, and the champion vs challenger verdict.
     - **Done when:** the top of `README.md` (about 40 lines) has the two-sentence problem, one
       diagram and the three numbers; every number links to a committed evidence file and names
       its run ID; a number with no committed run reads "pending" and names the run that will
       produce it. No estimate appears as a result.
-49. [ ] **Demo and alert guide.** The owner reverses the 2026-12-03 decision to drop the demo
+    - **Done 2026-12-04:** the README opens with the problem in two sentences, one diagram and three numbers; the champion vs challenger verdict links `results/phase3/challenger/decision.json` (run 166753628676131); time to detect and the false-alarm rate read pending, naming item 15's split run.
+49. [x] **Demo and alert guide.** The owner reverses the 2026-12-03 decision to drop the demo
     recording (2026-12-04). `docs/demos/walkthrough.md`: a three-minute script, scene by scene,
     with the exact commands and what the owner says in plain words; an owner step to record it.
     `docs/ALERT_GUIDE.md`: one page for a non-technical person who receives the alert.
@@ -1361,12 +1362,14 @@ Each item ends with one "why" question to the owner, which Claude does not answe
       with its exact command and plain words, and every command runs on `main`; an owner step in
       `docs/OWNER_STEPS.md` says how to record it; the alert guide fits one page and covers what
       is monitored, what an alert means, what to do, the limits and a short definitions list.
-50. [ ] **Eval report.** `docs/EVAL_REPORT.md` from committed runs only: how the
+    - **Done 2026-12-04:** `docs/demos/walkthrough.md` (six timed scenes, three minutes, exact commands and plain words), owner step S20 to record it, and `docs/ALERT_GUIDE.md` (one page: what is monitored, what an alert looks like and means, what to do, limits, words used). The demo's commands: `json.tool` and `pytest` run locally on 2026-12-04; the compose demo ran in CI run 44241541700 (not rerun locally).
+50. [x] **Eval report.** `docs/EVAL_REPORT.md` from committed runs only: how the
     incident-report writer is scored (is every number grounded in the run's data), the pass
     rate, real failure examples, what was not evaluated, and the detector-quality results.
     - **Done when:** every number in the report links to a committed file and run; results that
       need a run not yet made (the Gemini eval, S18; the detector-quality run, item 15) read
       "pending" with the run named; the owner is told which.
+    - **Done 2026-12-04:** `docs/EVAL_REPORT.md`: how the incident-report writer is scored (groundedness, correctness, the 27 of 30 pass rule, outages kept apart), the template report's 19 of 19 grounded numbers, G5 extraction results with error types, the real replay's alerts, and what was not evaluated. Pending: the Gemini eval (S18) and detector quality (item 15).
 51. [x] **The owner's hand-written piece (brief only; Claude writes no solution code).**
     `docs/briefs/incremental_load.md`: an incremental load with a watermark, a lookback window
     and a MERGE that handles one late-arriving row, on this project's tables, run locally on

@@ -2,12 +2,37 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23600425.svg)](https://doi.org/10.5281/zenodo.23600425)
 
-**Reviewing for a role?** [docs/FOR_REVIEWERS.md](docs/FOR_REVIEWERS.md) maps the duties of clinical
-research informatics and AI engineering roles to the file, PR and result that show each one, with a 2-minute tour.
+**The problem.** A skin-lesion classifier that is accurate at the hospitals it learned from gets
+worse at a new hospital, and nobody finds out until the diagnoses come back months later. This
+repo is built to watch each month's images for that shift before any label arrives, raise an alert a
+person acts on, and let a retrained model replace the current one only if it wins under a rule
+written down before the run.
 
-A skin lesion classifier trained across hospitals, with an out-of-distribution (drift) score
-tested on real new hospitals. Built on Databricks Free Edition at zero cost. A personal
-portfolio project and research prototype: **not for clinical use**.
+```mermaid
+flowchart LR
+  ISIC["Public ISIC images"] --> LAKE[("Databricks Delta<br/>bronze, silver, gold")]
+  LAKE --> TRAIN["Training on serverless GPU"]
+  TRAIN --> REG["Unity Catalog registry<br/>alias champion"]
+  REG --> MONTH["Monthly job: input checks,<br/>scoring, drift test, targets"]
+  MONTH -->|alert| HUMAN["A person: runbook,<br/>report review queue"]
+  HUMAN -.->|started by hand| CHAL["Challenger retrained, scored with<br/>the champion on held-out images"]
+  CHAL -.->|"promoted only if it wins<br/>and the owner approves"| REG
+```
+
+The monthly job's input checks and alert path have run on Databricks in its rehearsal copy
+([run 231655495601542](results/phase3/rehearsal/run_s15.json), 2026-12-04);
+the alert fails the run by design, and attempt 0 is the evidence. The scheduled job runs an older
+copy until it is redeployed. Dashed lines are steps a person starts by hand.
+
+| The three numbers | Result | Evidence (committed file, run) |
+| --- | --- | --- |
+| Time to detect drift (staged image shifts) | **pending** | item 15's split run on GitHub Actions (`detector-quality.yml`, `mode=full`, #177), not started |
+| False-alarm rate (months with no shift) | **pending** | the same run |
+| Champion vs challenger | **Not promoted:** +6.23 points at the held-out hospital, -1.59 on the original hospitals (limit -1.0) | [`results/phase3/challenger/decision.json`](results/phase3/challenger/decision.json), Databricks job run 166753628676131 |
+
+Built on Databricks Free Edition at $0. A portfolio project and research prototype, **not for
+clinical use**. Reviewing for a role? [docs/FOR_REVIEWERS.md](docs/FOR_REVIEWERS.md) maps each
+duty to the file that shows it.
 
 ## Results at a glance
 
@@ -23,7 +48,7 @@ further down.
 | Does a medical vision-language model do better? | No: a BiomedCLIP linear probe trails the shipped model by 15 to 16 points on the clients' test split | `results/research/b_vlm/results.json` |
 
 **Start here:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (one page: what runs where, how it
-scales, where it breaks), [docs/walkthrough.md](docs/walkthrough.md) (a 3-minute tour) and the
+scales, where it breaks), [docs/demos/walkthrough.md](docs/demos/walkthrough.md) (a 3-minute demo) and the
 [one-command demo](#one-command-demo-docker-compose-up-backlog-item-21) (`docker compose up`).
 
 **Status (2026-11-25):** Phases 0 to 2 are done; research Phases A to E and G are built, and
@@ -991,6 +1016,9 @@ Backlog items (docs/BACKLOG.md) whose "Done when" is met. One line each; how to 
 - [x] Item 13: a serving benchmark of the champion with the bottleneck measured (CPU-bound at 20 users: 3.95 of 4 vCPUs, the machine 99.6% busy).
 - [x] Item 3: champion vs challenger on the same images under a rule committed first: the challenger was not promoted (+6.23 held out, -1.59 on client validation against a -1.0 limit), registered as v2 and rejected ([decision](results/phase3/challenger/decision.json)).
 - [x] Item 18: an input contract for images in the API and the monthly job; the Databricks rehearsal's months carry the quarantine counts ([month 7](results/phase3/rehearsal/month_07.json)).
+- [x] Item 48: a front page for a hiring manager: the problem, one diagram, three numbers with evidence or "pending".
+- [x] Item 49: a three-minute demo script (recording is owner step S20) and a one-page alert guide for the person who gets the alert.
+- [x] Item 50: an eval report from committed runs, with the unrun parts marked pending.
 - [x] Item 51: a brief for the owner's own incremental load (watermark, lookback, MERGE), with every table's key; the code is the owner's.
 - [x] Item 23: Claude Code permission rules (`.claude/settings.json`) deny secret reads, force pushes, pushes to `main` and curl or `gh api` writes; a guard against mistakes, not a security boundary (known gaps under item 23 in docs/BACKLOG.md).
 
