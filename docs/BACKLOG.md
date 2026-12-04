@@ -32,7 +32,7 @@ gets a **Blocked:** line with the reason.
 8. **Item 8** (PR #50's thresholds approved by the owner 2026-11-24), then **items 9 and 10**.
 9. **Item 19** (least-privilege access) when the owner has made the accounts and decisions.
    Item 12 (a live endpoint) was dropped and item 20 is on hold (owner, 2026-12-03).
-10. **Item 21** (showcase) last.
+10. **Item 21** (showcase).
 11. **Items 48 to 52** (Showcase, owner, 2026-12-04), in that order.
 
 **Rules for items 11 to 21 (owner, 2026-11-08):**
@@ -1285,7 +1285,8 @@ change only the owner can make (repository settings, accounts, consoles).
 
 Goal (owner): the repo helps the owner get a data engineering, AI engineering or forward deployed
 engineering job. A hiring manager understands it in two minutes, and the owner can explain every
-part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04.
+part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04
+(owner, 2026-12-04: before item 21's remaining steps).
 Each item ends with one "why" question to the owner, which Claude does not answer.
 
 48. [ ] **README front page.** The top of the README, about 40 lines: the problem in two

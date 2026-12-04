@@ -8,15 +8,19 @@ Nothing goes here until the item's "Done when" is met.
 Blocked items and decisions waiting on the owner, newest first. Each has a recommendation.
 
 - **S15 (2026-12-04): did the rehearsal's failure email arrive, how many (the task ran three
-  times; silent failure #17), and what was the subject line?** Items 4 and 5 need the alert to
+  times; the incident is in #176), and what was the subject line?** Items 4 and 5 need the alert to
   reach you. Recommendation: check the inbox for 4 December around 05:25 to 05:34 UTC.
 - **Item 15 (2026-12-04): start the split detector-quality run (#177)?** About 3.3 hours of
   free GitHub-hosted runners by the timing run's estimate. Recommendation: yes, once #177 is
   merged.
 
+- **Phase F (2026-12-04): does governed-clinical-agent's plan note the cohort contract?** You
+  reviewed `docs/cohort_contract.md` on 2026-12-04; PLAN.md's Done when also needs that line in
+  the agent repo's plan. Recommendation: add one line there, then F is ticked.
+
 Answered on 2026-12-03 and 04 (recorded in `docs/OWNER_STEPS.md` and the backlog items): Phase F
-reviewed; item 18 restaged and done; item 13, ONNX dropped and int8 kept for later; item 8, the
-Gemini-written report counts.
+reviewed (half its Done when, above); item 18 restaged (its done note is in #175); item 13, ONNX
+dropped and int8 kept for later; item 8, the Gemini-written report counts.
 
 | Date | Item | What changed | How to check |
 | --- | --- | --- | --- |
