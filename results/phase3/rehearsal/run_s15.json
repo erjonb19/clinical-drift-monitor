@@ -1,0 +1,69 @@
+{
+  "what": "Owner step S15: the REHEARSAL of the monthly drift job run once by hand with count 9 (months 2 to 10), on its own rehearsal_* tables and folder. Real images from real hospitals in an order we chose (replayed, not live drift). Started by Claude from the owner's laptop with the owner's approval (2026-12-03).",
+  "job": {
+    "name": "cdm-rehearsal-monthly-drift",
+    "job_id": "746196917078725",
+    "reset_from": "databricks/monthly_drift_rehearsal_job.json at ce1d293 (#170), code a6900f8"
+  },
+  "run": {
+    "run_id": "231655495601542",
+    "trigger": "ONE_TIME",
+    "result_state": "FAILED",
+    "start_time_ms": 1796361256474,
+    "end_time_ms": 1796362430917
+  },
+  "attempts": [
+    {
+      "attempt": 0,
+      "task_run_id": "825157503319799",
+      "start_time_ms": 1796361256505,
+      "end_time_ms": 1796361885836,
+      "result_state": "FAILED"
+    },
+    {
+      "attempt": 1,
+      "task_run_id": "713229573556441",
+      "start_time_ms": 1796361889783,
+      "end_time_ms": 1796362109086,
+      "result_state": "FAILED"
+    },
+    {
+      "attempt": 2,
+      "task_run_id": "803510338246332",
+      "start_time_ms": 1796362111921,
+      "end_time_ms": 1796362430543,
+      "result_state": "FAILED"
+    }
+  ],
+  "evidence_is_attempt_0": "Only attempt 0 is evidence. Its message (from jobs get-run-output) is in alert_message. The month and slo files for months 2 to 10 committed beside this one were last modified inside attempt 0's window (05:14:16 to 05:24:45 UTC), read with databricks fs ls -l on 2026-12-04; a later write would have moved those times past 05:24:45, so attempts 1 and 2 did not change them.",
+  "alert_message": "ALERT (not a job error), month 8: drift alert (skin type II) | month 9: target broken: melanoma_referral_sensitivity; target broken: abstain_share; drift alert (overall); drift alert (skin type II) | month 10: target broken: melanoma_referral_sensitivity; target broken: delayed_balanced_accuracy; target broken: abstain_share; drift alert (overall); drift alert (skin type II)",
+  "files_last_modified_utc": {
+    "month_02.json": "2026-12-04T00:18:29-05:00",
+    "month_03.json": "2026-12-04T00:19:18-05:00",
+    "month_04.json": "2026-12-04T00:20:05-05:00",
+    "month_05.json": "2026-12-04T00:20:51-05:00",
+    "month_06.json": "2026-12-04T00:21:37-05:00",
+    "month_07.json": "2026-12-04T00:22:25-05:00",
+    "month_08.json": "2026-12-04T00:23:10-05:00",
+    "month_09.json": "2026-12-04T00:23:56-05:00",
+    "month_10.json": "2026-12-04T00:24:42-05:00",
+    "slo_02.json": "2026-12-04T00:18:30-05:00",
+    "slo_03.json": "2026-12-04T00:19:19-05:00",
+    "slo_04.json": "2026-12-04T00:20:06-05:00",
+    "slo_05.json": "2026-12-04T00:20:52-05:00",
+    "slo_06.json": "2026-12-04T00:21:38-05:00",
+    "slo_07.json": "2026-12-04T00:22:26-05:00",
+    "slo_08.json": "2026-12-04T00:23:11-05:00",
+    "slo_09.json": "2026-12-04T00:23:57-05:00",
+    "slo_10.json": "2026-12-04T00:24:43-05:00"
+  },
+  "unintended_retry": "Attempts 1 and 2 were not asked for: serverless auto-optimization retried the failed task although the job set max_retries 0 (fixed in #174 with disable_auto_optimization: true; silent failure #17). The notebook continues from its saved tables, so attempt 1 wrote months 11 to 19 and attempt 2 months 20 to 28 to the rehearsal tables and folder (months 13 to 28 are after the replay and score no images). They are not evidence and are not committed; nothing was deleted.",
+  "input_contract": "Months 2 to 10 ran the input contract (item 18): each month file carries input_contract counts. Month 1 (20 November) ran without it, so it is not comparable on this.",
+  "differences_from_october_replay": {
+    "month_7_no_skin_type_alert": "The contract quarantined 3 near-duplicates in month 7, leaving 98 skin type II images, under the 100-image minimum for the per-type test (month_07.json by_skin_type.II). In the 2026-10-23 replay, which ran without the contract, the same month had exactly 100 and alerted (results/phase3/monthly/month_07.json: PSI 1.02).",
+    "months_9_10_melanoma_sensitivity_broken": "The October replay records have no melanoma_referred count (slo_replay.json: melanoma_backfill null, status insufficient_data), so the target was never judged. The rehearsal scores live and records melanoma_referred, so the trailing window reached 100 melanomas. Month 9: months 7 and 8, 111 melanomas, 99 referred, sensitivity 0.892 against the 0.90 target, judged on the point estimate; its Wilson 95% interval, 0.820 to 0.937, includes 0.90 (slo_09.json). Month 10: months 8 and 9, 108 melanomas, 91 referred, 0.843; interval 0.762 to 0.899, which excludes 0.90 (slo_10.json).",
+    "otherwise": "Overall drift, the per-type alerts in months 8 to 10, the abstain-share breaks in months 9 and 10 and the delayed balanced accuracy break in month 10 match the October record; the numbers differ slightly where the contract removed images (1 to 9 a month in months 2 to 10, all near-duplicates; no spike).",
+    "months_4_to_8_melanoma_sensitivity_met": "For the same reason, months 4 to 8 were judged and met the target (0.922 to 0.958, slo_04.json to slo_08.json); October read insufficient_data for every month. Months 2 and 3 had under 100 melanomas in the window (insufficient_data)."
+  },
+  "email": "not yet reported by the owner"
+}

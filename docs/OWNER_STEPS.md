@@ -334,7 +334,11 @@ same verdict as 2026-10-23, "not promoted": the data, seeds and recipe are the s
 
 ### S15. Run the rehearsal job once by hand through months 2 to 10 (items 4 and 5; before S14)
 
-- [ ] Done
+- [x] Done (2026-12-04, run by Claude from the owner's laptop with the owner's approval: run
+  231655495601542; attempt 0's evidence in `results/phase3/rehearsal/run_s15.json`. Serverless
+  auto-optimization retried it twice, writing months 11 to 28 to the rehearsal tables (silent
+  failure #17). **Still for the owner:** say whether the failure email arrived, and its subject
+  line.)
 
 **Why:** items 4 and 5 need a live alert: a broken target and a drift alarm that reach you, not
 only a flag in a table. The rehearsal's own tables now hold month 1, so one manual run with

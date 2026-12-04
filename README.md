@@ -989,6 +989,7 @@ Backlog items (docs/BACKLOG.md) whose "Done when" is met. One line each; how to 
 - [x] Item 21: one-command demo (`docker compose up`) that trips the drift alarm with the champion bundle.
 - [x] Item 47: the public cohort demo is hardened (DuckDB external access off, no error details, per-session caps, the ISIC client held to its host).
 - [x] Item 13: a serving benchmark of the champion with the bottleneck measured (CPU-bound at 20 users: 3.95 of 4 vCPUs, the machine 99.6% busy).
+- [x] Item 18: an input contract for images in the API and the monthly job; the Databricks rehearsal's months carry the quarantine counts ([month 7](results/phase3/rehearsal/month_07.json)).
 - [x] Item 23: Claude Code permission rules (`.claude/settings.json`) deny secret reads, force pushes, pushes to `main` and curl or `gh api` writes; a guard against mistakes, not a security boundary (known gaps under item 23 in docs/BACKLOG.md).
 
 ## Reviewer feedback
