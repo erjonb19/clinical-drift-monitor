@@ -27,7 +27,7 @@ on:
       post_parts:
         description: "full: how many jobs share the post-replay months"
         type: string
-        default: "6"
+        default: "4"
 
 permissions:
   contents: read
