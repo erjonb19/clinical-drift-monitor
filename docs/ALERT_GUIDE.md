@@ -20,8 +20,10 @@ Once a month a Databricks job takes that month's skin-lesion photos and checks f
 ## What the alert looks like
 
 An email from Databricks saying the monthly job **failed**, with a message that starts
-**"ALERT (not a job error)"** and lists each month and what it broke, for example
-"month 9: target broken: abstain_share; drift alert (overall)". The job saved all its results
+**"ALERT (not a job error)"** and lists each month and what it broke. A real one, from the
+4 December 2026 rehearsal, began "ALERT (not a job error), month 8: drift alert (skin type II) |
+month 9: target broken: melanoma_referral_sensitivity; ..."
+([`run_s15.json`](../results/phase3/rehearsal/run_s15.json)). The job saved all its results
 before sending it. A failure **without** that phrase is a real job error: tell the owner.
 
 ## What an alert means
