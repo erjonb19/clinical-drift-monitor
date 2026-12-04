@@ -315,6 +315,9 @@ balanced accuracy target. If that repeats, the run saves every month, then fails
 real hospitals, not staged drift, written only to the rehearsal tables and folder. It runs on
 serverless CPU (Free Edition), like the 23 October replay of 12 months.
 
+2026-12-03: the rehearsal job was restaged from main (a6900f8), so this run also runs the input
+contract (item 18) on each month and records its counts in each month's row.
+
 1. Start it, overriding only `count`:
    ```powershell
    New-Item -ItemType Directory -Force .\dist | Out-Null

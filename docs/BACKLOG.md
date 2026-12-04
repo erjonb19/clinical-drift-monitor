@@ -832,6 +832,11 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       spike alert says so) rather than tested for drift. Months scored with the contract are not
       comparable with the committed replay months 1 to 12, which ran without it; label them so.
       The table's `alert` column stays the drift alert; a spike reaches the run's ALERT message.
+    - **2026-12-03, the rehearsal restaged from main (a6900f8):** the rehearsal job
+      (746196917078725) now runs the notebook with the contract (`databricks/
+      monthly_drift_rehearsal_job.json`, staged by Claude on the owner's laptop with the owner's
+      approval), so owner step S15's months 2 to 10 carry the `input_contract` counts. Not
+      ticked until that run's month files are committed.
 
 19. [ ] **Least-privilege access.** The watchdog's service principal (item 1) can view one job
     and nothing else, with the `users` group's default grants checked and removed; the
