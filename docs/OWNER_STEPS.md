@@ -11,6 +11,27 @@ Commands assume PowerShell in the repository folder on the laptop (`cd` there fi
 also assume the GitHub CLI (`gh`) and the Databricks CLI (`databricks`) are installed and
 logged in, as for earlier deploys.
 
+## Decisions (owner, 2026-12-04)
+
+- The security exception's review date, 2027-03-03, stands.
+- Reset the rehearsal job only after #170 is merged; run `move_champion.py --apply` only after
+  the challenger's three tasks are SUCCESS and its records are collected; the gold embeddings
+  stay dropped; item 7 stays unwired; start the detector-quality workflow once.
+- After S15's retries: the cause is serverless auto-optimization; set
+  `disable_auto_optimization: true` on every task with a test (#174), and ask before redeploying
+  each job, the live monthly job first. S15's evidence is attempt 0 only, shown by file times;
+  months 11 to 28 are an unintended retry; no deletes. Items 4 and 5 are not ticked yet. #173
+  merges with its three nits fixed (open on 2026-12-04). The detector-quality run is not rerun as is: time a sample,
+  estimate, split into parts, and show the estimate before starting. Item 2 keeps waiting for a
+  promoted challenger (no rule change). Write the incident up (silent failures, 8D). Ignore
+  `mlflow.db` (the owner deletes the local file).
+- Showcase: the five items 48 to 52 in `docs/BACKLOG.md`, in order, one PR each; the demo
+  recording is back (reversing 2026-12-03). Later: Phase 6, batch-level drift,
+  `diagnosis_confirm_type`, and the cohort link as `cohort_count` with three saved definitions
+  and no `cohort_propose`. Phase F: reviewed. No other new backlog items without asking.
+- Still ask first: every `databricks` command and any script that writes to Databricks, any
+  spend, new dependency, delete (S14 included) or change to `.claude/settings.json`.
+
 ## Decisions (owner, 2026-12-03)
 
 Given in chat to the laptop session of 2026-12-03, which ran the Databricks CLI and `gh`:
