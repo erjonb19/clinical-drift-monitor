@@ -1,0 +1,116 @@
+{
+  "spec": "results/phase3/retrain/spec.json",
+  "code_version": "5f34d97",
+  "wheel_sha256": "ef30b2ffab046d0212d842a6c08196618546c8c308fb2489f5c980833a0d3de7",
+  "ran_on": "Databricks serverless GPU (A10), job run 166753628676131",
+  "trigger_months": [
+    7,
+    8,
+    9
+  ],
+  "sizes": {
+    "client_train": 15277,
+    "ba_train": 653,
+    "ba_held_out": 301,
+    "client_val": 3210
+  },
+  "champion": {
+    "held_out_balanced_accuracy": 0.5668855270134588,
+    "client_val_balanced_accuracy": 0.68445666477536
+  },
+  "challenger": {
+    "held_out_balanced_accuracy": 0.6291746106955773,
+    "client_val_balanced_accuracy": 0.668563182373527
+  },
+  "champion_check": {
+    "models_file": "/Volumes/workspace/cdm/raw/results/phase2/overnight/v2/final_models.json",
+    "models_file_sha256": "fd51bd87ad85c5b3a798ef7cbe3a55c3e893bb37ed9ebc6ede55c5d45b287287",
+    "weights_sha256": {
+      "seed0": "538b9a8188528706",
+      "seed1": "b8092ff952d4db13",
+      "seed2": "5e1b02ef8638c5e9"
+    },
+    "committed_val_balanced_accuracy": 0.6825748330686333,
+    "observed_val_balanced_accuracy": 0.68445666477536,
+    "gap_points": 0.18818317067267332,
+    "tolerance_points": 0.7518796992481203
+  },
+  "held_out_gain_points": 6.228908368211849,
+  "client_val_change_points": -1.5893482401833081,
+  "paired_bootstrap_held_out": {
+    "balanced_accuracy": {
+      "difference": 0.062289083682118496,
+      "low": 0.02044278001612463,
+      "high": 0.10720312396091225
+    },
+    "melanoma_sensitivity": {
+      "difference": 0.02985074626865669,
+      "low": -0.04168133802816898,
+      "high": 0.1017166449369839
+    }
+  },
+  "rule": "gain >= 2.0 points, paired lower bound > 0, client validation change >= -1.0 point",
+  "promoted": false,
+  "next_step": "champion kept; no registry change",
+  "training_history": {
+    "seed0": [
+      {
+        "epoch": 1,
+        "train_loss": 0.552798438697092,
+        "val_bacc": 0.658309332730764
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4518590492586936,
+        "val_bacc": 0.6456546307523938
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.4144539843884207,
+        "val_bacc": 0.6536113282588933
+      }
+    ],
+    "seed1": [
+      {
+        "epoch": 1,
+        "train_loss": 0.5428982703916488,
+        "val_bacc": 0.647876531843085
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.4352323006117536,
+        "val_bacc": 0.6577835509959213
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.39380728267133236,
+        "val_bacc": 0.6550850961662992
+      }
+    ],
+    "seed2": [
+      {
+        "epoch": 1,
+        "train_loss": 0.47134991464835985,
+        "val_bacc": 0.6323516821624615
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.38536092374593983,
+        "val_bacc": 0.6373393051999523
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.34495836216956377,
+        "val_bacc": 0.6410112494170942
+      }
+    ]
+  },
+  "challenger_weights_sha256": {
+    "seed0": "a281777155da3f74",
+    "seed1": "2b5d60aad6e37b5c",
+    "seed2": "f37f4da7d8a56111"
+  },
+  "checkpoints_kept": "/Volumes/workspace/cdm/raw/checkpoints/phase3/challenger-item3",
+  "seconds": 351,
+  "completed_utc": "2026-12-04T04:31:03+00:00"
+}

@@ -219,7 +219,8 @@ the upload drops the common `results/phase4` prefix.)
 
 ### S17. Export the detector-quality image IDs once (item 15)
 
-- [ ] Done
+- [x] Done (2026-12-03, run by Claude from the owner's laptop with the owner's approval:
+  statement 01f1ef9b-8fb4-16b9-af71-8dc643553aee, 3,210 val and 3,262 test IDs; #171.)
 
 **Why:** item 15 (time to detect and false alarms, approved 2026-11-09 to run on a GitHub
 runner) is built; the champion bundle it scores with is already a release asset (S1). The one
@@ -260,7 +261,9 @@ validation and 3,262 test IDs.
 
 ### S16. Deploy and run the champion vs challenger GPU job (items 3, 2 and 17)
 
-- [ ] Done
+- [x] Done (2026-12-04, run by Claude from the owner's laptop with the owner's approval: job
+  958306547283641, run 166753628676131, all three tasks SUCCESS; the four record files are in
+  `results/phase3/challenger/`; v1 tagged `model_gen=v2`.)
 
 Approved by the owner on 2026-11-24 ("the champion vs challenger GPU run on Databricks Free
 Edition"). **Why:** item 3 needs one run that scores the champion and a new challenger on the

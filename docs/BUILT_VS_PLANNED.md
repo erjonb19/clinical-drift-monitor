@@ -101,6 +101,16 @@ Known limits:
   worksheet are research Phase D.
 - Registering the model in Unity Catalog moved to Phase 3 (done there: v1, alias champion).
 
+### Item 3: champion vs challenger (run 2026-12-04)
+
+- `databricks/challenger_job.json` (job 958306547283641, run 166753628676131; all three tasks
+  SUCCESS): one A10 task trains the challenger and keeps its weights, a CPU task builds and
+  checks its serving bundle, and a CPU task registers it with its decision tags without moving
+  the `champion` alias. Spec committed before the run (`results/phase3/challenger/spec.json`).
+  Result: not promoted (+6.23 points held out, -1.59 on client validation against a -1.0
+  limit; `results/phase3/challenger/decision.json`); registered as v2, `decision=rejected`.
+  Items 2 (rollback drill) and 17 (start by a drift alert) stay open: see `docs/BACKLOG.md`.
+
 ### Research Phase A: OMOP tables (built 2026-10-21)
 
 - `config/omop_concepts.csv`: 107 source values mapped to 67 OMOP concepts, each checked
@@ -336,14 +346,6 @@ Built and checked by tests in CI; what each item does is in `docs/BACKLOG.md` (i
 - Not done: the Streamlit app's hashed requirements (the rest of item 26).
 
 ## Scaffolded
-
-### Items 3, 2 and 17: the challenger job (2026-11-24)
-
-- `databricks/challenger_job.json`: one GPU task trains a challenger and keeps its weights, a
-  CPU task builds and checks its serving bundle, and a CPU task registers it with its decision
-  tags without moving the `champion` alias. Spec committed before the run
-  (`results/phase3/challenger/spec.json`). Approved by the owner (2026-11-24); not deployed or
-  run yet (`docs/OWNER_STEPS.md` S16). No challenger result exists beyond the 2026-10-23 one.
 
 ### Phase 3: ONNX export (tried 2026-10-22; parity failed)
 

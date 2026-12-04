@@ -1,0 +1,17 @@
+[
+  {
+    "seed": 0,
+    "checkpoint": "/Volumes/workspace/cdm/raw/checkpoints/phase3/challenger-item3/seed0.pt",
+    "weights_sha256": "a281777155da3f74"
+  },
+  {
+    "seed": 1,
+    "checkpoint": "/Volumes/workspace/cdm/raw/checkpoints/phase3/challenger-item3/seed1.pt",
+    "weights_sha256": "2b5d60aad6e37b5c"
+  },
+  {
+    "seed": 2,
+    "checkpoint": "/Volumes/workspace/cdm/raw/checkpoints/phase3/challenger-item3/seed2.pt",
+    "weights_sha256": "f37f4da7d8a56111"
+  }
+]
