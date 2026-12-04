@@ -398,3 +398,29 @@ decoded, and refuses with `DecompressionBombError`; the contract check and `Serv
 both open uploads through it. Tests: a 60-megapixel PNG is unreadable in the contract, gets a
 400 from the API and is refused by the service; all three failed on the old code.
 
+
+## 17. `max_retries: 0` did not stop Databricks retrying, and each retry ran new months
+
+**Symptom.** Owner step S15 started the rehearsal of the monthly job once, with `count` 9, to
+replay months 2 to 10 (run 231655495601542, 2026-12-04). The job file set `max_retries: 0`
+and `retry_on_timeout: false`. Attempt 0 saved months 2 to 10 and failed on purpose with
+"ALERT (not a job error)". Databricks then ran the task twice more, unasked. The notebook starts
+at the month after the last one in its table, so attempt 1 wrote months 11 to 19 and attempt 2
+months 20 to 28. The run's final state was a plain `FAILED`, and the run list shows one run; the
+three attempts appear only in `jobs get-run`'s task list.
+
+**Cause.** On serverless compute, auto-optimization retries a failed task by default, on top of
+the retry policy, and `max_retries: 0` does not turn it off; the task setting
+`disable_auto_optimization: true` does (confirmed by the owner, 2026-12-04; Databricks:
+[Configure and edit tasks](https://docs.databricks.com/aws/en/jobs/configure-task), retry
+policy). A second fault made it worse: the monthly notebook is **not idempotent** per run. A
+rerun of the same run continues from its saved state (`START` is the last saved month plus 1)
+instead of repeating the same months, so every retry advanced the replay. The live monthly job's
+two runs (23 October, 1 December) each had a single attempt (checked 2026-12-04,
+`results/phase3/monthly/live_job_attempts_2026-12-04.json`), so it was not hit; any failed serverless task in this repo could have been.
+
+**Caught by.** `tests/test_job_retries.py` (#174) fails if any task in any
+`databricks/*job*.json` lacks `disable_auto_optimization: true`. The live jobs carry it only
+after each is redeployed (owner's OK, the monthly job first). Not built: a guard in the notebook
+that refuses to continue when the same job run has already written a month (the idempotency
+fault); proposed in `docs/incidents/2026-12-04-serverless-retries.md`. The 8D report is there.

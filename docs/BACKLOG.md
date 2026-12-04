@@ -280,6 +280,7 @@ gets a **Blocked:** line with the reason.
      promoted challenger, or accept the rollback drill on a rejected version (a rule change,
      not made here).
    - **Owner decision, 2026-12-03:** wait for the S16 challenger run's result before choosing.
+   - **Owner decision, 2026-12-04:** keep waiting for a promoted challenger; no rule change.
 
 3. [ ] **Champion vs challenger.** The current model (v1) is the champion and v2 is the
    challenger. Score both on the same data, compare them, and promote the challenger only if it
