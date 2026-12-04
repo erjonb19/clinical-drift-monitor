@@ -1,5 +1,7 @@
 # Demo walkthrough: three minutes
 
+The current demo script (2026-12-04); it replaces [`docs/walkthrough.md`](../walkthrough.md).
+
 A screen recording for a hiring manager. Every command runs on `main` from the repo folder in
 Windows PowerShell with the project's `.venv` active. **Before recording**, run the two setup
 commands once so nothing downloads on camera:
@@ -30,7 +32,7 @@ not for clinical use."
 docker compose up --abort-on-container-exit --exit-code-from demo
 ```
 
-**Show:** the demo's last lines (the drift test result and the abstain counts).
+**Show:** the demo's last lines (the drift test result and each batch's abstain share).
 
 "Two containers: the model's API, and a client that sends it 50 images from the hospitals it
 knows and 50 smartphone photos from a hospital it never saw. The drift test compares the two
@@ -81,5 +83,5 @@ other test checks that no patient's lesion is in both training and test data."
 **Show:** `docs/BUILT_VS_PLANNED.md`.
 
 "This file is the line between built and planned. The API is not deployed, the detector's
-false-alarm rate has not been measured yet, and staged drift is always labelled staged. Everything here
-runs on free tiers, at zero cost."
+false-alarm rate has not been measured yet, and staged drift is always labelled staged. It runs on free tiers;
+the only paid spend so far is under three cents of Claude Haiku."

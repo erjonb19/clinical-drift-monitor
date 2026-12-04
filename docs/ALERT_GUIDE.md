@@ -47,6 +47,8 @@ why. The usual cause is a new hospital or camera in the month's photos, not a ch
   the hospital, not to skin type.
 - The melanoma and accuracy targets need diagnoses, which arrive later; until then they read
   "insufficient data".
+- The alert path has run once, in a rehearsal (4 December 2026); whether its email arrived is
+  not yet confirmed, and the scheduled job runs it only after its next redeploy.
 - If the job never starts, no email is sent. A separate check for that is built but not yet
   switched on (owner steps S2 to S4).
 - The months so far are a **replay** of real photos in an order chosen by us, not live

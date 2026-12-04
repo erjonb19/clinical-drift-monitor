@@ -23,7 +23,7 @@ further down.
 | Does a medical vision-language model do better? | No: a BiomedCLIP linear probe trails the shipped model by 15 to 16 points on the clients' test split | `results/research/b_vlm/results.json` |
 
 **Start here:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (one page: what runs where, how it
-scales, where it breaks), [docs/walkthrough.md](docs/walkthrough.md) (a 3-minute tour) and the
+scales, where it breaks), [docs/demos/walkthrough.md](docs/demos/walkthrough.md) (a 3-minute demo) and the
 [one-command demo](#one-command-demo-docker-compose-up-backlog-item-21) (`docker compose up`).
 
 **Status (2026-11-25):** Phases 0 to 2 are done; research Phases A to E and G are built, and
