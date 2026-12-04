@@ -24,6 +24,7 @@
       "task_key": "analysis",
       "environment_key": "cpu",
       "max_retries": 0,
+      "disable_auto_optimization": true,
       "timeout_seconds": 7200,
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/analysis_look",

@@ -38,6 +38,7 @@
       "max_retries": 1,
       "min_retry_interval_millis": 0,
       "retry_on_timeout": false,
+      "disable_auto_optimization": true,
       "timeout_seconds": 7200,
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/overnight_gpu",
@@ -65,6 +66,7 @@
       "run_if": "ALL_DONE",
       "environment_key": "cpu",
       "max_retries": 0,
+      "disable_auto_optimization": true,
       "timeout_seconds": 7200,
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/final_test",

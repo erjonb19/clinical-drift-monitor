@@ -8,6 +8,7 @@
   "tasks": [
     {
       "task_key": "make_broken",
+      "disable_auto_optimization": true,
       "environment_key": "core",
       "python_wheel_task": {
         "package_name": "cdm",
@@ -17,6 +18,7 @@
     },
     {
       "task_key": "pipeline",
+      "disable_auto_optimization": true,
       "depends_on": [{"task_key": "make_broken"}],
       "pipeline_task": {"pipeline_id": "{{BROKEN_PIPELINE_ID}}", "full_refresh": true}
     }

@@ -24,6 +24,7 @@
       "task_key": "recalibration",
       "environment_key": "cpu",
       "max_retries": 0,
+      "disable_auto_optimization": true,
       "timeout_seconds": 5400,
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/ba_recalibration",

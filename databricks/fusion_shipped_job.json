@@ -28,6 +28,7 @@
       "environment_key": "cpu",
       "max_retries": 0,
       "retry_on_timeout": false,
+      "disable_auto_optimization": true,
       "timeout_seconds": 10800,
       "notebook_task": {
         "notebook_path": "/Users/{{DATABRICKS_USER}}/cdm/fusion_shipped",
