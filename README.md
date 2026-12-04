@@ -4,24 +4,25 @@
 
 **The problem.** A skin-lesion classifier that is accurate at the hospitals it learned from gets
 worse at a new hospital, and nobody finds out until the diagnoses come back months later. This
-repo watches each month's images for that shift before any label arrives, raises an alert a
-person acts on, and lets a retrained model replace the current one only if it wins under a rule
+repo is built to watch each month's images for that shift before any label arrives, raise an alert a
+person acts on, and let a retrained model replace the current one only if it wins under a rule
 written down before the run.
 
 ```mermaid
 flowchart LR
-  ISIC[Public ISIC images] --> LAKE[(Databricks Delta<br/>bronze, silver, gold)]
-  LAKE --> TRAIN[Training on serverless GPU]
-  TRAIN --> REG[Unity Catalog registry<br/>alias champion]
-  REG --> MONTH[Monthly job: input checks,<br/>scoring, drift test, targets]
-  MONTH -->|alert| HUMAN[A person: runbook,<br/>report review queue]
-  MONTH --> CHAL[Challenger retrained<br/>scored on the same images]
-  CHAL -->|promoted only if it wins<br/>and the owner approves| REG
+  ISIC["Public ISIC images"] --> LAKE[("Databricks Delta<br/>bronze, silver, gold")]
+  LAKE --> TRAIN["Training on serverless GPU"]
+  TRAIN --> REG["Unity Catalog registry<br/>alias champion"]
+  REG --> MONTH["Monthly job: input checks,<br/>scoring, drift test, targets"]
+  MONTH -->|alert| HUMAN["A person: runbook,<br/>report review queue"]
+  HUMAN -.->|started by hand| CHAL["Challenger retrained, scored with<br/>the champion on held-out images"]
+  CHAL -.->|"promoted only if it wins<br/>and the owner approves"| REG
 ```
 
 The monthly job's input checks and alert path have run on Databricks in its rehearsal copy
 ([run 231655495601542](results/phase3/rehearsal/run_s15.json), 2026-12-04);
-the scheduled job runs an older copy until it is redeployed.
+the alert fails the run by design, and attempt 0 is the evidence. The scheduled job runs an older
+copy until it is redeployed. Dashed lines are steps a person starts by hand.
 
 | The three numbers | Result | Evidence (committed file, run) |
 | --- | --- | --- |
