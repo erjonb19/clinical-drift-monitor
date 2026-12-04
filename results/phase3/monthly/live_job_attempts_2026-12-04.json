@@ -1,0 +1,8 @@
+{
+  "what": "Attempts per run of the real monthly job (cdm-phase3-monthly-drift, 524433148303929), checked after silent failure #17 to see whether serverless auto-optimization had retried it. Read by Claude from the owner's laptop on 2026-12-04 with `databricks jobs list-runs --job-id 524433148303929` and `databricks jobs get-run <run_id>` (read-only); transcribed from the printed output, not a file written by Databricks.",
+  "runs": [
+    {"run_id": "451023807662308", "trigger": "PERIODIC", "start_utc": "2026-12-01 06:00", "result_state": "SUCCESS", "tasks": [{"task_key": "monthly_drift", "attempt_number": 0, "result_state": "SUCCESS"}], "repairs": 0},
+    {"run_id": "830837634650904", "trigger": "ONE_TIME", "start_utc": "2026-10-23 02:02", "result_state": "SUCCESS", "tasks": [{"task_key": "monthly_drift", "attempt_number": 0, "result_state": "SUCCESS"}], "repairs": 0}
+  ],
+  "finding": "Each run had one attempt (attempt 0), so the real job was not retried."
+}
