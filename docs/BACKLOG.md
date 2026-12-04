@@ -1346,13 +1346,14 @@ engineering job. A hiring manager understands it in two minutes, and the owner c
 part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04.
 Each item ends with one "why" question to the owner, which Claude does not answer.
 
-48. [ ] **README front page.** The top of the README, about 40 lines: the problem in two
+48. [x] **README front page.** The top of the README, about 40 lines: the problem in two
     sentences, one diagram of the system, and three numbers: time to detect drift, the
     false-alarm rate, and the champion vs challenger verdict.
     - **Done when:** the top of `README.md` (about 40 lines) has the two-sentence problem, one
       diagram and the three numbers; every number links to a committed evidence file and names
       its run ID; a number with no committed run reads "pending" and names the run that will
       produce it. No estimate appears as a result.
+    - **Done 2026-12-04:** the README opens with the problem in two sentences, one diagram and three numbers; the champion vs challenger verdict links `results/phase3/challenger/decision.json` (run 166753628676131); time to detect and the false-alarm rate read pending, naming item 15's split run.
 49. [ ] **Demo and alert guide.** The owner reverses the 2026-12-03 decision to drop the demo
     recording (2026-12-04). `docs/demos/walkthrough.md`: a three-minute script, scene by scene,
     with the exact commands and what the owner says in plain words; an owner step to record it.
