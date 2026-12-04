@@ -281,7 +281,8 @@ gets a **Blocked:** line with the reason.
      not made here).
    - **Owner decision, 2026-12-03:** wait for the S16 challenger run's result before choosing.
    - **2026-12-04, S16 done:** the registry holds two versions: v1 (`model_gen=v2`, tagged by
-     `move_champion.py --tag 1 model_gen v2 --apply`, alias `champion`) and v2 (`model_gen=v3`,
+     `move_champion.py --tag 1 model_gen v2 --apply`, alias `champion`; read back in
+     `results/phase3/registry/readback_2026-12-04.json`) and v2 (`model_gen=v3`,
      `decision=rejected`). As expected, v2 was rejected, so `move_champion.py` refuses to promote
      it and the forward-and-back drill cannot run with it. **For the owner:** keep waiting for a
      promoted challenger, or accept the drill on a rejected version (a rule change).
@@ -347,10 +348,17 @@ gets a **Blocked:** line with the reason.
      client validation -1.59 points against the -1.0 limit, so **not promoted**
      (`results/phase3/challenger/decision.json`, SHA-256 8f8a076c...). The challenger is
      registered as version 2 (`model_gen=v3`, `decision=rejected`, no alias;
-     `results/phase3/challenger/registry/lineage.json`); the `champion` alias stays on v1,
-     read back from Unity Catalog on 2026-12-04. The gains equal the 2026-10-23 run's to every
-     printed digit (same data, seeds and recipe), as the spec predicted. This time the weights
-     are kept (`challenger_models.json`).
+     `results/phase3/challenger/registry/lineage.json`); the `champion` alias stays on v1
+     (read back from Unity Catalog on 2026-12-04, `results/phase3/registry/readback_2026-12-04.json`,
+     transcribed from the printed output). The verdict is the one the spec expected (not
+     promoted); the gains also equal the 2026-10-23 run's to every printed digit, which follows
+     from deterministic training on the same data and seeds (`results/phase2/gpu_check.json`:
+     `same_seed_identical_weights: true`), not from a reused file (new fields, run ID and
+     weights hashes). This time the weights are kept (`challenger_models.json`). **Stale text in
+     the record:** `decision.json`'s `next_step` says "champion kept; no registry change", but
+     the job's `register` task did register v2; the text is hard-coded in
+     `databricks/notebooks/retrain.py`. The record is left as written (its SHA-256 is a registry
+     tag); the notebook's text is to change before its next run (it needs restaging then anyway).
 
 4. [ ] **SLOs as model targets**, such as a minimum melanoma sensitivity, written in the README,
    with an alert when drift breaks a target.
