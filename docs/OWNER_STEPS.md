@@ -315,6 +315,16 @@ balanced accuracy target. If that repeats, the run saves every month, then fails
 real hospitals, not staged drift, written only to the rehearsal tables and folder. It runs on
 serverless CPU (Free Edition), like the 23 October replay of 12 months.
 
+2026-12-03: the rehearsal's notebook and wheel were restaged from main (a6900f8), and the job is
+reset from `databricks/monthly_drift_rehearsal_job.json` before step 1, so this run also runs the
+input contract (item 18) on each month and records its counts in each month's row (month 1, from
+20 November, ran without it):
+```powershell
+git checkout main
+git pull
+.venv\Scripts\python.exe scripts\deploy_databricks.py --job databricks\monthly_drift_rehearsal_job.json
+```
+
 1. Start it, overriding only `count`:
    ```powershell
    New-Item -ItemType Directory -Force .\dist | Out-Null
