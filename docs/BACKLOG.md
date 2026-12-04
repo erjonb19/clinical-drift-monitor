@@ -1285,8 +1285,7 @@ change only the owner can make (repository settings, accounts, consoles).
 
 Goal (owner): the repo helps the owner get a data engineering, AI engineering or forward deployed
 engineering job. A hiring manager understands it in two minutes, and the owner can explain every
-part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04
-(owner, 2026-12-04: before item 21's remaining steps).
+part. Worked in this order, one PR per item, after the S15 and S16 steps of 2026-12-03 and 04.
 Each item ends with one "why" question to the owner, which Claude does not answer.
 
 48. [ ] **README front page.** The top of the README, about 40 lines: the problem in two
