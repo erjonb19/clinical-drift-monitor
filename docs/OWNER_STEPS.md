@@ -11,6 +11,30 @@ Commands assume PowerShell in the repository folder on the laptop (`cd` there fi
 also assume the GitHub CLI (`gh`) and the Databricks CLI (`databricks`) are installed and
 logged in, as for earlier deploys.
 
+## Decisions (owner, 2026-12-03)
+
+Given in chat to the laptop session of 2026-12-03, which ran the Databricks CLI and `gh`:
+
+- Approved to run, in order: S16 steps 4 to 8 (the challenger job, started once; on a task
+  failure stop and do not rerun), the rehearsal restage from main (S11 step 2) and its job
+  file, S15 (count 9), and S17 (the ID export, once).
+- Ask first: S14 or any other delete, item 14's 5,000-image run, anything that could cost
+  money, any new dependency, any change to `.claude/settings.json`, and anything that needs a
+  key or secret (for S3 and S18 the owner types the value into the prompt).
+- Ask first, even in auto mode, before any script that writes to Databricks other than through
+  the `databricks` CLI, including `scripts/stage_research_job.py`,
+  `scripts/deploy_databricks.py` and `scripts/move_champion.py --apply`.
+- Security exception: the laptop session uses the owner's personal Databricks admin login until
+  item 19's service principals exist (`docs/security-exceptions.md`).
+- Backlog: item 8, the Gemini-written report counts; item 13, ONNX dropped, int8 kept for
+  after S17; item 7, wire the registry load into the rehearsal before S15 only if it fits in the
+  restage (it did not; reasons under item 7); item 2, wait for the S16 result; item 12 dropped;
+  item 20 on hold. From PLAN.md: Phase 6, batch-level drift and `diagnosis_confirm_type` stay
+  as later; the gold recompute checked and settled; the demo recording and the two open
+  questions dropped.
+- Check runs with one-off commands, no background watchers; stage files by name; fix or merge
+  Dependabot #169.
+
 ## Open
 
 ### S2. Create the watchdog's view-only service principal (item 1; after Thanksgiving)
