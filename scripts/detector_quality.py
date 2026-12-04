@@ -17,7 +17,13 @@ Approved by the owner on 2026-11-09 to run on a GitHub Actions runner (dispatch 
 Images and scores stay in the work folder (never committed). Unverified until the first run:
 the ISIC endpoint's response fields, as in scripts/make_smoke_manifest.py.
 
-Usage: python scripts/detector_quality.py {fetch,score,simulate} --work <folder> [--bundle <dir>]
+  cells, post, combine   the same simulation in parts, for runner jobs under their time limit:
+            the cells; slices of the post-replay months (--first, --last); then results.json
+  time      speed of one sequence and one post-replay month on made-up arrays of the real
+            shapes, with an estimate of the full run (no data needed)
+
+Usage: python scripts/detector_quality.py {fetch,score,simulate,cells,post,combine,time}
+       [--work <folder>] [--bundle <dir>] [--first N --last M] [--parts <folder>] [--out <file>]
 """
 
 from __future__ import annotations
@@ -193,13 +199,24 @@ def score(work: Path, bundle: Path) -> None:
     }, indent=2))  # fmt: skip
 
 
-def simulate(work: Path, repeats: int | None = None) -> dict[str, Any]:
-    """``repeats`` overrides the spec's 200 in tests only."""
+def _repeats(spec: dict[str, Any], repeats: int | None) -> int:
+    return repeats or int(str(spec["repeats"]).split()[0])
+
+
+def n_cells(spec: dict[str, Any]) -> int:
+    """The cells' count: the control, each image shift's sizes times the shares, the age mixes.
+    The post-replay check is seeded with the next index, so a part that runs only that check
+    can seed it without running the cells."""
+    image = sum(len(spec["shifts"][k]["sizes"]) for k in ("blur", "brightness", "jpeg"))
+    return 1 + image * len(spec["share_shifted"]) + len(spec["shifts"]["age_mix"]["sizes"])
+
+
+def simulate_cells(work: Path, repeats: int | None = None) -> dict[str, Any]:
+    """The 12-month sequences of every cell, with their paired controls (the fast part)."""
     spec = json.loads(SPEC_PATH.read_text())
     z = np.load(work / "scores.npz")
-    meta = json.loads((work / "score_meta.json").read_text())
     baseline, pool = z["val/none:0/ood"], z["test/none:0/ood"]
-    repeats = repeats or int(str(spec["repeats"]).split()[0])
+    repeats = _repeats(spec, repeats)
     cells: list[dict[str, Any]] = []
     index = 0
 
@@ -228,15 +245,52 @@ def simulate(work: Path, repeats: int | None = None) -> dict[str, Any]:
     for p in spec["shifts"]["age_mix"]["sizes"]:
         summary = cell(old=old, old_share=float(p), known=known)
         cells.append({"shift": "age_mix", "size": p, "share": None, **summary})
-    first = {k: z[f"val/none:0/{k}"] for k in ("ood", "features")}
-    base_set = {**first, "predicted": z["val/none:0/probs"].argmax(1),
+    if index != n_cells(spec):
+        raise RuntimeError(f"ran {index} cells, n_cells says {n_cells(spec)}")
+    return {
+        "part": "cells",
+        "repeats": repeats,
+        "cells": cells,
+        "pool_aged_75_or_over": int(old.sum()),
+        "pool_age_unknown": int((~known).sum()),
+    }
+
+
+def post_months(spec: dict[str, Any], repeats: int | None = None) -> int:
+    return _repeats(spec, repeats) * dq.MONTHS
+
+
+def simulate_post(
+    work: Path, first: int, last: int | None, repeats: int | None = None
+) -> dict[str, Any]:
+    """The post-replay rule's alarm counts for months ``first`` to ``last - 1`` (the slow part,
+    split across runner jobs); ``combine`` adds the slices up."""
+    spec = json.loads(SPEC_PATH.read_text())
+    z = np.load(work / "scores.npz")
+    base_set = {"ood": z["val/none:0/ood"], "features": z["val/none:0/features"],
+                "predicted": z["val/none:0/probs"].argmax(1),
                 "top_prob": z["val/none:0/probs"].max(1)}  # fmt: skip
-    pool_set = {"ood": pool, "features": z["test/none:0/features"],
+    pool_set = {"ood": z["test/none:0/ood"], "features": z["test/none:0/features"],
                 "predicted": z["test/none:0/probs"].argmax(1),
                 "top_prob": z["test/none:0/probs"].max(1)}  # fmt: skip
-    post = dq.post_replay_false_alarms(
-        dq.cell_seed(index), base_set, pool_set, len(CLASSES), months=repeats * dq.MONTHS
-    )
+    started = time.perf_counter()
+    counts = dq.post_replay_counts(
+        dq.cell_seed(n_cells(spec)), base_set, pool_set, len(CLASSES),
+        months=post_months(spec, repeats), first=first, last=last,
+    )  # fmt: skip
+    return {"part": "post", **counts, "seconds": round(time.perf_counter() - started)}
+
+
+def combine(
+    work: Path, cells_part: dict[str, Any], post_parts: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """results.json from the parts; refuses parts that do not cover the run exactly."""
+    spec = json.loads(SPEC_PATH.read_text())
+    z = np.load(work / "scores.npz")
+    meta = json.loads((work / "score_meta.json").read_text())
+    baseline, pool = z["val/none:0/ood"], z["test/none:0/ood"]
+    months = post_months(spec, cells_part["repeats"])
+    post = dq.combine_post_replay(post_parts, months)
     means = {
         k.split("/")[1]: float(np.mean(z[k]))
         for k in z.files
@@ -260,32 +314,110 @@ def simulate(work: Path, repeats: int | None = None) -> dict[str, Any]:
         "baseline_images": int(len(baseline)),
         "pool_source": "silver's labelled client images, by ID (config/detector_quality_ids.csv), "
         "fetched from the ISIC Archive at run time; the baseline is rescored on the runner",
-        "pool_aged_75_or_over": int(old.sum()),
-        "pool_age_unknown": int((~known).sum()),
+        "pool_aged_75_or_over": cells_part["pool_aged_75_or_over"],
+        "pool_age_unknown": cells_part["pool_age_unknown"],
         "mean_ood": {"baseline": float(np.mean(baseline)), **means},
         "lower_than_baseline_mean": dq.check_direction(baseline, means),
-        "cells": cells,
+        "cells": cells_part["cells"],
         "post_replay_rule_false_alarms": post,
+        "post_replay_parts": [
+            {k: p[k] for k in ("first", "last", "seconds") if k in p}
+            for p in sorted(post_parts, key=lambda p: p["first"])
+        ],  # fmt: skip
+    }
+
+
+def simulate(work: Path, repeats: int | None = None) -> dict[str, Any]:
+    """The whole simulation in one process; ``repeats`` overrides the spec's 200 in tests only."""
+    cells_part = simulate_cells(work, repeats)
+    spec = json.loads(SPEC_PATH.read_text())
+    post = simulate_post(work, 0, post_months(spec, repeats), repeats)
+    return combine(work, cells_part, [post])
+
+
+def time_units(samples: int = 5) -> dict[str, Any]:
+    """Time one sequence and one post-replay month on made-up arrays of the real shapes (3,210
+    baseline and 3,262 pool images, three seeds' 1280-wide features), to estimate the full run on
+    this machine before starting it. Values are random: speed only, no result."""
+    spec = json.loads(SPEC_PATH.read_text())
+    rng = np.random.default_rng(0)
+    width = 3 * 1280
+    base, pool = rng.normal(size=POOL_SIZES["val"]), rng.normal(size=POOL_SIZES["test"])
+    started = time.perf_counter()
+    for r in range(samples * 4):
+        dq.run_sequence(dq.sequence_seed(1, r), base, pool, shifted=pool + 1, share=0.5)
+    per_sequence = (time.perf_counter() - started) / (samples * 4)
+
+    def made_up(n: int) -> dict[str, Any]:
+        return {"ood": rng.normal(size=n),
+                "features": rng.normal(size=(n, width)).astype(np.float32),
+                "predicted": rng.integers(0, len(CLASSES), n),
+                "top_prob": rng.uniform(0.3, 1.0, n)}  # fmt: skip
+
+    b, p = made_up(POOL_SIZES["val"]), made_up(POOL_SIZES["test"])
+    started = time.perf_counter()
+    dq.post_replay_counts(dq.cell_seed(0), b, p, len(CLASSES), months=samples)
+    per_month = (time.perf_counter() - started) / samples
+    repeats = _repeats(spec, None)
+    sequences = repeats * (1 + 2 * (n_cells(spec) - 1))  # the control, and each cell's pairs
+    months = post_months(spec)
+    return {
+        "what": "speed only, made-up values of the real shapes; not a result",
+        "cpu": platform.processor() or platform.machine(),
+        "samples": samples,
+        "seconds_per_sequence": per_sequence,
+        "seconds_per_post_replay_month": per_month,
+        "sequences": sequences,
+        "post_replay_months": months,
+        "estimate_minutes": {
+            "cells": sequences * per_sequence / 60,
+            "post_replay": months * per_month / 60,
+        },  # fmt: skip
     }
 
 
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("step", choices=["fetch", "score", "simulate"])
-    parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument(
+        "step", choices=["fetch", "score", "simulate", "cells", "post", "combine", "time"]
+    )
+    parser.add_argument("--work", type=Path)
     parser.add_argument("--bundle", type=Path)
     parser.add_argument("--out", type=Path, default=OUT)
+    parser.add_argument("--first", type=int, help="post: first post-replay month (from 0)")
+    parser.add_argument("--last", type=int, help="post: the month after the slice's last")
+    parser.add_argument("--parts", type=Path, help="combine: folder of the parts' JSON files")
     args = parser.parse_args(argv)
-    if args.step == "fetch":
+    if args.step == "time":
+        result = time_units()
+    elif args.work is None:
+        sys.exit(f"{args.step} needs --work")
+    elif args.step == "fetch":
         fetch(args.work)
+        return
     elif args.step == "score":
         if args.bundle is None:
             sys.exit("score needs --bundle (the champion serving bundle)")
         score(args.work, args.bundle)
+        return
+    elif args.step == "cells":
+        result = simulate_cells(args.work)
+    elif args.step == "post":
+        if args.first is None or args.last is None:
+            sys.exit("post needs --first and --last")
+        result = simulate_post(args.work, args.first, args.last)
+    elif args.step == "combine":
+        if args.parts is None:
+            sys.exit("combine needs --parts")
+        parts = [json.loads(f.read_text()) for f in sorted(args.parts.rglob("*.json"))]
+        cells = [p for p in parts if p.get("part") == "cells"]
+        if len(cells) != 1:
+            sys.exit(f"combine needs exactly one cells part, found {len(cells)}")
+        result = combine(args.work, cells[0], [p for p in parts if p.get("part") == "post"])
     else:
         result = simulate(args.work)
-        args.out.write_text(json.dumps(result, indent=2) + "\n")
-        print(f"wrote {args.out}")
+    args.out.write_text(json.dumps(result, indent=2) + "\n")
+    print(f"wrote {args.out}")
 
 
 if __name__ == "__main__":

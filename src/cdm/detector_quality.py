@@ -179,15 +179,55 @@ def post_replay_false_alarms(
     """How often the post-replay rule (any of four label-free signals) alarms on unshifted
     months drawn from the pool. ``baseline`` and ``pool`` hold ``ood``, ``features``,
     ``predicted`` and ``top_prob`` per image."""
+    return combine_post_replay([post_replay_counts(rng, baseline, pool, n_classes, months)], months)
+
+
+SIGNALS = ("ood", "embedding", "prediction_mix", "confidence")
+
+
+def post_replay_counts(
+    rng: np.random.Generator,
+    baseline: Mapping[str, Any],
+    pool: Mapping[str, Any],
+    n_classes: int,
+    months: int,
+    first: int = 0,
+    last: int | None = None,
+) -> dict[str, Any]:
+    """The post-replay rule's alarm counts for months ``first`` to ``last - 1`` of ``months``.
+    Every month's images are still drawn from ``rng`` in order (cheap), so a slice sees exactly
+    the months the whole run would; only the slice's signals are computed (the slow part). The
+    slices of one run, added up by ``combine_post_replay``, give the whole run's result."""
+    last = months if last is None else last
+    if not 0 <= first <= last <= months:
+        raise ValueError(f"slice {first}:{last} is outside 0:{months}")
     hits = 0
-    by_signal = dict.fromkeys(("ood", "embedding", "prediction_mix", "confidence"), 0)
-    for _ in range(months):
+    by_signal = dict.fromkeys(SIGNALS, 0)
+    for m in range(months):
         idx = rng.choice(len(pool["ood"]), size=PER_MONTH, replace=False)
+        if not first <= m < last:
+            continue
         month = {k: np.asarray(v)[idx] for k, v in pool.items()}
         signals = label_free_signals(dict(baseline), month, n_classes)
         hits += month_alert(signals)
         for k in by_signal:
             by_signal[k] += bool(signals[k]["alert"])
+    return {"first": first, "last": last, "months": months, "hits": hits, "by_signal": by_signal}
+
+
+def combine_post_replay(parts: Sequence[Mapping[str, Any]], months: int) -> dict[str, Any]:
+    """The whole run's false-alarm rate from its slices; refuses gaps, overlaps or a slice of
+    another run (a missing part would otherwise give a rate over fewer months, silently)."""
+    spans = sorted((int(p["first"]), int(p["last"])) for p in parts)
+    if any(int(p["months"]) != months for p in parts) or not spans or spans[0][0] != 0:
+        raise ValueError(f"post-replay parts do not cover 0:{months}: {spans}")
+    for (_, end), (start, _) in zip(spans, spans[1:], strict=False):
+        if start != end:
+            raise ValueError(f"post-replay parts leave a gap or overlap: {spans}")
+    if spans[-1][1] != months:
+        raise ValueError(f"post-replay parts do not cover 0:{months}: {spans}")
+    hits = sum(int(p["hits"]) for p in parts)
+    by_signal = {k: sum(int(p["by_signal"][k]) for p in parts) for k in SIGNALS}
     low, high = wilson(hits, months)
     return {"months": months, "rate": hits / months, "wilson_95": [low, high],
             "by_signal": {k: v / months for k, v in by_signal.items()}}  # fmt: skip

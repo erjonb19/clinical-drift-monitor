@@ -5,18 +5,38 @@
 # exported once by the owner), and fails, saying which is missing, until both exist. The images
 # come from the public ISIC Archive and are never committed; results.json (aggregates only, every
 # shift labelled staged) is uploaded as an artifact for the owner to commit.
+#
+# Split into jobs (2026-12-04): the one-job run of 2026-12-04 (47272443156) hit its 340-minute
+# limit in the simulate step after fetching (37 min) and scoring (69 min). Now:
+#   mode=timing  times one sequence and one post-replay month on made-up arrays of the real
+#                shapes and estimates the full run (no data, a few minutes)
+#   mode=full    score (fetch and score, uploads the scores), then in parallel the cells and
+#                `post_parts` slices of the post-replay months (each uploads its own part), then
+#                combine (uploads results.json). The parts give exactly the one-process result
+#                (tests/test_detector_quality.py).
 name: Detector quality (item 15)
 
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "timing (estimate only) or full"
+        type: choice
+        options: [timing, full]
+        default: timing
+      post_parts:
+        description: "full: how many jobs share the post-replay months"
+        type: string
+        default: "6"
 
 permissions:
   contents: read
 
 jobs:
-  detector-quality:
+  timing:
+    if: inputs.mode == 'timing'
     runs-on: ubuntu-latest
-    timeout-minutes: 340
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -28,14 +48,49 @@ jobs:
       # uv.lock records, hash-checked, from releases at least 7 days old. 0.13.4 or later: older
       # uv trusts a compromised root CA (GHSA-hq85-5cpj-mr62). The project's own build backend
       # (setuptools) is pinned by version, not hash: uv does not lock build dependencies.
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - id: setup-uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
         with:
           version: "0.13.7"
           checksum: "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
           enable-cache: false
       - name: Install (locked, CPU torch)
+        env:
+          UV: ${{ steps.setup-uv.outputs.uv-path }}
         run: |
-          uv sync --locked --no-python-downloads --python 3.11 --extra train
+          "$UV" sync --locked --no-python-downloads --python 3.11 --extra train
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: Time one unit of each part
+        run: |
+          python scripts/detector_quality.py time --out timing.json
+          cat timing.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: detector-quality-timing-${{ github.run_id }}
+          path: timing.json
+
+  score:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - id: setup-uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+          checksum: "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
+          enable-cache: false
+      - name: Install (locked, CPU torch)
+        env:
+          UV: ${{ steps.setup-uv.outputs.uv-path }}
+        run: |
+          "$UV" sync --locked --no-python-downloads --python 3.11 --extra train
           echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
       - name: Champion bundle (release asset, SHA-256 checked)
         run: |
@@ -57,8 +112,166 @@ jobs:
         run: python scripts/detector_quality.py fetch --work /tmp/dq
       - name: Score (CPU)
         run: python scripts/detector_quality.py score --work /tmp/dq --bundle "$BUNDLE"
-      - name: Simulate
-        run: python scripts/detector_quality.py simulate --work /tmp/dq --out results.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: detector-quality-scores
+          path: |
+            /tmp/dq/scores.npz
+            /tmp/dq/score_meta.json
+            /tmp/dq/manifest.csv
+          retention-days: 7
+
+  plan:
+    if: inputs.mode == 'full'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      slices: ${{ steps.slices.outputs.slices }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: slices
+        env:
+          POST_PARTS: ${{ inputs.post_parts }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          spec = json.load(open("results/phase3/detector_quality/spec.json"))
+          months = int(str(spec["repeats"]).split()[0]) * 12
+          n = int(os.environ["POST_PARTS"])
+          if not 1 <= n <= 20:
+              raise SystemExit("post_parts must be 1 to 20")
+          cuts = [round(i * months / n) for i in range(n + 1)]
+          slices = [{"first": a, "last": b} for a, b in zip(cuts, cuts[1:])]
+          print(slices)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"slices={json.dumps(slices)}\n")
+          PY
+
+  cells:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - id: setup-uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+          checksum: "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
+          enable-cache: false
+      - name: Install (locked, CPU torch)
+        env:
+          UV: ${{ steps.setup-uv.outputs.uv-path }}
+        run: |
+          "$UV" sync --locked --no-python-downloads --python 3.11 --extra train
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: The scores (this run's score job)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_id }}
+        run: gh run download "$RUN" --repo "$REPO" --name detector-quality-scores --dir /tmp/dq
+      - name: Cells
+        run: python scripts/detector_quality.py cells --work /tmp/dq --out part-cells.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: detector-quality-part-cells
+          path: part-cells.json
+
+  post:
+    needs: [score, plan]
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      matrix:
+        slice: ${{ fromJSON(needs.plan.outputs.slices) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - id: setup-uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+          checksum: "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
+          enable-cache: false
+      - name: Install (locked, CPU torch)
+        env:
+          UV: ${{ steps.setup-uv.outputs.uv-path }}
+        run: |
+          "$UV" sync --locked --no-python-downloads --python 3.11 --extra train
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: The scores (this run's score job)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_id }}
+        run: gh run download "$RUN" --repo "$REPO" --name detector-quality-scores --dir /tmp/dq
+      - name: Post-replay months
+        env:
+          FIRST: ${{ matrix.slice.first }}
+          LAST: ${{ matrix.slice.last }}
+        run: |
+          python scripts/detector_quality.py post --work /tmp/dq --first "$FIRST" --last "$LAST" \
+            --out "part-post-$FIRST.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: detector-quality-part-post-${{ matrix.slice.first }}
+          path: part-post-*.json
+
+  combine:
+    needs: [cells, post]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.11"
+      - id: setup-uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.13.7"
+          checksum: "c5221ff41b7892bfc223543883600125f6a47fe845093e0f5bdff4f359196d83"
+          enable-cache: false
+      - name: Install (locked, CPU torch)
+        env:
+          UV: ${{ steps.setup-uv.outputs.uv-path }}
+        run: |
+          "$UV" sync --locked --no-python-downloads --python 3.11 --extra train
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+      - name: The scores and every part
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_id }}
+        run: |
+          gh run download "$RUN" --repo "$REPO" --name detector-quality-scores --dir /tmp/dq
+          gh run download "$RUN" --repo "$REPO" --pattern "detector-quality-part-*" --dir /tmp/parts
+      - name: Combine (refuses missing or overlapping parts)
+        run: python scripts/detector_quality.py combine --work /tmp/dq --parts /tmp/parts --out results.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: detector-quality-${{ github.run_id }}

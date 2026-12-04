@@ -169,3 +169,32 @@ def test_the_kept_input_gives_exactly_what_eval_transform_gives() -> None:
         [transforms.ToTensor(), transforms.Normalize(IMAGENET_MEAN, IMAGENET_STD)]
     )
     assert float((eval_transform(224)(original) - tensor(dq.to_input(original))).abs().max()) == 0
+
+
+def test_the_parts_add_up_to_the_one_process_run(tmp_path: Path) -> None:
+    """The runner splits the slow post-replay check across jobs; the parts must give exactly
+    the one-process result (each slice still draws every month, so the seeds line up)."""
+    _fake_scores(tmp_path)
+    script = _script()
+    whole = script.simulate(tmp_path, repeats=3)
+    months = script.post_months(json.loads(script.SPEC_PATH.read_text()), 3)
+    parts = [script.simulate_post(tmp_path, a, b, 3) for a, b in ((0, 7), (7, 20), (20, months))]
+    split = script.combine(tmp_path, script.simulate_cells(tmp_path, 3), parts)
+    assert split["post_replay_rule_false_alarms"] == whole["post_replay_rule_false_alarms"]
+    assert split["cells"] == whole["cells"]
+    assert [(p["first"], p["last"]) for p in split["post_replay_parts"]] == [
+        (0, 7), (7, 20), (20, months)
+    ]  # fmt: skip
+
+
+def test_combining_refuses_a_missing_or_overlapping_part() -> None:
+    def part(a: int, b: int) -> dict[str, Any]:
+        return {"first": a, "last": b, "months": 36, "hits": 0,
+                "by_signal": dict.fromkeys(dq.SIGNALS, 0)}  # fmt: skip
+
+    assert dq.combine_post_replay([part(0, 20), part(20, 36)], 36)["months"] == 36
+    for parts in ([part(0, 20)], [part(0, 20), part(21, 36)], [part(0, 21), part(20, 36)], []):
+        with pytest.raises(ValueError):
+            dq.combine_post_replay(parts, 36)
+    with pytest.raises(ValueError):
+        dq.post_replay_counts(np.random.default_rng(0), {}, {"ood": np.zeros(400)}, 7, 36, 30, 40)
