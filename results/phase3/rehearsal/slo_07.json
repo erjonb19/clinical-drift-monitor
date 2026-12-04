@@ -1,0 +1,29 @@
+{
+  "rehearsal": "backlog item 1's scheduled rehearsal: separate tables and folder",
+  "melanoma_referral_sensitivity": {
+    "months": [
+      5,
+      6
+    ],
+    "melanoma_images": 110,
+    "melanoma_referred": 105,
+    "sensitivity": 0.9545454545454546,
+    "wilson_95": [
+      0.8979840649336309,
+      0.9804305393407652
+    ],
+    "target": 0.9,
+    "status": "met"
+  },
+  "delayed_balanced_accuracy": {
+    "month": 6,
+    "value": 0.6245248761060294,
+    "target": 0.55,
+    "status": "met"
+  },
+  "abstain_share": {
+    "value": 0.10437710437710437,
+    "target": 0.15,
+    "status": "met"
+  }
+}

@@ -403,6 +403,17 @@ gets a **Blocked:** line with the reason.
      9, delayed accuracy in month 10), so this run should end in "ALERT (not a job error)" and
      send the failure email: live evidence for this item and for item 4's "a broken target raises an
      alert". Real images, labelled a rehearsal.
+   - **2026-12-04, S15 ran (run 231655495601542; evidence in `results/phase3/rehearsal/`,
+     `run_s15.json`):** attempt 0 saved months 2 to 10 and failed with "ALERT (not a job error)"
+     for months 8 to 10, as designed. Serverless auto-optimization then retried the task twice
+     although the job set `max_retries: 0`, and the retries ran months 11 to 28 (silent failure
+     #17; fixed in #174, live jobs not yet redeployed). Only attempt 0 is evidence. **Differs
+     from the October record:** month 7 did not alert (the input contract quarantined 3
+     near-duplicates, leaving 98 skin type II images, under the 100 minimum), and months 9 and 10
+     broke melanoma referral sensitivity (0.892 on months 7 and 8, 111 melanomas, against 0.90;
+     October's records had no referral count, so it was never judged). **Not ticked (owner,
+     2026-12-04):** items 4 and 5 wait; whether the failure email reached the owner is not
+     reported yet.
 
 6. [x] **Tests and model evals in CI** on every push, with pass and fail thresholds.
    - **Done when:** CI runs the tests and the eval gate on every push and pull request, the
@@ -806,7 +817,7 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       building" section: the decision key stays `promoted`, and the serving bundle is checked
       before registration rather than rebuilt by `promote_challenger`.
 
-18. [ ] **An input contract for images.** Before scoring, each image is checked: format,
+18. [x] **An input contract for images.** Before scoring, each image is checked: format,
     resolution, aspect ratio, blur, exposure, and duplicates (perceptual hash); failures are
     quarantined with a reason, counted per month, and alerted on a spike, in the API and in the
     monthly job alike.
@@ -853,6 +864,11 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       step S15's months 2 to 10 carry the `input_contract` counts. The rehearsal's month 1
       (20 November) ran without the contract, so it is not comparable with months 2 to 10 on
       this. Not ticked until that run's month files are committed.
+    - **Done 2026-12-04:** S15's attempt 0 (run 231655495601542) ran the contract on months 2 to
+      10; each committed month file (`results/phase3/rehearsal/month_02.json` to `month_10.json`)
+      carries `input_contract` counts: 1 to 9 images a month quarantined, all as near-duplicates,
+      no spike; blur and exposure flagged only (report-only). Rehearsal tables, real images in a
+      chosen order. The bad-image tests are `tests/test_contract.py` and `tests/test_api.py`.
 
 19. [ ] **Least-privilege access.** The watchdog's service principal (item 1) can view one job
     and nothing else, with the `users` group's default grants checked and removed; the

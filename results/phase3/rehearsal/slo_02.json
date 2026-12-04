@@ -1,0 +1,23 @@
+{
+  "rehearsal": "backlog item 1's scheduled rehearsal: separate tables and folder",
+  "melanoma_referral_sensitivity": {
+    "status": "insufficient_data",
+    "months": [
+      1
+    ],
+    "melanoma_images": 43,
+    "reason": "fewer than 100 melanoma images in the labelled months",
+    "target": 0.9
+  },
+  "delayed_balanced_accuracy": {
+    "month": 1,
+    "value": 0.6429566240846245,
+    "target": 0.55,
+    "status": "met"
+  },
+  "abstain_share": {
+    "value": 0.06484641638225255,
+    "target": 0.15,
+    "status": "met"
+  }
+}
