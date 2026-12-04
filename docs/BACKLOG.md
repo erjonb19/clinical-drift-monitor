@@ -284,8 +284,8 @@ gets a **Blocked:** line with the reason.
      `move_champion.py --tag 1 model_gen v2 --apply`, alias `champion`; read back in
      `results/phase3/registry/readback_2026-12-04.json`) and v2 (`model_gen=v3`,
      `decision=rejected`). As expected, v2 was rejected, so `move_champion.py` refuses to promote
-     it and the forward-and-back drill cannot run with it. **For the owner:** keep waiting for a
-     promoted challenger, or accept the drill on a rejected version (a rule change).
+     it and the forward-and-back drill cannot run with it.
+   - **Owner decision, 2026-12-04:** keep waiting for a promoted challenger; no rule change.
 
 3. [x] **Champion vs challenger.** The current model (v1) is the champion and v2 is the
    challenger. Score both on the same data, compare them, and promote the challenger only if it
@@ -805,6 +805,15 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       saying which is missing, until both exist.
     - **2026-11-24:** (1) is met: the champion bundle is a release asset (S1, 2026-11-18). (2)
       is owner step S17 in `docs/OWNER_STEPS.md`.
+    - **2026-12-04, the first run did not finish:** run 47272443156 (main at 6d94a48) fetched the
+      6,472 images (37 min) and scored them (69 min), then hit the job's 340-minute limit in the
+      simulate step; no artifact, no result. **Split (#177):** a timing run on a runner
+      (47355353912; made-up arrays of the real shapes, 5 samples, speed only) measured 8.02 s per
+      post-replay month and 0.0255 s per sequence: about 321 min for the 2,400 post-replay months
+      and 7 min for the 15,800 sequences, an estimate, not a result. The workflow now scores in
+      one job, then runs the cells and 4 slices of the post-replay months (about 80 min each by
+      that estimate) in parallel, each uploading its part, and combines them (exactly the
+      one-process result, tested). The full run waits for the owner's go.
 
 16. [ ] **Shadow scoring.** The challenger scores the same monthly images as the champion
     without serving them; both scores land in the audit table with the model version, and a

@@ -1,0 +1,13 @@
+{
+  "what": "speed only, made-up values of the real shapes; not a result",
+  "cpu": "x86_64",
+  "samples": 5,
+  "seconds_per_sequence": 0.025504382149999928,
+  "seconds_per_post_replay_month": 8.0166739748,
+  "sequences": 15800,
+  "post_replay_months": 2400,
+  "estimate_minutes": {
+    "cells": 6.716153966166647,
+    "post_replay": 320.666958992
+  }
+}
