@@ -97,92 +97,69 @@ Given in chat to the laptop session of 2026-12-03, which ran the Databricks CLI 
 5. Tell Claude where you put it (an unlisted video link or a file outside the repo). Video files
    are not committed.
 
-### S2. Create the watchdog's view-only service principal (item 1; after Thanksgiving)
-
-Waits until after Thanksgiving (owner, 2026-11-16); not needed for item 1 to close.
+### S2. Create the watchdog's view-only service principal (item 1; about 10 minutes, browser)
 
 - [ ] Done
 
-**Why:** Databricks does not email about a scheduled run that never starts, which is what
-happened on 1 November. The watchdog (`.github/workflows/drift-watchdog.yml`, 07:17 UTC on the
-2nd) asks the Jobs API whether the monthly job ran. It needs its own identity, with **Can View**
-on that one job and nothing granted directly beyond it. Like every new identity it also joins
-the workspace `users` group and gets whatever that group holds (step 6 checks what that is).
-Until it exists, every watchdog run fails as "not configured".
+**Why:** Databricks sends no email when a scheduled run never starts (1 November). The
+watchdog (`.github/workflows/drift-watchdog.yml`, 07:17 UTC on the 2nd) asks the Jobs API
+whether the monthly job ran; it needs its own identity that can view that one job and nothing
+else. Until then every watchdog run fails as "not configured".
 
-1. In the Databricks workspace, click your user icon (top right), then **Settings**.
-2. Go to **Identity and access**. Next to **Service principals**, click **Manage**, then
-   **Add service principal**, then **Add new**. Name it `cdm-watchdog` and click **Add**.
-3. Open `cdm-watchdog`. On its **Configurations** tab, leave only **Workspace access**
-   ticked. The API needs it. Untick anything else, such as Databricks SQL access or cluster
-   creation.
-4. On its **Secrets** tab, click **Generate secret**. Leave the window open: S3 copies the
-   **Client ID** and the **Secret** from it, and the secret is shown only once. Note the
-   secret's expiry date: when it expires, the watchdog reports "inconclusive" until a new
-   secret is generated and S3 step 3 is repeated.
-5. Give it view access to the monthly job only. Go to **Jobs & Pipelines** and open
-   `cdm-phase3-monthly-drift` (job 524433148303929). Click **Permissions** (or the **⋮** menu,
-   then **Edit permissions**), add `cdm-watchdog` with **Can View**, and click **Save**.
-   Don't grant it anything else.
+1. Open the Databricks workspace. Click your user icon (top right), then **Settings**.
+2. Click **Identity and access**. Next to **Service principals** click **Manage**, then **Add
+   service principal**, then **Add new**. Name: `cdm-watchdog`. Click **Add**.
+3. Open `cdm-watchdog`, tab **Configurations**: leave only **Workspace access** ticked.
+4. Tab **Secrets**: click **Generate secret**. Keep this window open for S3 (the secret shows
+   once). Write down only its expiry date.
+5. Go to **Jobs & Pipelines**, open `cdm-phase3-monthly-drift` (job 524433148303929), click
+   **Permissions**, add `cdm-watchdog` with **Can View**, click **Save**. Grant nothing else.
+6. Open **Catalog**, select `workspace`, tab **Permissions**. Tell Claude what `users` (or "All
+   workspace users") holds there. Change nothing.
 
-6. Check what the `users` group gives it: open **Catalog**, select the `workspace` catalog,
-   then its **Permissions** tab, and look for `users` (or "All workspace users"). Tell Claude
-   what it lists; nothing needs changing unless it is more than read access.
+If a label differs, stop and tell Claude what you see.
 
-If a label differs from these, stop and tell Claude what you see. Don't give the principal any
-wider access to work around it.
-
-### S3. Add the three repository secrets for the watchdog (item 1; after Thanksgiving)
-
-Waits until after Thanksgiving (owner, 2026-11-16); not needed for item 1 to close.
+### S3. Add the three repository secrets for the watchdog (item 1; about 5 minutes, PowerShell)
 
 - [ ] Done
 
-**Why:** the watchdog reads its credential from GitHub secrets. Only the scheduled or
-hand-started watchdog uses them; pushes and pull requests never see them.
+**Why:** the watchdog reads its credential from GitHub secrets; pushes and pull requests never
+see them. Each command prompts for the value: paste it into the prompt, never into a chat.
 
-Each command prompts for the value. Paste it into the prompt, not into a chat.
-
-1. The workspace URL, as in your browser's address bar up to `.com`, for example
-   `https://dbc-1234abcd-5678.cloud.databricks.com`:
+1. Workspace URL (your browser's address bar up to `.com`):
    ```powershell
    gh secret set DATABRICKS_HOST --repo erjonb19/clinical-drift-monitor
    ```
-2. The **Client ID** from S2, step 4:
+2. **Client ID** from S2 step 4:
    ```powershell
    gh secret set DATABRICKS_CLIENT_ID --repo erjonb19/clinical-drift-monitor
    ```
-3. The **Secret** from S2, step 4:
+3. **Secret** from S2 step 4, then close that browser window:
    ```powershell
    gh secret set DATABRICKS_CLIENT_SECRET --repo erjonb19/clinical-drift-monitor
    ```
-4. Check that the three names are listed (`gh` never shows the values):
+4. Check the three names are listed (values are never shown):
    ```powershell
    gh secret list --repo erjonb19/clinical-drift-monitor
    ```
 
-### S4. Run the watchdog once for November (item 1; after Thanksgiving)
-
-Waits until after Thanksgiving (owner, 2026-11-16); not needed for item 1 to close.
+### S4. Run the watchdog once for December (item 1; about 5 minutes, PowerShell)
 
 - [ ] Done
 
-**Why:** this proves the credential works before the real check on 2 December. November's
-monthly run never started, so the right answer is **missed**. The run should end in failure,
-with a line starting `MISSED: job 524433148303929 has no run started by its schedule between
-2026-11-01T06:00:00+00:00 and`. A "not configured" or "inconclusive" message means the
-credential or its permission is wrong.
+**Why:** proves the credential works before the 2 January check. The real job's 1 December run
+(451023807662308) was started by its schedule, so the expected answer is a line starting
+`ok:`. "not configured" or "inconclusive" means S2 or S3 is wrong.
 
 1. Start it:
    ```powershell
-   gh workflow run drift-watchdog.yml --repo erjonb19/clinical-drift-monitor -f month=2026-11
+   gh workflow run drift-watchdog.yml --repo erjonb19/clinical-drift-monitor -f month=2026-12
    ```
-2. Wait about ten seconds so the new run exists, then follow it to the end. Pick the newest
-   run (the top one) if asked:
+2. Wait ten seconds, then follow it (pick the top run if asked):
    ```powershell
    gh run watch --repo erjonb19/clinical-drift-monitor
    ```
-3. Print the watchdog's answer (pick the same run if asked) and tell Claude the line it shows:
+3. Print its answer (same run) and tell Claude the line:
    ```powershell
    gh run view --log --repo erjonb19/clinical-drift-monitor | Select-String -Pattern "ok:|MISSED|inconclusive|not configured"
    ```
@@ -217,40 +194,34 @@ writer, grounded (every number matches the month's row). After S18 it also holds
    ```
 3. Tell Claude the branch name; Claude opens the PR and closes item 8 if the Done when is met.
 
-### S18. Set up the Gemini key and run the incident-report eval (item 8)
+### S18. Set up the Gemini key and run the incident-report eval (item 8; about 10 minutes, browser and PowerShell)
 
 - [ ] Done
 
-**Why:** the eval (90 calls: 30 staged scenarios, 3 runs each) and the LLM report for month 9
-run in `.github/workflows/incident-eval.yml`, by hand only, in a GitHub environment
-`llm-eval` that you approve each time. The key lives only in that environment's secret. Free
-tier: no charge. The model is `gemini-2.5-flash` (stable on Google's models page; that it is on
-the free tier for your key is **not checked**). Free-tier limits change often and may be far
-below 91 calls a day: in AI Studio, look up this model's **requests per day** for your key before
-step 4, and tell Claude if the model is not on the free tier. Calls are 7 seconds apart for the
-per-minute limit. The eval resumes: each run makes at most `max_calls` calls and keeps what it
-has, so it can be spread over several days. The prompts hold only staged scenarios and the
-committed replay row: no patient data. (The artifact's folders are `eval` and `review_queue`:
-the upload drops the common `results/phase4` prefix.)
+**Why:** the eval (30 staged scenarios, 3 runs each, 90 calls) and the LLM report for month 9
+run by hand in `.github/workflows/incident-eval.yml`, inside a GitHub environment `llm-eval`
+that you approve each time. Free tier, no charge. The model is `gemini-2.5-flash`; whether it
+is on the free tier for your key is **not checked**. The prompts hold only staged scenarios and
+the committed replay row. The run resumes, so a low daily limit only spreads it over days.
 
-1. Create a free-tier key at https://aistudio.google.com/apikey (do not paste it anywhere but
-   step 3's prompt).
+1. Browser: create a free-tier key at https://aistudio.google.com/apikey. In AI Studio, note
+   `gemini-2.5-flash`'s **requests per day** for your key. Paste the key nowhere but step 3.
 2. Create the environment with you as the required reviewer:
    ```powershell
    $me = gh api user --jq .id
    gh api -X PUT repos/erjonb19/clinical-drift-monitor/environments/llm-eval -F "reviewers[][type]=User" -F "reviewers[][id]=$me"
    ```
-3. Add the key as the environment's secret (it prompts for the value; nothing is echoed):
+3. Add the key (it prompts; nothing is echoed):
    ```powershell
    gh secret set GEMINI_API_KEY --env llm-eval --repo erjonb19/clinical-drift-monitor
    ```
-4. Start the run, then approve it under Actions → the run → **Review deployments**. Set
-   `max_calls` to the daily limit minus 1 (the report takes one call); `90` if the limit allows.
+4. Start the run. Use `max_calls` = the daily limit minus 1, or 90 if the limit allows:
    ```powershell
    gh workflow run incident-eval.yml --repo erjonb19/clinical-drift-monitor -f month=9 -f max_calls=90 -f write_report=true
    ```
-5. When it ends (every outcome uploads), download the artifact and push it. The last step's
-   exit code says what happened: 0 pass, 1 fail, 2 inconclusive, 3 partial (not all 90 runs yet).
+5. Browser: GitHub, **Actions**, the new run, **Review deployments**, tick `llm-eval`,
+   **Approve and deploy**.
+6. When it ends, push its results on a branch:
    ```powershell
    $Run = gh run list --workflow incident-eval.yml --repo erjonb19/clinical-drift-monitor --limit 1 --json databaseId --jq ".[0].databaseId"
    git checkout main
@@ -258,16 +229,14 @@ the upload drops the common `results/phase4` prefix.)
    git checkout -b owner/incident-eval
    gh run download $Run --repo erjonb19/clinical-drift-monitor --dir dist\incident-eval
    New-Item -ItemType Directory -Force results\phase4\eval | Out-Null
-   Copy-Item dist\incident-eval\incident-eval-$Run\eval\* results\phase4\eval\
-   Copy-Item dist\incident-eval\incident-eval-$Run\review_queue\month_09_gemini.json results\phase4\review_queue\ -ErrorAction SilentlyContinue
+   Copy-Item dist\incident-eval\incident-eval-$Run\eval\* results\phase4\eval   Copy-Item dist\incident-eval\incident-eval-$Runeview_queue\month_09_gemini.json results\phase4eview_queue\ -ErrorAction SilentlyContinue
    git add results\phase4
    git commit -m "Item 8: Gemini eval run and month 9 report"
    git push -u origin owner/incident-eval
    ```
-   Tell Claude the branch name; Claude merges it so the next run resumes from it. If it was
-   partial (3), repeat steps 4 and 5 the next day with `-f write_report=false`, until it ends
-   with 0, 1 or 2. If a run failed with "Gemini refused the request", the key or the model is
-   wrong: tell Claude the HTTP code shown.
+7. Tell Claude the branch name and the run's last exit code (0 pass, 1 fail, 2 inconclusive,
+   3 partial). On 3, repeat steps 4 to 6 the next day with `-f write_report=false`. If it says
+   "Gemini refused the request", tell Claude the HTTP code.
 
 ### S17. Export the detector-quality image IDs once (item 15)
 
