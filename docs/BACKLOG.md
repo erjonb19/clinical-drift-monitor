@@ -826,6 +826,31 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
     - **Today:** champion vs challenger is an offline comparison only (item 3).
     - **Blocked, 2026-11-09:** needs a registered challenger (item 3's GPU run, an (ask)).
     - **2026-12-04:** a registered challenger now exists (v2, rejected; item 3). Not started.
+    - **2026-12-05, written up to the run (not run; owner asked for code up to the run):**
+      `databricks/shadow_scoring_job.json` (one CPU task, no schedule) runs
+      `databricks/notebooks/shadow_scoring.py`: for each named month the registered challenger
+      (item 3's bundle `challenger-item3`, whose bundle version is `v3-challenger-item3`, registered
+      as registry version 2) scores exactly the images the champion
+      scored that month (its rows in `gold_prediction_audit`, matched image by image by SHA-256),
+      writes its rows with its own `model_version` to `gold_prediction_audit_shadow`, and writes
+      `shadow_month_XX.json` with `cdm.shadow.compare` (same top class with a Wilson interval,
+      melanoma-referral and abstain flags each way, top-class counts, and balanced accuracy and
+      melanomas referred when at least 100 images are labelled). OOD scores are not compared
+      across bundles (each detector has its own scale). Both bundles are checked against their
+      evaluated results first (the challenger's are the committed
+      `results/phase3/challenger/serving/results.json`, staged and hash-checked); a month already shadow-scored for that
+      challenger is refused, so after a partial failure the rerun names only the months not yet
+      written. The challenger trained on the labelled Buenos Aires images scored in replay
+      months 5 to 9 (item 3): those images and their patients are left out of every month's
+      labelled comparison and counted beside it. Tested in `tests/test_shadow.py`. Staging:
+      `python scripts/stage_research_job.py shadow_scoring results/phase3/serving/results.json
+      results/phase3/challenger/serving/results.json`. **Two departures from the item's wording, for the
+      owner:** (1) the challenger's rows go to their own table, not `gold_prediction_audit`,
+      because the monthly job, the melanoma backfill and `retrain.py` read that table by month
+      and would count the challenger's rows as the champion's; (2) it is a separate job over
+      months the champion already scored (replay months 1 to 12), not a step inside the monthly
+      run: after the replay the monthly job scores no images, so a monthly run would have
+      nothing to shadow. **Waits on:** the owner's OK of the estimate, staging and a deploy.
 
 17. [ ] **An automated retraining pipeline.** One multi-task Databricks job: a drift alert
     with labels available starts it; train the challenger, evaluate it against the
