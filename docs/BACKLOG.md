@@ -1260,6 +1260,12 @@ change only the owner can make (repository settings, accounts, consoles).
       first imports: `debian-security` 20261124T215723Z and `debian` 20261127T203736Z (from
       snapshot.debian.org's `binfiles?fileinfo=1` record). The base digest is unchanged; the
       PR's own Trivy run is the check. `.trivyignore` stays empty.
+    - **2026-12-05:** the image scan failed on HIGH CVE-2026-107494 (and CVE-2026-124709) in
+      `openssl` and `libssl3t64` 3.5.9-1~deb13u1, fixed in 3.5.10-1~deb13u1 (seen on PR #184,
+      a docs change; `main` builds the same image). `debian-security` is raised to that
+      version's first import, 20261204T051318Z (snapshot.debian.org `srcfiles?fileinfo=1`); it
+      is only in `debian-security`, so `debian` and the base digest are unchanged. The PR's own
+      Trivy run is the check. `.trivyignore` stays empty.
 40. [x] **`.gitignore` covers Section 3.1's secret and state files.**
     - **Done when:** `git check-ignore` matches `.env.local`, `x.pem`, `x.key`, `x.p12`,
       `secrets/a` and `.databrickscfg`, checked by a test.
