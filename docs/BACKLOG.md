@@ -465,16 +465,17 @@ gets a **Blocked:** line with the reason.
        Error in run 231655495601542 of 'cdm-rehearsal-monthly-drift'", run start 05:14:16 UTC,
        duration 19m 34s; the body only says "Task monthly_drift_rehearsal failed with message:
        Workload failed, see run output for details." Recorded in `run_s15.json` (`email`).
-     - *Which attempt:* the run as a whole. 05:14:16 plus 19m 34s is 05:33:50, the end of
-       attempt 2; Databricks sends one failure email per run, when it ends. So it followed the
+     - *Which attempt:* the run as a whole. Only one email arrived, and its 19m 34s matches the
+       whole run: 05:14:16 plus 19m 34s is 05:33:50, the end of attempt 2. So it followed the
        unintended retry's failure (silent failure #17), not attempt 0's alert directly.
      - *"A threshold crossing reaches the owner":* what reached the owner is "the run failed",
        with no month, threshold or the words "ALERT (not a job error)"; an alert and a crash
        send the same email, and only the run output tells them apart. The alert itself is real
        (attempt 0's output), but its content did not reach the owner. **Missing.**
      - *The README states each threshold and why:* met (the "Alerts and model targets" table).
-     - *Also:* the real monthly job runs code 44451c6, which has no alert path (item 4's note),
-       so only the rehearsal can send this email today.
+     - *Also:* the real monthly job runs code 44451c6, which writes a drift `alert` column but
+       never fails the run on it and has no target checks (item 4's note), so only the rehearsal
+       can send this email today.
      - **To close it (owner's choice; no backlog item added):** either accept a failure email
        plus the run output as "reaches the owner" and tick it, or wait until the alert's text
        reaches the owner itself, which needs a change to how the job reports an alert.
