@@ -887,6 +887,17 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
      (alert months 7 to 9 with labels) to a registered version (v2) and a decision file, and the
      alias did not move. **Not ticked:** the run was started by hand, not by a drift alert, and
      the job has no `trigger_check` task or evaluation against `config/slo.json` (item 3's note).
+   - **2026-12-05, the training job written (not run; owner asked for code up to the run):**
+     `databricks/retraining_job.json`: a CPU `trigger_check` task
+     (`databricks/notebooks/retraining_trigger.py`; months already answered by a retraining never
+     trigger again), a condition task that skips the GPU when nothing triggered, `retrain.py`
+     with the trigger's months and item 4's targets on the held-out set (reported beside the
+     rule, not part of it), then the serving bundle and registration, each run under its own run
+     ID. Tested in `tests/test_promotion.py` and `tests/test_retraining_job.py`. Details in the
+     spec's "Built 2026-12-05" section: a run today ends in `no_trigger` (the only alert months
+     with Buenos Aires images, 7 to 9, were answered by the two earlier retrainings).
+     **Waits on:** the owner's OK of the estimate, staging, a deploy, and the open question of
+     whether the monthly job starts it.
 
 18. [x] **An input contract for images.** Before scoring, each image is checked: format,
     resolution, aspect ratio, blur, exposure, and duplicates (perceptual hash); failures are
