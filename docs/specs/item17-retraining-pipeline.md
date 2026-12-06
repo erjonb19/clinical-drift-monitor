@@ -63,7 +63,9 @@ Found when `promote_challenger` was built (`cdm.promotion`); nothing has run:
    `check_registered_model` run as pending, as the rollback steps do (`docs/rollback.md`).
 3. **The trigger on the committed replay is months 7 to 11**, not "9 to 12" as written below:
    months 7 and 8 alerted on skin type II, 9 to 12 on the overall test, and month 12's labels
-   arrive only after the replay.
+   arrive only after the replay. (Superseded 2026-12-05: the job's trigger also requires
+   Buenos Aires images, as `retrain.py` does, so only months 7 to 9 count; see "Built
+   2026-12-05" below.)
 
 ## Tests before any run
 
@@ -114,7 +116,7 @@ the replay's old alerts. Tests: `tests/test_promotion.py`, `tests/test_retrainin
 **What a run would do today (read from committed files, not from the workspace):** the job's
 trigger counts only alert months with Buenos Aires images, the training task's own condition
 (`cdm.promotion.has_new_site_images`; months 10 and 11 alerted but are PAD-UFES months, which
-`retrain.py` refuses). In the replay those are months 7 to 9, and the two earlier retrainings
+`retrain.py` refuses; month 12 too, whose labels never arrived). In the replay those are months 7 to 9, and the two earlier retrainings
 answered all three (`results/phase3/retrain/decision.json`, `results/phase3/challenger/decision.json`).
 So a run today ends at `trigger_check` with `no_trigger`, the GPU task skipped by the condition.
 No new labelled Buenos Aires month arrives after the replay, so the "one approved run from
@@ -132,4 +134,8 @@ condition tasks out for that reason.
 
 **Not built:** the monthly job starting this job on an alert (the spec's open question 1 is
 still the owner's), and the staging values (`STAGE_FIRST`, filled by
-`scripts/stage_research_job.py retraining_trigger,retrain,serving_bundle,register_model ...`).
+`scripts/stage_research_job.py retraining_trigger,retrain,serving_bundle,register_model
+results/phase3/challenger/spec.json results/phase3/retrain/spec.json
+results/phase3/serving/results.json results/phase3/serving/spec.json
+results/phase2/triage/threshold.json config/slo.json`, the files item 3's job staged plus
+`config/slo.json`; `retrain.py` refuses to start without the last two in `files_sha256`).
