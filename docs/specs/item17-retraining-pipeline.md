@@ -63,7 +63,9 @@ Found when `promote_challenger` was built (`cdm.promotion`); nothing has run:
    `check_registered_model` run as pending, as the rollback steps do (`docs/rollback.md`).
 3. **The trigger on the committed replay is months 7 to 11**, not "9 to 12" as written below:
    months 7 and 8 alerted on skin type II, 9 to 12 on the overall test, and month 12's labels
-   arrive only after the replay.
+   arrive only after the replay. (Superseded 2026-12-05: the job's trigger also requires
+   Buenos Aires images, as `retrain.py` does, so only months 7 to 9 count; see "Built
+   2026-12-05" below.)
 
 ## Tests before any run
 
@@ -84,3 +86,56 @@ any GPU time for the evaluate task. **(ask)** before any.
 - Should a scheduled monthly job start the pipeline on its own, or only the owner?
 - Which challenger data: the new site's labelled images only, or those plus the clients'
   training images (today's choice)?
+
+## Built 2026-12-05 (code, not run)
+
+The training job is `databricks/retraining_job.json` (`cdm-item17-retraining`, no schedule):
+
+1. **trigger_check** (CPU, `databricks/notebooks/retraining_trigger.py`): reads every month
+   record in `gold_drift_monthly` and the months earlier retrainings answered (`trigger_months`
+   in `gold_model_decisions` records), applies `cdm.promotion.trigger_check`, and sets the task
+   values `trigger` and `months`. With no trigger it appends a `no_trigger` row (promotion fields
+   null) and the run ends green.
+2. **triggered** (a condition task): `trigger == "true"`; otherwise the GPU task and everything
+   after it are skipped, so no GPU starts.
+3. **train_challenger** (one A10, 45-minute deadline, 60-minute timeout): `retrain.py` with
+   `trigger_months` from the trigger task (each must also pass the notebook's own check: an
+   alert in a month with Buenos Aires images), checkpoints always kept, and item 4's targets
+   (`config/slo.json`) reported for both models on the held-out set beside the rule
+   (`cdm.promotion.held_out_targets`; the abstain share is not measured there, as the task fits
+   no OOD detector). The rule itself is unchanged. `next_step` now says the challenger is
+   registered next and that only `promote_challenger` moves the alias.
+4. **serving_bundle** and 5. **register**: as in item 3's challenger job, alias left empty,
+   `model_gen` v3.
+
+Every output path carries `{{job.run_id}}`, so a second run never meets the first's
+`decision.json`. Months an earlier retraining answered never trigger again
+(`trigger_check(..., decided=...)`): without that, a scheduled job would retrain every month on
+the replay's old alerts. Tests: `tests/test_promotion.py`, `tests/test_retraining_job.py`.
+
+**What a run would do today (read from committed files, not from the workspace):** the job's
+trigger counts only alert months with Buenos Aires images, the training task's own condition
+(`cdm.promotion.has_new_site_images`; months 10 and 11 alerted but are PAD-UFES months, which
+`retrain.py` refuses; month 12 too, whose labels never arrived). In the replay those are months 7 to 9, and the two earlier retrainings
+answered all three (`results/phase3/retrain/decision.json`, `results/phase3/challenger/decision.json`).
+So a run today ends at `trigger_check` with `no_trigger`, the GPU task skipped by the condition.
+No new labelled Buenos Aires month arrives after the replay, so the "one approved run from
+trigger to registered version" needs a new triggering month that does not exist; that is the
+owner's call (for example, a run against months not yet answered on rehearsal tables, which this
+job does not support, or accepting the trigger-check-only run as the evidence it can give).
+
+Other limits: the held-out set has 301 Buenos Aires images, probably under 100 melanomas, so the
+melanoma referral target will likely read `insufficient_data` there; the referral threshold is
+the champion's validation threshold (`v2-ensemble-final-seeds0-1-2`), applied unchanged to the
+challenger; a failed training task writes no decision row, so its months trigger again on the
+next run (harmless while runs are by hand). The condition task carries no retry settings (the
+Jobs API says condition tasks do not support retries); `tests/test_job_retries.py` leaves
+condition tasks out for that reason.
+
+**Not built:** the monthly job starting this job on an alert (the spec's open question 1 is
+still the owner's), and the staging values (`STAGE_FIRST`, filled by
+`scripts/stage_research_job.py retraining_trigger,retrain,serving_bundle,register_model
+results/phase3/challenger/spec.json results/phase3/retrain/spec.json
+results/phase3/serving/results.json results/phase3/serving/spec.json
+results/phase2/triage/threshold.json config/slo.json`, the files item 3's job staged plus
+`config/slo.json`; `retrain.py` refuses to start without the last two in `files_sha256`).

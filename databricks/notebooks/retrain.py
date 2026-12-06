@@ -10,6 +10,10 @@
 # MAGIC With `keep_checkpoints` = true (backlog items 3 and 17, the challenger job), every
 # MAGIC challenger's checkpoints are kept, promoted or not, with a manifest the serving-bundle task
 # MAGIC reads; the default keeps them only on promotion, as the 2026-10-23 run did.
+# MAGIC In item 17's retraining job, `trigger_months` comes from the trigger task
+# MAGIC (`cdm.promotion.trigger_check`: alerted, labels arrived, not answered before); each must
+# MAGIC also pass this notebook's own check below. Item 4's targets (`config/slo.json`) are reported
+# MAGIC on the held-out set for both models beside the rule, not as part of it.
 
 # COMMAND ----------
 
@@ -25,6 +29,7 @@ for name, default in {
     "job_run_id": "",
     "keep_checkpoints": "false",
     "checkpoint_dir": "",
+    "trigger_months": "",
 }.items():
     dbutils.widgets.text(name, default)
 
@@ -60,8 +65,10 @@ from cdm.champion import (
 )
 from cdm.data import eval_transform, train_transform
 from cdm.ood import extract
+from cdm.promotion import held_out_targets
 from cdm.serving import balanced_accuracy
 from cdm.silver import EncodedImages
+from cdm.slo import load_config
 from cdm.splits import CLASSES
 from cdm.train import TrainConfig, build_model, seed_everything, train, weights_hash
 from cdm.vlm import clusters, paired_bootstrap
@@ -87,6 +94,11 @@ assert dbutils.widgets.get("wheel_sha256") == WHEEL_SHA, f"wheel sha256 {WHEEL_S
 FILES = json.loads(dbutils.widgets.get("files_sha256"))
 # The champion check reads the committed validation result, so it must be one of the checked files.
 assert "results/phase3/serving/results.json" in FILES, "files_sha256 must cover the serving results"
+GIVEN_TRIGGER = json.loads(dbutils.widgets.get("trigger_months") or "null")
+if GIVEN_TRIGGER is not None:
+    # Item 17's job: the targets and the referral threshold are read from the checked files.
+    for rel in ("config/slo.json", "results/phase2/triage/threshold.json"):
+        assert rel in FILES, f"files_sha256 must cover {rel}"
 for rel, digest in FILES.items():
     got = hashlib.sha256((REPO / rel).read_bytes()).hexdigest()
     assert got == digest, f"{rel}: sha256 {got}, expected {digest}"
@@ -101,6 +113,13 @@ monthly["ba"] = monthly["summary"].map(
 trigger = monthly[(monthly["alert"]) & (monthly["ba"] > 0)]
 if trigger.empty:
     raise RuntimeError("no alert in a month with Buenos Aires images: nothing to retrain for")
+if GIVEN_TRIGGER is not None:
+    outside = sorted(set(map(int, GIVEN_TRIGGER)) - set(map(int, trigger["month"])))
+    if not GIVEN_TRIGGER or outside:
+        raise RuntimeError(
+            f"trigger months {GIVEN_TRIGGER}: {outside} not an alert with Buenos Aires images"
+        )
+    trigger = trigger[trigger["month"].isin([int(m) for m in GIVEN_TRIGGER])]
 print("trigger months:", sorted(trigger["month"]), flush=True)
 
 # COMMAND ----------
@@ -249,6 +268,28 @@ val_change = (
     - metrics["champion"]["client_val_balanced_accuracy"]
 )
 promoted = bool(gain >= 0.02 and paired["balanced_accuracy"]["low"] > 0 and val_change >= -0.01)
+if GIVEN_TRIGGER is not None:
+    SLO = load_config(REPO / "config/slo.json")
+    REFER = float(
+        json.loads((REPO / "results/phase2/triage/threshold.json").read_text())["thresholds"][
+            "v2-ensemble-final-seeds0-1-2"
+        ]
+    )
+    TARGETS = {k: held_out_targets(y_held, np.exp(ens[k]["held"]), REFER, SLO) for k in ens}
+else:
+    TARGETS = None
+if KEEP:
+    NEXT = (
+        "registered by the next task whatever the rule says; the champion alias moves only when the owner "
+        "runs promote_challenger"
+        + ("" if promoted else ", which refuses: the rule did not promote")
+    )
+else:
+    NEXT = (
+        "rebuild a serving bundle for the challenger before any registry change"
+        if promoted
+        else "champion kept; no registry change"
+    )
 decision = {
     "spec": "results/phase3/retrain/spec.json",
     "code_version": CODE, "wheel_sha256": WHEEL_SHA, "ran_on": f"Databricks serverless GPU (A10), job run {JOB_RUN}",
@@ -258,7 +299,8 @@ decision = {
     "paired_bootstrap_held_out": paired,
     "rule": "gain >= 2.0 points, paired lower bound > 0, client validation change >= -1.0 point",
     "promoted": promoted,
-    "next_step": "rebuild a serving bundle for the challenger before any registry change" if promoted else "champion kept; no registry change",
+    "next_step": NEXT,
+    "model_targets_held_out": TARGETS or "not computed (run outside item 17's job)",
     "training_history": {f"seed{s}": h for s, (_, h) in challengers.items()},
     "challenger_weights_sha256": {f"seed{s}": weights_hash(m) for s, (m, _) in challengers.items()},
     "checkpoints_kept": str(CKPT) if KEEP else ("on promotion" if promoted else "none"),
