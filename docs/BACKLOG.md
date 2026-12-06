@@ -829,15 +829,16 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
     - **2026-12-05, written up to the run (not run; owner asked for code up to the run):**
       `databricks/shadow_scoring_job.json` (one CPU task, no schedule) runs
       `databricks/notebooks/shadow_scoring.py`: for each named month the registered challenger
-      (item 3's bundle `challenger-item3`, registry v2) scores exactly the images the champion
+      (item 3's bundle `challenger-item3`, whose bundle version is `v3-challenger-item3`, registered
+      as registry version 2) scores exactly the images the champion
       scored that month (its rows in `gold_prediction_audit`, matched image by image by SHA-256),
       writes its rows with its own `model_version` to `gold_prediction_audit_shadow`, and writes
       `shadow_month_XX.json` with `cdm.shadow.compare` (same top class with a Wilson interval,
       melanoma-referral and abstain flags each way, top-class counts, and balanced accuracy and
       melanomas referred when at least 100 images are labelled). OOD scores are not compared
       across bundles (each detector has its own scale). Both bundles are checked against their
-      evaluated results first (the challenger's results file must also match the committed
-      `results/phase3/challenger/serving/results.json`); a month already shadow-scored for that
+      evaluated results first (the challenger's are the committed
+      `results/phase3/challenger/serving/results.json`, staged and hash-checked); a month already shadow-scored for that
       challenger is refused, so after a partial failure the rerun names only the months not yet
       written. The challenger trained on the labelled Buenos Aires images scored in replay
       months 5 to 9 (item 3): those images and their patients are left out of every month's

@@ -25,7 +25,6 @@ for name, default in {
     "files_sha256": "{}",
     "champion_bundle": "",
     "challenger_bundle": "",
-    "challenger_results": "",
     "months": "[]",
     "train_months": "[5, 6, 7, 8, 9]",
     "out": "",
@@ -87,13 +86,10 @@ def checked_bundle(folder: Path, results: Path) -> tuple[Service, str]:
 champion, CHAMP_SHA = checked_bundle(
     Path(dbutils.widgets.get("champion_bundle")), REPO / "results/phase3/serving/results.json"
 )
-CHALL_RESULTS = Path(dbutils.widgets.get("challenger_results"))
-assert (
-    hashlib.sha256(CHALL_RESULTS.read_bytes()).hexdigest()
-    == FILES["results/phase3/challenger/serving/results.json"]
-), "the challenger's results on the volume are not the committed ones"
+# The challenger's evaluated results are the committed file, staged and hash-checked above.
 challenger, CHALL_SHA = checked_bundle(
-    Path(dbutils.widgets.get("challenger_bundle")), CHALL_RESULTS
+    Path(dbutils.widgets.get("challenger_bundle")),
+    REPO / "results/phase3/challenger/serving/results.json",
 )
 assert challenger.version != champion.version, "the challenger is the champion's bundle"
 transform = eval_transform(224)
@@ -161,6 +157,7 @@ trained = people[
     & people["isic_id"].isin(scored_for_training)
 ]
 TRAINED_IDS, TRAINED_PEOPLE = set(trained["isic_id"]), set(trained["person"])
+assert not people["isic_id"].duplicated().any(), "silver_images repeats an isic_id"
 PERSON = people.set_index("isic_id")["person"]
 written = {}
 for month in MONTHS:
