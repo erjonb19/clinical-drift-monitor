@@ -65,5 +65,16 @@
     "otherwise": "Overall drift, the per-type alerts in months 8 to 10, the abstain-share breaks in months 9 and 10 and the delayed balanced accuracy break in month 10 match the October record; the numbers differ slightly where the contract removed images (1 to 9 a month in months 2 to 10, all near-duplicates; no spike).",
     "months_4_to_8_melanoma_sensitivity_met": "For the same reason, months 4 to 8 were judged and met the target (0.922 to 0.958, slo_04.json to slo_08.json); October read insufficient_data for every month. Months 2 and 3 had under 100 melanomas in the window (insufficient_data)."
   },
-  "email": "not yet reported by the owner"
+  "email": {
+    "reported_by": "the owner, in chat, 2026-12-05",
+    "count": 1,
+    "subject": "[7474654275365158] Error in run 231655495601542 of 'cdm-rehearsal-monthly-drift'",
+    "sender": "Databricks job notifications",
+    "run_started_utc": "2026-12-04 05:14:16",
+    "duration": "19m 34s",
+    "body": "Task monthly_drift_rehearsal failed with message: Workload failed, see run output for details.",
+    "which_attempt": "the run as a whole, sent once when it ended: 05:14:16 plus 19m 34s is 05:33:50 UTC, the end of attempt 2 (attempts above: attempt 0 ended 05:24:45, attempt 2 at 05:33:50). Databricks sends a job's failure email per run, not per attempt, so this email followed attempt 2's failure, not attempt 0's alert.",
+    "carries_alert_detail": false,
+    "note": "The body names no month, no target and not the text 'ALERT (not a job error)'; that text is only in the run output (alert_message above, from attempt 0)."
+  }
 }

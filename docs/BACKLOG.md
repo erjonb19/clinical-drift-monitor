@@ -408,6 +408,22 @@ gets a **Blocked:** line with the reason.
      until `scripts/stage_research_job.py melanoma_backfill results/phase3/serving/results.json
      results/phase3/monthly/month_01.json ... month_12.json` has filled them. Tested on
      synthetic data in `tests/test_backfill.py`.
+   - **Evidence check, 2026-12-06 (not ticked; Done when not met as written):**
+     - *README SLO table:* exists (the "Alerts and model targets" table). Met.
+     - *The monthly job checks each target it can measure:* only the rehearsal copy of the
+       notebook has done so (S15, run 231655495601542, attempt 0: `slo_02.json` to
+       `slo_10.json` in `results/phase3/rehearsal/`). The real monthly job
+       (`cdm-phase3-monthly-drift`, 524433148303929) is still pinned to code 44451c6
+       (`databricks/monthly_drift_job.json`), whose notebook has no target checks, so its
+       1 December run (451023807662308) checked none. **Missing.**
+     - *A broken target raises an alert:* attempt 0 failed with "ALERT (not a job error)",
+       naming melanoma referral sensitivity, abstain share and delayed balanced accuracy broken
+       in months 9 and 10 (`run_s15.json`, `alert_message`). Shown on the rehearsal only.
+     - *Also still open:* the values are provisional until the months 1 to 12 melanoma backfill
+       runs (owner decision, 2026-11-09).
+     - **To close it:** stage the current notebook for the real job, redeploy it (it must also
+       carry `disable_auto_optimization`, #174), let one scheduled run check the targets, and
+       run the backfill. Commands are in the daily report's "Waiting on the owner".
 
 5. [ ] **Alerts** when drift, or equity drift by Fitzpatrick skin type, crosses a threshold,
    with the thresholds and why.
@@ -444,6 +460,24 @@ gets a **Blocked:** line with the reason.
      (0.922 to 0.958). **Not ticked (owner,
      2026-12-04):** items 4 and 5 wait; whether the failure email reached the owner is not
      reported yet.
+   - **Evidence check, 2026-12-06 (not ticked; Done when not met as written):**
+     - *The owner's answer (2026-12-05):* one failure email arrived, subject "[7474654275365158]
+       Error in run 231655495601542 of 'cdm-rehearsal-monthly-drift'", run start 05:14:16 UTC,
+       duration 19m 34s; the body only says "Task monthly_drift_rehearsal failed with message:
+       Workload failed, see run output for details." Recorded in `run_s15.json` (`email`).
+     - *Which attempt:* the run as a whole. 05:14:16 plus 19m 34s is 05:33:50, the end of
+       attempt 2; Databricks sends one failure email per run, when it ends. So it followed the
+       unintended retry's failure (silent failure #17), not attempt 0's alert directly.
+     - *"A threshold crossing reaches the owner":* what reached the owner is "the run failed",
+       with no month, threshold or the words "ALERT (not a job error)"; an alert and a crash
+       send the same email, and only the run output tells them apart. The alert itself is real
+       (attempt 0's output), but its content did not reach the owner. **Missing.**
+     - *The README states each threshold and why:* met (the "Alerts and model targets" table).
+     - *Also:* the real monthly job runs code 44451c6, which has no alert path (item 4's note),
+       so only the rehearsal can send this email today.
+     - **To close it (owner's choice; no backlog item added):** either accept a failure email
+       plus the run output as "reaches the owner" and tick it, or wait until the alert's text
+       reaches the owner itself, which needs a change to how the job reports an alert.
 
 6. [x] **Tests and model evals in CI** on every push, with pass and fail thresholds.
    - **Done when:** CI runs the tests and the eval gate on every push and pull request, the
