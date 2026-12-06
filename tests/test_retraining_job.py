@@ -58,7 +58,10 @@ def test_trigger_then_a_condition_then_one_gpu_task_then_cpu_tasks() -> None:
     assert gpu == ["train_challenger"]
     assert task("train_challenger")["timeout_seconds"] <= 3600
     assert params("train_challenger")["deadline_minutes"] == "45"
-    assert all(t["max_retries"] == 0 and t["retry_on_timeout"] is False for t in tasks)
+    runs = [t for t in tasks if "condition_task" not in t]
+    assert all(t["max_retries"] == 0 and t["retry_on_timeout"] is False for t in runs)
+    condition = task("triggered")
+    assert set(condition) == {"task_key", "depends_on", "condition_task"}  # no compute, no retries
 
 
 def test_the_trigger_notebook_sets_the_values_the_job_reads() -> None:

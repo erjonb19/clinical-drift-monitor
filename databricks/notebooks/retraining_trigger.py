@@ -4,7 +4,9 @@
 # MAGIC Reads every month record in `gold_drift_monthly` and the months earlier retrainings
 # MAGIC answered (`trigger_months` in `gold_model_decisions`), and applies
 # MAGIC `cdm.promotion.trigger_check`: a month triggers when it alerted, its labels have arrived
-# MAGIC (delayed accuracy from at least 100 labelled images), and no retraining answered it before.
+# MAGIC (delayed accuracy from at least 100 labelled images), it scored Buenos Aires images (the
+# MAGIC training task's own condition, so it never receives a month it refuses), and no retraining
+# MAGIC answered it before.
 # MAGIC It sets the task values `trigger` ("true" or "false") and `months` (a JSON list) for the
 # MAGIC job's condition task and the training task. With no trigger it appends a `no_trigger` row
 # MAGIC to `gold_model_decisions` and ends green; the GPU task is then skipped by the condition.
@@ -26,7 +28,7 @@ import json
 from datetime import UTC, datetime
 from pathlib import Path
 
-from cdm.promotion import trigger_check
+from cdm.promotion import has_new_site_images, trigger_check
 
 WHEEL_SHA = hashlib.sha256(Path(dbutils.widgets.get("wheel")).read_bytes()).hexdigest()
 assert dbutils.widgets.get("wheel_sha256") == WHEEL_SHA, f"wheel sha256 {WHEEL_SHA}"
@@ -41,7 +43,7 @@ for text in spark.table(DECISIONS).toPandas()["record"]:
     months = json.loads(text).get("trigger_months")
     if months:
         decided |= {int(m) for m in months}
-result = trigger_check(records, decided=decided)
+result = trigger_check(records, decided=decided, eligible=has_new_site_images)
 result |= {"answered_before": sorted(decided), "code_version": dbutils.widgets.get("code_version")}
 print(json.dumps(result), flush=True)
 

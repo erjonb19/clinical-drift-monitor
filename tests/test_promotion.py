@@ -104,3 +104,16 @@ def test_held_out_targets_follow_the_slo_config() -> None:
     )
     few = held_out_targets(labels[50:], probs[50:], 0.0638, slo)  # 50 melanomas
     assert few["melanoma_referral_sensitivity"]["status"] == "insufficient_data"
+
+
+def test_the_job_trigger_counts_only_months_the_training_task_accepts() -> None:
+    """retrain.py refuses an alert month without Buenos Aires images; months 10 and 11 of the
+    replay are PAD-UFES months. With 7 to 9 answered, the job's trigger is no_trigger today."""
+    from cdm.promotion import has_new_site_images
+
+    eligible = trigger_check(REPLAY, eligible=has_new_site_images)
+    assert eligible["status"] == "trigger"
+    assert all(has_new_site_images(r) for r in REPLAY if r["month"] in eligible["months"])
+    assert 10 not in eligible["months"] and 11 not in eligible["months"]
+    today = trigger_check(REPLAY, decided=[7, 8, 9], eligible=has_new_site_images)
+    assert today["status"] == "no_trigger" and "already answered" in today["reason"]

@@ -27,5 +27,8 @@ def test_there_are_job_files() -> None:
 def test_every_task_turns_off_serverless_auto_optimization(path: Path) -> None:
     tasks = json.loads(path.read_text(encoding="utf-8"))["tasks"]
     assert tasks, f"{path.name} has no tasks"
-    missing = [t["task_key"] for t in tasks if t.get("disable_auto_optimization") is not True]
+    # A condition task runs no compute and takes no retry settings (Jobs API: condition tasks
+    # do not support retries), so it is the one task type left out.
+    runs = [t for t in tasks if "condition_task" not in t]
+    missing = [t["task_key"] for t in runs if t.get("disable_auto_optimization") is not True]
     assert not missing, f"{path.name}: tasks without disable_auto_optimization: true: {missing}"

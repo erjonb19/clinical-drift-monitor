@@ -865,8 +865,9 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
      trigger again), a condition task that skips the GPU when nothing triggered, `retrain.py`
      with the trigger's months and item 4's targets on the held-out set (reported beside the
      rule, not part of it), then the serving bundle and registration, each run under its own run
-     ID. Tested in `tests/test_promotion.py` and `tests/test_retraining_job.py`. Details, and why
-     a run today would repeat item 3's training data, in the spec's "Built 2026-12-05" section.
+     ID. Tested in `tests/test_promotion.py` and `tests/test_retraining_job.py`. Details in the
+     spec's "Built 2026-12-05" section: a run today ends in `no_trigger` (the only alert months
+     with Buenos Aires images, 7 to 9, were answered by the two earlier retrainings).
      **Waits on:** the owner's OK of the estimate, staging, a deploy, and the open question of
      whether the monthly job starts it.
 

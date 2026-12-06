@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any
 
 import numpy as np
@@ -34,21 +34,33 @@ def month_in_alert(record: Mapping[str, Any]) -> bool:
     return bool(drift.get("alert")) or any(v.get("alert") for v in by_type.values())
 
 
+def has_new_site_images(record: Mapping[str, Any]) -> bool:
+    """The month scored Buenos Aires images: the only new site with labelled images the
+    retraining (``retrain.py``) can train on and hold out by patient."""
+    return int((record.get("by_source") or {}).get("buenos_aires", 0)) > 0
+
+
 def trigger_check(
-    records: Sequence[Mapping[str, Any]], decided: Iterable[int] = ()
+    records: Sequence[Mapping[str, Any]],
+    decided: Iterable[int] = (),
+    eligible: Callable[[Mapping[str, Any]], bool] | None = None,
 ) -> dict[str, Any]:
     """``records`` are the monthly job's month records (the summary JSON), any order. A month
     triggers when it alerted and a later record reports its delayed accuracy from at least
     ``MIN_LABELLED`` labelled images. ``decided`` are months an earlier retraining already
     answered (their ``trigger_months`` in ``gold_model_decisions``): they never trigger again,
-    so a scheduled pipeline does not retrain every month on the same old alert."""
+    so a scheduled pipeline does not retrain every month on the same old alert. ``eligible``
+    (item 17's job passes ``has_new_site_images``) limits which alerted months count, so the job
+    never hands the training task a month it would refuse."""
     done = {int(m) for m in decided}
     labelled = {
         int(d["month"])
         for r in records
         if (d := r.get("delayed_accuracy_of_month")) and int(d.get("labelled", 0)) >= MIN_LABELLED
     }
-    alerted = sorted(int(r["month"]) for r in records if month_in_alert(r))
+    alerted = sorted(
+        int(r["month"]) for r in records if month_in_alert(r) and (eligible is None or eligible(r))
+    )
     ready = [m for m in alerted if m in labelled and m not in done]
     if ready:
         return {"status": "trigger", "months": ready}
@@ -59,7 +71,8 @@ def trigger_check(
         parts.append(f"months {waiting} alerted but their labels have not arrived")
     if answered:
         parts.append(f"months {answered} alerted and were already answered by a retraining")
-    return {"status": "no_trigger", "reason": "; ".join(parts) or "no month in alert"}
+    none = "no month in alert" if eligible is None else "no eligible month in alert"
+    return {"status": "no_trigger", "reason": "; ".join(parts) or none}
 
 
 def held_out_targets(

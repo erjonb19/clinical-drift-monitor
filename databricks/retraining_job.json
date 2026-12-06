@@ -54,9 +54,6 @@
           "task_key": "trigger_check"
         }
       ],
-      "max_retries": 0,
-      "retry_on_timeout": false,
-      "disable_auto_optimization": true,
       "condition_task": {
         "op": "EQUAL_TO",
         "left": "{{tasks.trigger_check.values.trigger}}",
