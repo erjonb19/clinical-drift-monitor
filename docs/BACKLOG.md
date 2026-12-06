@@ -31,7 +31,8 @@ gets a **Blocked:** line with the reason.
    pipeline, shadow scoring, batch scoring at scale).
 8. **Item 8** (PR #50's thresholds approved by the owner 2026-11-24), then **items 9 and 10**.
 9. **Item 19** (least-privilege access) when the owner has made the accounts and decisions.
-   Item 12 (a live endpoint) was dropped and item 20 is on hold (owner, 2026-12-03).
+   Items 12 (a live endpoint) and 20 (drift results through the governed agent) are won't do
+   (owner, 2026-12-05; dropped and on hold since 2026-12-03).
 10. **Item 21** (showcase).
 11. **Items 48 to 52** (Showcase, owner, 2026-12-04), in that order.
 
@@ -698,13 +699,15 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       Databricks deploy (owner). No Dependabot security update came for these alerts (its
       ignore rules for transformers may be why), so this bump is by hand;
       `tests/test_supply_chain.py` keeps the pin at or above 5.10.1.
-12. [ ] **A live endpoint** **(ask)**. The free public deploy has been blocked since 2026-10-23
+12. [ ] **Won't do (owner, 2026-12-05).** ~~**A live endpoint** **(ask)**~~. The free public deploy has been blocked since 2026-10-23
     (Hugging Face now charges for Docker Spaces; `scripts/deploy_space.py`). Compare, from each
     vendor's own pages: Databricks Model Serving on Free Edition (Databricks stays central;
     CPU only, limits to check), and the ONNX export on a small free host such as Render
     (512 MB; the ONNX model's memory measured first). Write the choice under this item; the
     owner creates any account.
     - **Dropped (owner, 2026-12-03):** no live endpoint. The item stays unticked as a record.
+    - **Won't do (owner, 2026-12-05):** unticked because it was not built; not in the Order of
+      work, and not a gap to fill.
     - **Done when:** a public URL answers `/health` and a scoring request, the README says
       where it runs and its limits (cold starts, quotas), and every request is logged.
     - **Today:** the API runs only in the CI smoke test and locally.
@@ -921,12 +924,14 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       shows the API refuses a missing or revoked key.
     - **Today:** jobs run as the owner; the API has no authentication.
 
-20. [ ] **Drift results through the governed clinical agent** **(ask: touches the other
-    repo)**. After that repo's item 22, the monthly drift tables become a read-only data
+20. [ ] **Won't do (owner, 2026-12-05).** ~~**Drift results through the governed clinical agent** **(ask: touches the other
+    repo)**~~. After that repo's item 22, the monthly drift tables become a read-only data
     source there, so a person can ask in plain English which month and which site drifted,
     through its guard.
     - **Done when:** one question about a drift month answers correctly from the other repo.
     - **On hold (owner, 2026-12-03).**
+    - **Won't do (owner, 2026-12-05):** unticked because it was not built; not in the Order of
+      work. The thinner cohort link to that repo stays under "Later".
 
 21. [x] **Showcase.** A one-page `docs/ARCHITECTURE.md` (one diagram; how it scales and where
     it breaks, using items 13 to 15's numbers), the README refreshed results-first (an open

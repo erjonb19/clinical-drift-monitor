@@ -129,7 +129,7 @@ This is where the project becomes real ML work: proper federated training and OO
 
 ## Research extension: Phases A to F (added 2026-10-20, approved)
 
-Aimed at research informatics work: research-ready OMOP data with a data dictionary and lineage, a vision-language baseline, subgroup evaluation, interpretability with human review, multimodal fusion, and a cohort contract. The full plan, with files, tables, risks and estimates, is [docs/research_extension_plan.md](docs/research_extension_plan.md). It runs after Phase 2 and before Phase 3; Phase 6 stays committed.
+Aimed at research informatics work: research-ready OMOP data with a data dictionary and lineage, a vision-language baseline, subgroup evaluation, interpretability with human review, multimodal fusion, and a cohort contract. The full plan, with files, tables, risks and estimates, is [docs/research_extension_plan.md](docs/research_extension_plan.md). It runs after Phase 2 and before Phase 3. Phase 6 is Later, not required (owner, 2026-12-05).
 
 Rules on top of CLAUDE.md: each phase is its own branch and PR with CI green; every reported number comes from a committed results file that is also logged in MLflow (`scripts/log_evidence.py`, index `results/mlflow_runs.json`); every new test look has a spec committed first and its own lock; intervals resample by patient where ISIC records one, by lesion elsewhere, and test results carry a row without the documented cross-split patients.
 
@@ -319,9 +319,11 @@ This phase makes the project easy for someone else to pick up and run, which is 
 - [x] (Done: "Results at a glance" first (#121), real and staged drift labelled, links to `docs/silent-failures.md` and `docs/BUILT_VS_PLANNED.md`.) README in the reckoner style: results table first, real vs staged drift labeled, a silent-failures list, and a built vs planned page.
 - [x] (Dropped by the owner, 2026-12-03.) Optional: a 3-minute demo recording.
 
-## Phase 6: CMS readmission drift (committed, about 1 week, after Phase 5)
+## Phase 6: CMS readmission drift (Later, about 1 week)
 
-This phase is part of the project, not optional: the project is done only when Phase 6's "Done when" is met.
+**Later, not required for done (owner, 2026-12-05; moved to Later on 2026-12-03).** The project
+is not waiting on this phase; it is listed under "Later" in `docs/BACKLOG.md`. (Until 2026-12-05
+this line said the project was done only when Phase 6's "Done when" was met.)
 
 **Deferred (owner decision, 2026-10-23):** no monthly history of the CMS data exists yet; see the decisions log. Nothing here is built.
 
@@ -346,11 +348,18 @@ Each phase unlocks a claim you can put on a resume and defend in an interview. T
 | MLOps | Phase 3 | Served the model with PyTorch on CPU behind FastAPI (ONNX Runtime was tried and failed parity), with a validated abstain threshold, a monthly drift job, and a CI accuracy gate |
 | LLMOps and applied AI | Phase 4 | Generated grounded drift incident reports from an LLM, scored on a scenario eval with cost and latency tracked |
 | Forward deployed | Phases 3 and 5 | Shipped a one-command demo and runbook a clinical ops team could operate |
-| Healthcare data | Phase 6 | Pointed the same drift monitor at a CMS readmission model on monthly public hospital data, with feature drift each month and performance checked once the next refresh arrives |
+| Healthcare data | Phase 6 (Later, not built; no claim) | Would point the same drift monitor at a CMS readmission model on monthly public hospital data, with feature drift each month and performance checked once the next refresh arrives |
 
 ## Decisions log
 
 Owner decisions that change scope, cost or process, newest first.
+
+- **2026-12-05: decided by the owner**
+  - **Phase 6 is Later, not required for done.** The Phase 6 section no longer says the project
+    is done only when Phase 6's "Done when" is met. The 2026-10-23 entry below ("the project is
+    not done until it is met") is superseded.
+  - **Backlog items 12 (a live endpoint) and 20 (drift results through the governed agent) are
+    won't do.** They stay unticked in `docs/BACKLOG.md` as a record.
 
 - **2026-11-24: decided by the owner**
   - **PR #50's eval thresholds:** "use your proposed thresholds" (27 of 30 scenarios pass and no
