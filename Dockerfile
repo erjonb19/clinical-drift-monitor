@@ -17,8 +17,10 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 BUNDLE_DIR=/
 # both timestamps (existing imports, listed on snapshot.debian.org) and the base digest together,
 # then rebuild and re-run Trivy. Raised 2026-11-30 for libzstd1 1.5.7+dfsg-1+deb13u1
 # (CVE-2026-124851, HIGH): both stamps are that package's first imports on snapshot.debian.org.
+# debian-security raised 2026-12-05 for openssl and libssl3t64 3.5.10-1~deb13u1 (CVE-2026-107494,
+# HIGH; CVE-2026-124709): that version's first import there (it is not in the debian archive).
 ARG DEBIAN_SNAPSHOT=20261127T203736Z
-ARG DEBIAN_SECURITY_SNAPSHOT=20261124T215723Z
+ARG DEBIAN_SECURITY_SNAPSHOT=20261204T051318Z
 RUN sed -i \
       -e "s|^URIs: http://deb.debian.org/debian-security$|URIs: https://snapshot.debian.org/archive/debian-security/${DEBIAN_SECURITY_SNAPSHOT}|" \
       -e "s|^URIs: http://deb.debian.org/debian$|URIs: https://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}|" \
