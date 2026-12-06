@@ -111,13 +111,15 @@ else. Until then every watchdog run fails as "not configured".
    service principal**, then **Add new**. Name: `cdm-watchdog`. Click **Add**.
 3. Open `cdm-watchdog`, tab **Configurations**: leave only **Workspace access** ticked.
 4. Tab **Secrets**: click **Generate secret**. Keep this window open for S3 (the secret shows
-   once). Write down only its expiry date.
+   once). Write down only its expiry date: after it, the watchdog reports "inconclusive" until a
+   new secret is generated and S3 step 3 is repeated.
 5. Go to **Jobs & Pipelines**, open `cdm-phase3-monthly-drift` (job 524433148303929), click
    **Permissions**, add `cdm-watchdog` with **Can View**, click **Save**. Grant nothing else.
 6. Open **Catalog**, select `workspace`, tab **Permissions**. Tell Claude what `users` (or "All
    workspace users") holds there. Change nothing.
 
-If a label differs, stop and tell Claude what you see.
+If a label differs, stop and tell Claude what you see. Don't widen the principal's access to
+work around it.
 
 ### S3. Add the three repository secrets for the watchdog (item 1; about 5 minutes, PowerShell)
 
@@ -205,7 +207,8 @@ is on the free tier for your key is **not checked**. The prompts hold only stage
 the committed replay row. The run resumes, so a low daily limit only spreads it over days.
 
 1. Browser: create a free-tier key at https://aistudio.google.com/apikey. In AI Studio, note
-   `gemini-2.5-flash`'s **requests per day** for your key. Paste the key nowhere but step 3.
+   `gemini-2.5-flash`'s **requests per day** for your key; tell Claude if the model is not on
+   the free tier. Paste the key nowhere but step 3.
 2. Create the environment with you as the required reviewer:
    ```powershell
    $me = gh api user --jq .id
@@ -221,7 +224,8 @@ the committed replay row. The run resumes, so a low daily limit only spreads it 
    ```
 5. Browser: GitHub, **Actions**, the new run, **Review deployments**, tick `llm-eval`,
    **Approve and deploy**.
-6. When it ends, push its results on a branch:
+6. When it ends, push its results on a branch (the artifact's folders are `eval` and
+   `review_queue`; the upload drops the `results/phase4` prefix):
    ```powershell
    $Run = gh run list --workflow incident-eval.yml --repo erjonb19/clinical-drift-monitor --limit 1 --json databaseId --jq ".[0].databaseId"
    git checkout main
@@ -229,13 +233,18 @@ the committed replay row. The run resumes, so a low daily limit only spreads it 
    git checkout -b owner/incident-eval
    gh run download $Run --repo erjonb19/clinical-drift-monitor --dir dist\incident-eval
    New-Item -ItemType Directory -Force results\phase4\eval | Out-Null
-   Copy-Item dist\incident-eval\incident-eval-$Run\eval\* results\phase4\eval   Copy-Item dist\incident-eval\incident-eval-$Runeview_queue\month_09_gemini.json results\phase4eview_queue\ -ErrorAction SilentlyContinue
+   Copy-Item dist\incident-eval\incident-eval-$Run\eval\* results\phase4\eval\
+   Copy-Item dist\incident-eval\incident-eval-$Run\review_queue\month_09_gemini.json results\phase4\review_queue\ -ErrorAction SilentlyContinue
+eview_queue\month_09_gemini.json results\phase4
+eview_queue\ -ErrorAction SilentlyContinue
    git add results\phase4
    git commit -m "Item 8: Gemini eval run and month 9 report"
    git push -u origin owner/incident-eval
    ```
 7. Tell Claude the branch name and the run's last exit code (0 pass, 1 fail, 2 inconclusive,
-   3 partial). On 3, repeat steps 4 to 6 the next day with `-f write_report=false`. If it says
+   3 partial; every outcome uploads its results). On 3, wait until Claude has merged your
+   branch (the next run resumes from it), then repeat steps 4 to 6 the next day with
+   `-f write_report=false`. If it says
    "Gemini refused the request", tell Claude the HTTP code.
 
 ### S17. Export the detector-quality image IDs once (item 15)
