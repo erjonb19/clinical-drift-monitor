@@ -235,8 +235,6 @@ the committed replay row. The run resumes, so a low daily limit only spreads it 
    New-Item -ItemType Directory -Force results\phase4\eval | Out-Null
    Copy-Item dist\incident-eval\incident-eval-$Run\eval\* results\phase4\eval\
    Copy-Item dist\incident-eval\incident-eval-$Run\review_queue\month_09_gemini.json results\phase4\review_queue\ -ErrorAction SilentlyContinue
-eview_queue\month_09_gemini.json results\phase4
-eview_queue\ -ErrorAction SilentlyContinue
    git add results\phase4
    git commit -m "Item 8: Gemini eval run and month 9 report"
    git push -u origin owner/incident-eval
