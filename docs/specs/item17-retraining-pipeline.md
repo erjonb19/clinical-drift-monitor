@@ -84,3 +84,42 @@ any GPU time for the evaluate task. **(ask)** before any.
 - Should a scheduled monthly job start the pipeline on its own, or only the owner?
 - Which challenger data: the new site's labelled images only, or those plus the clients'
   training images (today's choice)?
+
+## Built 2026-12-05 (code, not run)
+
+The training job is `databricks/retraining_job.json` (`cdm-item17-retraining`, no schedule):
+
+1. **trigger_check** (CPU, `databricks/notebooks/retraining_trigger.py`): reads every month
+   record in `gold_drift_monthly` and the months earlier retrainings answered (`trigger_months`
+   in `gold_model_decisions` records), applies `cdm.promotion.trigger_check`, and sets the task
+   values `trigger` and `months`. With no trigger it appends a `no_trigger` row (promotion fields
+   null) and the run ends green.
+2. **triggered** (a condition task): `trigger == "true"`; otherwise the GPU task and everything
+   after it are skipped, so no GPU starts.
+3. **train_challenger** (one A10, 45-minute deadline, 60-minute timeout): `retrain.py` with
+   `trigger_months` from the trigger task (each must also pass the notebook's own check: an
+   alert in a month with Buenos Aires images), checkpoints always kept, and item 4's targets
+   (`config/slo.json`) reported for both models on the held-out set beside the rule
+   (`cdm.promotion.held_out_targets`; the abstain share is not measured there, as the task fits
+   no OOD detector). The rule itself is unchanged. `next_step` now says the challenger is
+   registered next and that only `promote_challenger` moves the alias.
+4. **serving_bundle** and 5. **register**: as in item 3's challenger job, alias left empty,
+   `model_gen` v3.
+
+Every output path carries `{{job.run_id}}`, so a second run never meets the first's
+`decision.json`. Months an earlier retraining answered never trigger again
+(`trigger_check(..., decided=...)`): without that, a scheduled job would retrain every month on
+the replay's old alerts. Tests: `tests/test_promotion.py`, `tests/test_retraining_job.py`.
+
+**What a run would do today (read from committed files, not from the workspace):** the replay
+records trigger months 7 to 11 (`results/phase3/monthly`), and the two earlier retrainings
+answered 7 to 9 (`results/phase3/retrain/decision.json`, `results/phase3/challenger/decision.json`),
+so the trigger would be months 10 and 11. `retrain.py` still trains on the Buenos Aires images
+scored in months 5 to 9 and holds out the rest, so such a run would train on the same images as
+item 3's run 166753628676131 and is expected to repeat its result (not promoted). Training on
+months 10 and 11 too would leave few or no held-out Buenos Aires patients (653 trained and 301
+held out today). The run would prove the pipeline end to end, not produce a new challenger.
+
+**Not built:** the monthly job starting this job on an alert (the spec's open question 1 is
+still the owner's), and the staging values (`STAGE_FIRST`, filled by
+`scripts/stage_research_job.py retraining_trigger,retrain,serving_bundle,register_model ...`).

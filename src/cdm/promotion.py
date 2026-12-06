@@ -12,10 +12,15 @@ from __future__ import annotations
 
 import hashlib
 import json
-from collections.abc import Mapping, Sequence
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
-from cdm.slo import MIN_LABELLED
+import numpy as np
+from numpy.typing import NDArray
+
+from cdm.serving import balanced_accuracy
+from cdm.slo import BROKEN, INSUFFICIENT, MET, MIN_LABELLED, wilson
+from cdm.splits import CLASSES
 
 
 class PromotionRefused(ValueError):
@@ -29,26 +34,73 @@ def month_in_alert(record: Mapping[str, Any]) -> bool:
     return bool(drift.get("alert")) or any(v.get("alert") for v in by_type.values())
 
 
-def trigger_check(records: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+def trigger_check(
+    records: Sequence[Mapping[str, Any]], decided: Iterable[int] = ()
+) -> dict[str, Any]:
     """``records`` are the monthly job's month records (the summary JSON), any order. A month
     triggers when it alerted and a later record reports its delayed accuracy from at least
-    ``MIN_LABELLED`` labelled images."""
+    ``MIN_LABELLED`` labelled images. ``decided`` are months an earlier retraining already
+    answered (their ``trigger_months`` in ``gold_model_decisions``): they never trigger again,
+    so a scheduled pipeline does not retrain every month on the same old alert."""
+    done = {int(m) for m in decided}
     labelled = {
         int(d["month"])
         for r in records
         if (d := r.get("delayed_accuracy_of_month")) and int(d.get("labelled", 0)) >= MIN_LABELLED
     }
     alerted = sorted(int(r["month"]) for r in records if month_in_alert(r))
-    ready = [m for m in alerted if m in labelled]
+    ready = [m for m in alerted if m in labelled and m not in done]
     if ready:
         return {"status": "trigger", "months": ready}
     waiting = [m for m in alerted if m not in labelled]
-    reason = (
-        f"months {waiting} alerted but their labels have not arrived"
-        if waiting
-        else "no month in alert"
-    )
-    return {"status": "no_trigger", "reason": reason}
+    answered = [m for m in alerted if m in labelled and m in done]
+    parts = []
+    if waiting:
+        parts.append(f"months {waiting} alerted but their labels have not arrived")
+    if answered:
+        parts.append(f"months {answered} alerted and were already answered by a retraining")
+    return {"status": "no_trigger", "reason": "; ".join(parts) or "no month in alert"}
+
+
+def held_out_targets(
+    labels: NDArray[np.int64],
+    probs: NDArray[np.float64],
+    refer_threshold: float,
+    slo: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Item 4's model targets (``config/slo.json``) on one model's held-out predictions, for the
+    retraining decision. Reported beside the promotion rule, not part of it: the rule in
+    ``results/phase3/retrain/spec.json`` was fixed before any run, and adding a gate is the
+    owner's call. Melanoma referral sensitivity uses the same referral threshold for every
+    model, with its Wilson interval; balanced accuracy is the held-out set's. The abstain share
+    needs the model's OOD detector, which the training task does not fit, so it is not measured
+    here."""
+    targets = slo["targets"]
+    mel = targets["melanoma_referral_sensitivity"]
+    is_mel = labels == CLASSES.index("mel")
+    referred = probs[:, CLASSES.index("mel")] >= refer_threshold
+    n_mel, hits = int(is_mel.sum()), int((referred & is_mel).sum())
+    sens: dict[str, Any] = {"melanomas": n_mel, "referred": hits, "target": mel["value"]}
+    if n_mel < int(mel["min_melanoma_images"]):
+        sens["status"] = INSUFFICIENT
+    else:
+        sens["sensitivity"] = hits / n_mel
+        sens["wilson_95"] = list(wilson(hits, n_mel))
+        sens["status"] = MET if hits / n_mel >= float(mel["value"]) else BROKEN
+    bacc_target = targets["delayed_balanced_accuracy"]["value"]
+    bacc: dict[str, Any] = {"images": int(len(labels)), "target": bacc_target}
+    value = balanced_accuracy(labels, probs.argmax(1)) if len(labels) >= MIN_LABELLED else None
+    if value is None:
+        bacc["status"] = INSUFFICIENT
+    else:
+        bacc["value"] = value
+        bacc["status"] = MET if value >= float(bacc_target) else BROKEN
+    return {
+        "melanoma_referral_sensitivity": sens,
+        "balanced_accuracy": bacc,
+        "abstain_share": {"status": "not_measured", "reason": "no OOD detector in this task"},
+        "refer_threshold": refer_threshold,
+    }
 
 
 def verify_promotion(
