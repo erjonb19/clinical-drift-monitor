@@ -21,7 +21,8 @@ F are not in PLAN.md, so approving this plan also means approving a PLAN.md chan
    recommendation is to close Phase 2 first, then run A to F before Phase 3, because:
    - Phase C absorbs line 117 and Phase D absorbs line 119, so no work is duplicated.
    - Nothing in A to F depends on Phase 3.
-   - Phase 6 is marked "committed", and it keeps its place after Phase 5.
+   - Phase 6 is marked "committed", and it keeps its place after Phase 5. (Superseded: Phase 6
+     is Later, not required for done; owner, 2026-12-05.)
 3. **Per-phase workflow change.** Until now commits went straight to `main`. From here on, each
    phase gets a branch `research/<letter>-<slug>` and a PR, merged only with CI green.
 4. **Stale front-page docs.** README.md ("Phases 1 to 6 have not started"),

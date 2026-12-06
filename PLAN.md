@@ -2,7 +2,7 @@
 
 Sep 27, 2026 · Erjon Brucaj
 
-Turn the ECE 570 notebook into a deployed system that flags when a skin lesion classifier sees data it was not trained for. Fix the science first, then add the data, model, serving and LLM layers in phases 0 to 6, about seven weeks of evenings, at zero cost.
+Turn the ECE 570 notebook into a deployed system that flags when a skin lesion classifier sees data it was not trained for. Fix the science first, then add the data, model, serving and LLM layers in phases 0 to 5 (Phase 6 is Later, owner, 2026-12-05), about seven weeks of evenings, at zero cost.
 
 ## Where it stands
 
@@ -439,7 +439,7 @@ Owner decisions that change scope, cost or process, newest first.
   - **Phase 6 (CMS readmission drift) is deferred.** Reason: the only CMS table in the workspace
     is `workspace.gold.gold_hospital_profile`, a single 748-row snapshot with no history, so there
     is no monthly series to train a readmission model on or to monitor for drift. Neither option in
-    the overnight entry below is chosen yet. Phase 6 stays in the plan, and the project is not done until it is met.
+    the overnight entry below is chosen yet. Phase 6 stays in the plan, and the project is not done until it is met. (Superseded 2026-12-05: Phase 6 is Later.)
   - **Public API deploy is on hold** pending the owner's decision on public weights (superseded by the afternoon entry).
   - **The employer name is removed** from `docs/FOR_REVIEWERS.md`; it now names clinical research
     informatics and AI engineering roles in general.
