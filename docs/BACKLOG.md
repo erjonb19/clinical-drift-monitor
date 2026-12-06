@@ -853,6 +853,13 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       one job, then runs the cells and 4 slices of the post-replay months (about 80 min each by
       that estimate) in parallel, each uploading its part, and combines them (exactly the
       one-process result, tested). The full run waits for the owner's go.
+    - **2026-12-06, the full run (47607343070), started once with the owner's go:** score and
+      cells succeeded; post part (1800, 2400) failed at once on an HTTP 502 from GitHub while
+      downloading the run's own scores artifact (no month computed), so combine cannot write
+      `results.json` from this attempt. Not ticked; the README and EVAL_REPORT still read
+      pending. The other three parts succeeded (93 to 107 min each); the scores artifact expires
+      2026-12-13 06:37 UTC. **Waits on:** the owner's "re-run failed jobs" before then
+      (`docs/reports/2026-12-06.md`).
 
 16. [ ] **Shadow scoring.** The challenger scores the same monthly images as the champion
     without serving them; both scores land in the audit table with the model version, and a
