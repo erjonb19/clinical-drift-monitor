@@ -836,8 +836,14 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       melanoma-referral and abstain flags each way, top-class counts, and balanced accuracy and
       melanomas referred when at least 100 images are labelled). OOD scores are not compared
       across bundles (each detector has its own scale). Both bundles are checked against their
-      evaluated results first; a month already shadow-scored for that challenger is refused.
-      Tested in `tests/test_shadow.py`. **Two departures from the item's wording, for the
+      evaluated results first (the challenger's results file must also match the committed
+      `results/phase3/challenger/serving/results.json`); a month already shadow-scored for that
+      challenger is refused, so after a partial failure the rerun names only the months not yet
+      written. The challenger trained on the labelled Buenos Aires images scored in replay
+      months 5 to 9 (item 3): those images and their patients are left out of every month's
+      labelled comparison and counted beside it. Tested in `tests/test_shadow.py`. Staging:
+      `python scripts/stage_research_job.py shadow_scoring results/phase3/serving/results.json
+      results/phase3/challenger/serving/results.json`. **Two departures from the item's wording, for the
       owner:** (1) the challenger's rows go to their own table, not `gold_prediction_audit`,
       because the monthly job, the melanoma backfill and `retrain.py` read that table by month
       and would count the challenger's rows as the champion's; (2) it is a separate job over

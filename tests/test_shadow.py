@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pytest
@@ -16,7 +17,7 @@ REPO = Path(__file__).resolve().parents[1]
 MEL, NV = CLASSES.index("mel"), CLASSES.index("nv")
 
 
-def side(top: list[int], refer: list[bool], abstain: list[bool], shas: list[str]) -> dict:
+def side(top: list[int], refer: list[bool], abstain: list[bool], shas: list[str]) -> dict[str, Any]:
     probs = np.full((len(top), len(CLASSES)), 0.01)
     probs[np.arange(len(top)), top] = 0.94
     return {"input_sha256": shas, "probs": probs, "refer_melanoma": refer, "abstain": abstain}
@@ -74,3 +75,20 @@ def test_the_job_is_one_cpu_task_that_never_touches_the_audit_table_or_the_champ
     assert writes == ["SHADOW"]
     shadow_table = r'AUDIT, SHADOW = "[\w.]+", "workspace\.cdm\.gold_prediction_audit_shadow"'
     assert re.search(shadow_table, source)
+
+
+def test_training_images_never_count_in_the_labelled_comparison() -> None:
+    """Item 3's challenger trained on Buenos Aires images of replay months 5 to 9: scoring it on
+    them would flatter it, so they (and their patients) are left out of the labelled block."""
+    n = 150
+    shas = [f"{k:064x}" for k in range(n)]
+    a = side([NV] * n, [False] * n, [False] * n, shas)
+    b = side([MEL] * 50 + [NV] * 100, [True] * 50 + [False] * 100, [False] * n, shas)
+    labels: list[str | None] = [*(["mel"] * 50), *(["nv"] * 100)]
+    out = compare(a, b, labels, exclude=[True] * 50 + [False] * 100)
+    assert out["challenger_trained_on_or_same_patient"] == 50
+    assert out["same_top_class"]["count"] == 100  # every image still counts here
+    assert out["labelled"]["labelled"] == 100 and out["labelled"]["left_out_as_training"] == 50
+    assert out["labelled"]["melanomas"] == 0
+    with pytest.raises(ValueError, match="every image"):
+        compare(a, b, labels, exclude=[True])

@@ -4,7 +4,10 @@ scored, without serving them, and one comparison per month says how the two diff
 The comparison is between the two models' outputs on identical images (checked by each image's
 SHA-256), never between months. OOD scores are not compared directly: each bundle's detector has
 its own scale, so only each model's own abstain flag is compared. Accuracy is reported only when
-at least ``MIN_LABELLED`` images of the month are labelled, as everywhere else in the repo.
+at least ``MIN_LABELLED`` images of the month are labelled, as everywhere else in the repo, and
+never on images the challenger was trained on or images of the same patients (``exclude``):
+those would flatter the challenger. The agreement and flag counts cover every image, as a
+shadow model in service would see them, with the excluded count reported beside them.
 """
 
 from __future__ import annotations
@@ -31,11 +34,13 @@ def compare(
     champion: Mapping[str, Any],
     challenger: Mapping[str, Any],
     labels: Sequence[str | None] | None = None,
+    exclude: Sequence[bool] | None = None,
 ) -> dict[str, Any]:
     """One month's comparison. Each side holds, per image in the same order: ``input_sha256``,
     ``probs`` (n x classes), ``abstain`` and ``refer_melanoma``. ``labels`` are class names, or
-    None where an image's label has not arrived. Refuses unless both sides saw the same images
-    in the same order."""
+    None where an image's label has not arrived. ``exclude`` marks images left out of the
+    labelled block (the challenger's training images and their patients). Refuses unless both
+    sides saw the same images in the same order."""
     if list(champion["input_sha256"]) != list(challenger["input_sha256"]):
         raise ValueError("the champion and the challenger did not score the same images")
     n = len(champion["input_sha256"])
@@ -46,7 +51,10 @@ def compare(
         raise ValueError(f"probabilities must be {n} x {len(CLASSES)}")
     top_a, top_b = p_a.argmax(1), p_b.argmax(1)
     mel = CLASSES.index("mel")
-    out: dict[str, Any] = {"images": n}
+    skip = [False] * n if exclude is None else [bool(x) for x in exclude]
+    if len(skip) != n:
+        raise ValueError("exclude must mark every image")
+    out: dict[str, Any] = {"images": n, "challenger_trained_on_or_same_patient": sum(skip)}
     same = int((top_a == top_b).sum())
     out["same_top_class"] = {"count": same, "share": same / n, "wilson_95": list(wilson(same, n))}
     out["mean_abs_melanoma_probability_change"] = float(np.mean(np.abs(p_b[:, mel] - p_a[:, mel])))
@@ -64,8 +72,8 @@ def compare(
         for side, top in (("champion", top_a), ("challenger", top_b))
     }
     lab = list(labels) if labels is not None else []
-    known = [k for k, label in enumerate(lab) if label is not None]
-    acc: dict[str, Any] = {"labelled": len(known)}
+    known = [k for k, label in enumerate(lab) if label is not None and not skip[k]]
+    acc: dict[str, Any] = {"labelled": len(known), "left_out_as_training": sum(skip)}
     if len(known) < MIN_LABELLED:
         acc["status"] = f"fewer than {MIN_LABELLED} labelled images"
     else:

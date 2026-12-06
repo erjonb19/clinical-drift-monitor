@@ -9,7 +9,11 @@
 # MAGIC retraining, which count that table's rows per month, are unchanged. One comparison per
 # MAGIC month (`cdm.shadow.compare`) is written as `shadow_month_XX.json`. Both bundles are checked
 # MAGIC against their evaluated results before anything is scored. A month already shadow-scored
-# MAGIC for this challenger is refused, so a repeated run writes nothing twice (silent failure #17).
+# MAGIC for this challenger is refused, so a repeated run writes nothing twice (silent failure #17);
+# MAGIC after a partial failure, rerun with only the months not yet written.
+# MAGIC Item 3's challenger trained on the labelled Buenos Aires images scored in replay months
+# MAGIC `train_months` (5 to 9, as `retrain.py` chose them): those images and their patients are
+# MAGIC left out of each month's labelled comparison (`cdm.shadow.compare`'s `exclude`).
 
 # COMMAND ----------
 
@@ -23,6 +27,7 @@ for name, default in {
     "challenger_bundle": "",
     "challenger_results": "",
     "months": "[]",
+    "train_months": "[5, 6, 7, 8, 9]",
     "out": "",
     "job_run_id": "",
 }.items():
@@ -61,9 +66,11 @@ assert str(OUT).startswith("/Volumes/workspace/cdm/raw/results/phase3/shadow"), 
 WHEEL_SHA = hashlib.sha256(Path(dbutils.widgets.get("wheel")).read_bytes()).hexdigest()
 assert dbutils.widgets.get("wheel_sha256") == WHEEL_SHA, f"wheel sha256 {WHEEL_SHA}"
 FILES = json.loads(dbutils.widgets.get("files_sha256"))
-assert "results/phase3/serving/results.json" in FILES, (
-    "files_sha256 must cover the champion's results"
-)
+for rel in (
+    "results/phase3/serving/results.json",
+    "results/phase3/challenger/serving/results.json",
+):
+    assert rel in FILES, f"files_sha256 must cover {rel}"
 for rel, digest in FILES.items():
     got = hashlib.sha256((REPO / rel).read_bytes()).hexdigest()
     assert got == digest, f"{rel}: sha256 {got}, expected {digest}"
@@ -80,8 +87,13 @@ def checked_bundle(folder: Path, results: Path) -> tuple[Service, str]:
 champion, CHAMP_SHA = checked_bundle(
     Path(dbutils.widgets.get("champion_bundle")), REPO / "results/phase3/serving/results.json"
 )
+CHALL_RESULTS = Path(dbutils.widgets.get("challenger_results"))
+assert (
+    hashlib.sha256(CHALL_RESULTS.read_bytes()).hexdigest()
+    == FILES["results/phase3/challenger/serving/results.json"]
+), "the challenger's results on the volume are not the committed ones"
 challenger, CHALL_SHA = checked_bundle(
-    Path(dbutils.widgets.get("challenger_bundle")), Path(dbutils.widgets.get("challenger_results"))
+    Path(dbutils.widgets.get("challenger_bundle")), CHALL_RESULTS
 )
 assert challenger.version != champion.version, "the challenger is the champion's bundle"
 transform = eval_transform(224)
@@ -122,6 +134,34 @@ if spark.catalog.tableExists(SHADOW):
 
 OUT.mkdir(parents=True, exist_ok=True)
 silver = spark.read.table("workspace.cdm.silver_images").select("isic_id", "label", "image")
+
+# The challenger's Buenos Aires training images, chosen as retrain.py chose them, and their
+# patients (or lesions where no patient is recorded).
+TRAIN_MONTHS = [int(m) for m in json.loads(dbutils.widgets.get("train_months"))]
+people = (
+    spark.read.table("workspace.cdm.silver_images")
+    .select("isic_id", "source", "label", "patient_id", "lesion_id")
+    .toPandas()
+)
+
+
+def person(r: pd.Series) -> str:
+    """The patient, or the lesion where no patient is recorded (as retrain.py defines it)."""
+    pid = r["patient_id"]
+    return pid if isinstance(pid, str) and pid else f"lesion:{r['lesion_id']}"
+
+
+people["person"] = people.apply(person, axis=1)
+scored_for_training = set(
+    spark.table(AUDIT).where(F.col("month").isin(TRAIN_MONTHS)).toPandas()["isic_id"]
+)
+trained = people[
+    (people["source"] == "buenos_aires")
+    & people["label"].notna()
+    & people["isic_id"].isin(scored_for_training)
+]
+TRAINED_IDS, TRAINED_PEOPLE = set(trained["isic_id"]), set(trained["person"])
+PERSON = people.set_index("isic_id")["person"]
 written = {}
 for month in MONTHS:
     rows = (
@@ -166,13 +206,14 @@ for month in MONTHS:
             "refer_melanoma": shadow["refer_melanoma"].to_numpy(bool),
         },
         labels=[None if pd.isna(v) else str(v) for v in images["label"]],
+        exclude=[i in TRAINED_IDS or PERSON[i] in TRAINED_PEOPLE for i in rows["isic_id"]],
     )
     record = {
         "what": "backlog item 16: the challenger scored the champion's images of this month, not served",
         "month": month, "job_run": JOB_RUN, "code_version": CODE, "wheel_sha256": WHEEL_SHA,
         "champion": {"version": champion.version, "manifest_sha256": CHAMP_SHA},
         "challenger": {"version": challenger.version, "manifest_sha256": CHALL_SHA},
-        "comparison": comparison, "scored_utc": now,
+        "train_months_left_out": TRAIN_MONTHS, "comparison": comparison, "scored_utc": now,
     }  # fmt: skip
     # The comparison is written before the rows, so a failed write leaves no rows without one.
     (OUT / f"shadow_month_{month:02d}.json").write_text(json.dumps(record, indent=2) + "\n")
