@@ -5,7 +5,7 @@
 # (Dependabot #138; checked against Docker Hub on 2026-11-24). Dependabot's docker updates keep
 # it current. #138 moved the digest alone: the Debian snapshots below (2026-11-11) are newer
 # than this tag's Docker Hub update (2026-11-08), and its Trivy scan passed.
-FROM python:3.11.18-slim@sha256:07d4824036af339fa1b6ef769cc99d9c10a141769538b52b3b597c84f7a7b535
+FROM python:3.11.18-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
 
 # TRUSTED_PROXY_HOPS=1: Hugging Face Spaces puts one proxy in front (see app/api/main.py).
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 BUNDLE_DIR=/app/bundle \
