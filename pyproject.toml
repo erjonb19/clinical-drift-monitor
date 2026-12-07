@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 # does not install a deep learning stack just to decode images.
 dependencies = [
     "numpy>=1.26",
-    "pandas>=2.2",
+    "pandas>=3.1.2",
     "pillow>=10.0",
     "scikit-learn>=1.5",
 ]
@@ -61,7 +61,7 @@ api = [
     "fastapi==0.138.2",
     "uvicorn==0.49.0",
     "python-multipart==0.0.34",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
 ]
 # Logging committed results files to Databricks MLflow (scripts/log_evidence.py). Not in CI.
 evidence = [
