@@ -85,8 +85,8 @@ per cell; the shift starts in month 4.
 - **False alarms:** 0 alerts in 25,800 unshifted months (months 1 to 3 of every sequence and the
   whole no-shift control), 47 warnings. The control alone: 0 of 2,400, 95% Wilson upper bound
   0.16%. The months reuse one pool of 3,262 images, so this is not a population interval.
-- **The post-replay rule** (not wired yet): 2.6% of the 2,400 control months alarm (95% Wilson
-  2.1% to 3.3%).
+- **The post-replay rule** (not wired yet): 2.6% of 2,400 separately drawn unshifted months
+  alarm (same pool, no shift; 95% Wilson 2.1% to 3.3%).
 
 ## 4. Not evaluated
 

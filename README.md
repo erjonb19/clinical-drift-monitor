@@ -26,7 +26,7 @@ copy until it is redeployed. Dashed lines are steps a person starts by hand.
 
 | The three numbers | Result | Evidence (committed file, run) |
 | --- | --- | --- |
-| Time to detect drift (**staged** image shifts) | A blur, JPEG or brightness x1.6 shift on every image: caught in 200 of 200 sequences, in the first shifted month in at least 90% of them. On 10% of images: almost never. An older-patient mix: never ([table](#detector-quality-on-staged-shifts-backlog-item-15)) | [`results/phase3/detector_quality/results.json`](results/phase3/detector_quality/results.json), GitHub Actions run 50573124682 |
+| Time to detect drift (**staged** image shifts) | A blur, JPEG or brightness x1.6 shift on every image: caught in 200 of 200 sequences, in the first shifted month in at least 90% of them. Brightness x1.3 on every image: 94%; x0.7: almost never. On 10% of images: almost never. An older-patient mix: never ([table](#detector-quality-on-staged-shifts-backlog-item-15)) | [`results/phase3/detector_quality/results.json`](results/phase3/detector_quality/results.json), GitHub Actions run 50573124682 |
 | False-alarm rate (months with no shift, **staged** sequences) | 0 alerts in 25,800 unshifted months; no-shift control 0 of 2,400 (95% upper bound 0.16%). The months reuse one pool of 3,262 images, so this is not a population rate | the same file and run |
 | Champion vs challenger | **Not promoted:** +6.23 points at the held-out hospital, -1.59 on the original hospitals (limit -1.0) | [`results/phase3/challenger/decision.json`](results/phase3/challenger/decision.json), Databricks job run 166753628676131 |
 
@@ -44,7 +44,8 @@ plan was committed first ([`spec.json`](results/phase3/detector_quality/spec.jso
 results are [`results/phase3/detector_quality/results.json`](results/phase3/detector_quality/results.json) from GitHub Actions run 50573124682 (code 11c0f9e, 2026-12-20).
 
 Each entry is the share of sequences detected by month 12, then the months to detect: median
-(10th to 90th percentile), where 1 is the first shifted month.
+(10th to 90th percentile), where 1 is the first shifted month. The months are over the detected
+sequences only, so a cell detected in 1% or less rests on one or two sequences.
 
 | Staged shift | 10% of images | 25% | 50% | 100% |
 | --- | --- | --- | --- | --- |
@@ -68,8 +69,9 @@ Each entry is the share of sequences detected by month 12, then the months to de
   25% share); the mean OOD score is higher at 2 px too (864 against 709; baseline 529).
 - **The post-replay rule** (any of four label-free signals, planned for months after replay
   month 12 in [`post_replay_spec.json`](results/phase3/monthly/post_replay_spec.json); not wired
-  into the monthly job yet) alarms on 2.6% of the 2,400 no-shift control months (95% Wilson 2.1%
-  to 3.3%): prediction mix 1.8%, confidence 0.8%, OOD and embedding 0%.
+  into the monthly job yet) alarms on 2.6% of 2,400 separately drawn unshifted months (same
+  pool, no shift; 95% Wilson 2.1% to 3.3%): prediction mix 1.8%, confidence 0.8%, OOD and
+  embedding 0%.
 
 ## Results at a glance
 
