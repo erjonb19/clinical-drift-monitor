@@ -424,6 +424,13 @@ gets a **Blocked:** line with the reason.
      - **To close it:** stage the current notebook for the real job, redeploy it (it must also
        carry `disable_auto_optimization`, #174), let one scheduled run check the targets, and
        run the backfill. Commands are in the daily report's "Waiting on the owner".
+     - **2026-12-19 (owner):** the current notebook was staged for the real job at 11c0f9e
+       (`stage_research_job.py monthly_drift ...`, no `--workspace-name`, so it replaced the
+       notebook job 524433148303929 runs). `databricks/monthly_drift_job.json` now pins both the
+       environment's installed wheel and the `wheel` parameter to the staging, with the staged
+       files (`config/slo.json` included); a test checks the two agree. Until it is redeployed the job
+       would pass the 44451c6 wheel to the new notebook and fail on import. Still open: the
+       redeploy, one scheduled run checking the targets, and the backfill.
 
 5. [ ] **Alerts** when drift, or equity drift by Fitzpatrick skin type, crosses a threshold,
    with the thresholds and why.
@@ -1353,6 +1360,12 @@ change only the owner can make (repository settings, accounts, consoles).
       version's first import, 20261204T051318Z (snapshot.debian.org `srcfiles?fileinfo=1`); it
       is only in `debian-security`, so `debian` and the base digest are unchanged. The PR's own
       Trivy run is the check. `.trivyignore` stays empty.
+    - **2026-12-20:** Trivy failed again (seen on PR #197, a job-file change), 4 fixable HIGH:
+      `libc-bin` 2.41-12+deb13u5 (CVE-2026-136270, fixed in glibc 2.41-12+deb13u6) and
+      `login.defs` 1:4.17.4-2+deb13u1 (CVE-2026-150246, fixed in shadow 1:4.17.5-0+deb13u1).
+      `debian-security` is raised to 20261215T210359Z, shadow's first import there (glibc's is
+      20261208T173612Z); `debian` and the base digest are unchanged. The PR's own Trivy run is
+      the check. `.trivyignore` stays empty.
 40. [x] **`.gitignore` covers Section 3.1's secret and state files.**
     - **Done when:** `git check-ignore` matches `.env.local`, `x.pem`, `x.key`, `x.p12`,
       `secrets/a` and `.databrickscfg`, checked by a test.
