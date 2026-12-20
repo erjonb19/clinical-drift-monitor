@@ -26,13 +26,50 @@ copy until it is redeployed. Dashed lines are steps a person starts by hand.
 
 | The three numbers | Result | Evidence (committed file, run) |
 | --- | --- | --- |
-| Time to detect drift (staged image shifts) | **pending** | item 15's split run on GitHub Actions (`detector-quality.yml`, `mode=full`, #177), not started |
-| False-alarm rate (months with no shift) | **pending** | the same run |
+| Time to detect drift (**staged** image shifts) | A blur, JPEG or brightness x1.6 shift on every image: caught in 200 of 200 sequences, in the first shifted month in at least 90% of them. On 10% of images: almost never. An older-patient mix: never ([table](#detector-quality-on-staged-shifts-backlog-item-15)) | [`results/phase3/detector_quality/results.json`](results/phase3/detector_quality/results.json), GitHub Actions run 50573124682 |
+| False-alarm rate (months with no shift, **staged** sequences) | 0 alerts in 25,800 unshifted months; no-shift control 0 of 2,400 (95% upper bound 0.16%). The months reuse one pool of 3,262 images, so this is not a population rate | the same file and run |
 | Champion vs challenger | **Not promoted:** +6.23 points at the held-out hospital, -1.59 on the original hospitals (limit -1.0) | [`results/phase3/challenger/decision.json`](results/phase3/challenger/decision.json), Databricks job run 166753628676131 |
 
 Built on Databricks Free Edition at $0. A portfolio project and research prototype, **not for
 clinical use**. Reviewing for a role? [docs/FOR_REVIEWERS.md](docs/FOR_REVIEWERS.md) maps each
 duty to the file that shows it.
+
+## Detector quality on staged shifts (backlog item 15)
+
+**Staged (synthetic):** real in-distribution test images altered in a known way, not the replay
+and not live drift. Each cell is 200 synthetic 12-month sequences of 300 images, drawn from the
+clients' 3,262 labelled images; the shift starts in month 4 and stays. The detector is the
+shipped bundle with the monthly job's rule unchanged (alert: KS p < 0.01 and PSI >= 0.2). The
+plan was committed first ([`spec.json`](results/phase3/detector_quality/spec.json), #75); the
+results are [`results/phase3/detector_quality/results.json`](results/phase3/detector_quality/results.json) from GitHub Actions run 50573124682 (code 11c0f9e, 2026-12-20).
+
+Each entry is the share of sequences detected by month 12, then the months to detect: median
+(10th to 90th percentile), where 1 is the first shifted month.
+
+| Staged shift | 10% of images | 25% | 50% | 100% |
+| --- | --- | --- | --- | --- |
+| Blur, sigma 1 px | 0% | 0% | 2%, 6.5 (4.6 to 8.4) | 100%, 1 (1 to 1) |
+| Blur, sigma 2 px | 0% | 88%, 3 (1 to 7) | 100%, 1 (1 to 1) | 100%, 1 (1 to 1) |
+| Blur, sigma 4 px | 0% | 1%, 5.5 (3.5 to 7.5) | 100%, 2 (1 to 4) | 100%, 1 (1 to 1) |
+| Brightness x0.7 | 0% | 0% | 0% | 0.5%, 8 (8 to 8) |
+| Brightness x1.3 | 0% | 0% | 0% | 94%, 2 (1 to 6) |
+| Brightness x1.6 | 0% | 0.5%, 9 (9 to 9) | 100%, 1 (1 to 2) | 100%, 1 (1 to 1) |
+| JPEG quality 50 | 0% | 0% | 97%, 2 (1 to 5) | 100%, 1 (1 to 1) |
+| JPEG quality 25 | 0% | 46.5%, 4 (1 to 8) | 100%, 1 (1 to 1) | 100%, 1 (1 to 1) |
+| JPEG quality 10 | 0.5%, 2 (2 to 2) | 100%, 1 (1 to 2) | 100%, 1 (1 to 1) | 100%, 1 (1 to 1) |
+
+- **False alarms:** 0 alerts in 25,800 unshifted months (months 1 to 3 of every sequence and
+  the whole no-shift control); 47 warnings (PSI >= 0.1). The no-shift control alone: 0 of 2,400,
+  95% Wilson upper bound 0.16%. Images repeat across months and sequences, so the interval only
+  shows the spread of re-drawing this pool.
+- **Not detected:** resampling months so 50%, 75% or 90% of patients are aged 75 or over (no
+  image altered): 0 of 200 sequences each. The image-based detector does not see this shift.
+- **Not monotonic:** blur at sigma 2 px is found more easily than at 4 px (88% against 1% at a
+  25% share); the mean OOD score is higher at 2 px too (864 against 709; baseline 529).
+- **The post-replay rule** (any of four label-free signals, planned for months after replay
+  month 12 in [`post_replay_spec.json`](results/phase3/monthly/post_replay_spec.json); not wired
+  into the monthly job yet) alarms on 2.6% of the 2,400 no-shift control months (95% Wilson 2.1%
+  to 3.3%): prediction mix 1.8%, confidence 0.8%, OOD and embedding 0%.
 
 ## Results at a glance
 
@@ -1021,6 +1058,7 @@ Backlog items (docs/BACKLOG.md) whose "Done when" is met. One line each; how to 
 - [x] Item 50: an eval report from committed runs, with the unrun parts marked pending.
 - [x] Item 51: a brief for the owner's own incremental load (watermark, lookback, MERGE), with every table's key; the code is the owner's.
 - [x] Item 52: briefing facts with file pointers, and ten explain-it questions for the owner to answer aloud.
+- [x] Item 15: detector quality on staged shifts: time to detect and false alarms for 39 shift cells and a no-shift control, 200 sequences each, from a spec committed first ([table](#detector-quality-on-staged-shifts-backlog-item-15), run 50573124682).
 - [x] Item 23: Claude Code permission rules (`.claude/settings.json`) deny secret reads, force pushes, pushes to `main` and curl or `gh api` writes; a guard against mistakes, not a security boundary (known gaps under item 23 in docs/BACKLOG.md).
 
 ## Reviewer feedback

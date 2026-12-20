@@ -70,16 +70,28 @@ images in an order we chose, not drift over time;
 So it alerted on every fully shifted month and on none of the in-distribution ones. Twelve
 months cannot give a false-alarm rate.
 
-**On staged shifts** (time to detect, and the false-alarm rate over the unshifted months:
-months 1 to 3 of every sequence and all months of the no-shift control): **pending**. It needs backlog item 15's split run on GitHub Actions
-(`detector-quality.yml`, `mode=full`, PR #177), not started. Its plan is fixed in
-[`results/phase3/detector_quality/spec.json`](../results/phase3/detector_quality/spec.json).
+**On staged shifts** (synthetic: real in-distribution images altered in a known way; not the
+replay, not live drift), from [`results/phase3/detector_quality/results.json`](../results/phase3/detector_quality/results.json), GitHub Actions run 50573124682 (code 11c0f9e,
+2026-12-20), under the plan committed first in
+[`spec.json`](../results/phase3/detector_quality/spec.json) (#75). 200 sequences of 12 months
+per cell; the shift starts in month 4.
+
+- **Time to detect:** a blur (sigma 1, 2 or 4 px), JPEG (quality 50, 25 or 10) or brightness
+  x1.6 shift on every image was detected in all 200 sequences, in the first shifted month in at
+  least 90% of them (the 90th percentile is 1 month); brightness
+  x1.3 on every image in 94% (median 2 months); brightness x0.7 in 0.5%. On 10% of images almost
+  nothing was detected (at most 0.5% of sequences). Resampling to 50 to 90% patients aged 75 or
+  over was never detected. Every cell is in the README's table.
+- **False alarms:** 0 alerts in 25,800 unshifted months (months 1 to 3 of every sequence and the
+  whole no-shift control), 47 warnings. The control alone: 0 of 2,400, 95% Wilson upper bound
+  0.16%. The months reuse one pool of 3,262 images, so this is not a population interval.
+- **The post-replay rule** (not wired yet): 2.6% of the 2,400 control months alarm (95% Wilson
+  2.1% to 3.3%).
 
 ## 4. Not evaluated
 
 - No LLM has written an incident report; the eval above has not run (S18).
 - No human has reviewed a queued report yet (S19).
-- The detector's time to detect and false-alarm rate (item 15).
 - Whether alerts reach a person reliably: one rehearsal alert (S15, 2026-12-04); whether its
   email arrived is not yet confirmed.
 - Real drift over time: every month so far is a replay of real images in an order we chose.

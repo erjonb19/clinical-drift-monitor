@@ -811,7 +811,7 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       asked for the full run.
     - **Owner decision, 2026-11-10:** measure a 5,000-image slice first.
 
-15. [ ] **Detector quality: time to detect and false alarms.** Staged shifts (labelled staged)
+15. [x] **Detector quality: time to detect and false alarms.** Staged shifts (labelled staged)
     of known size and start month, run through the monthly drift test; report how many months
     each shift takes to detect, and how often the test alarms on months with no shift. Ties
     the thresholds in item 5 to measured error rates.
@@ -860,6 +860,15 @@ image smoke-tested in CI, a `v1.0.0` tag (with no assets) and the Unity Catalog 
       pending. The other three parts succeeded (93 to 107 min each); the scores artifact expires
       2026-12-13 06:37 UTC. **Waits on:** the owner's "re-run failed jobs" before then
       (`docs/reports/2026-12-06.md`).
+    - **Done 2026-12-20:** the owner started the full run again (the scores artifact had
+      expired): GitHub Actions run 50573124682 on code 11c0f9e, every job green (scoring and
+      fetch about 4 hours, then 4 post parts and the combine). `results.json` committed as the
+      combine job uploaded it (`results/phase3/detector_quality/results.json`; its
+      `spec_sha256` is the committed spec's); the README table and the EVAL_REPORT section are
+      filled from it, labelled staged. Every unshifted month was quiet (0 alerts in 25,800);
+      full-strength image shifts were found in the first shifted month in at least 90% of
+      sequences; 10% shares and the age mix were almost never or never found. A test checks
+      the committed file against the spec.
 
 16. [ ] **Shadow scoring.** The challenger scores the same monthly images as the champion
     without serving them; both scores land in the audit table with the model version, and a

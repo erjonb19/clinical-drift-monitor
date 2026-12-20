@@ -1,0 +1,1519 @@
+{
+  "staged": "every shift is staged (synthetic): real in-distribution test images altered in a known way, or resampled by age. Not the replay, not live drift",
+  "spec": "results/phase3/detector_quality/spec.json",
+  "spec_sha256": "058f6693352c2d2ce43a398fe794616b230fc8b33d7eae63f0666033ef4cab95",
+  "code_version": "11c0f9e",
+  "ran_on": {
+    "where": "GitHub Actions runner (workflow detector-quality.yml)",
+    "python": "3.11.18",
+    "bundle_version": "v2-ensemble-cpu-d7191f4",
+    "seconds": 3377,
+    "settings": [
+      "none:0",
+      "blur:1",
+      "blur:2",
+      "blur:4",
+      "brightness:0.7",
+      "brightness:1.3",
+      "brightness:1.6",
+      "jpeg:50",
+      "jpeg:25",
+      "jpeg:10"
+    ],
+    "torch": "2.14.0+cpu",
+    "cpu": "x86_64"
+  },
+  "built_utc": "2026-12-20T06:57:10+00:00",
+  "pool_images": 3262,
+  "baseline_images": 3210,
+  "pool_source": "silver's labelled client images, by ID (config/detector_quality_ids.csv), fetched from the ISIC Archive at run time; the baseline is rescored on the runner",
+  "pool_aged_75_or_over": 561,
+  "pool_age_unknown": 62,
+  "mean_ood": {
+    "baseline": 528.8181346982243,
+    "blur:1": 597.5374189723573,
+    "blur:2": 863.7219772017366,
+    "blur:4": 709.3763005854896,
+    "brightness:0.7": 555.8081314892571,
+    "brightness:1.3": 598.0317501308449,
+    "brightness:1.6": 702.8107176076885,
+    "jpeg:50": 686.5862759668973,
+    "jpeg:25": 788.450005945821,
+    "jpeg:10": 2020.4513240219217
+  },
+  "lower_than_baseline_mean": [],
+  "cells": [
+    {
+      "shift": "none (control)",
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 2400,
+        "rate": 0.0,
+        "wilson_95": [
+          1.0842021724855044e-19,
+          0.001598049990609079
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 2400,
+        "rate": 0.0020833333333333333,
+        "wilson_95": [
+          0.0008901935897977042,
+          0.004867864525850503
+        ]
+      },
+      "months_after_month_3_alerting": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 1.0,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 1.0,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.005,
+        "wilson_95": [
+          0.001701877658278013,
+          0.014596206345285693
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 1.0,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.02,
+      "months_to_detect": {
+        "median": 6.5,
+        "p10": 4.6,
+        "p90": 8.4
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 1.0,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 2.0,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 2.0,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.88,
+      "months_to_detect": {
+        "median": 3.0,
+        "p10": 1.0,
+        "p90": 7.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 2.0,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 2.0,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 4.0,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.006666666666666667,
+        "wilson_95": [
+          0.0025955012515148645,
+          0.017014710415336507
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 4.0,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.01,
+      "months_to_detect": {
+        "median": 5.5,
+        "p10": 3.5,
+        "p90": 7.5
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 4.0,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 2.0,
+        "p10": 1.0,
+        "p90": 4.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "blur",
+      "size": 4.0,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 0.7,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 0.7,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 0.7,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 0.7,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 0.005,
+      "months_to_detect": {
+        "median": 8.0,
+        "p10": 8.0,
+        "p90": 8.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.3,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.3,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.3,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.3,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.005,
+        "wilson_95": [
+          0.001701877658278013,
+          0.014596206345285693
+        ]
+      },
+      "share_detected": 0.94,
+      "months_to_detect": {
+        "median": 2.0,
+        "p10": 1.0,
+        "p90": 6.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.6,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.6,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 0.005,
+      "months_to_detect": {
+        "median": 9.0,
+        "p10": 9.0,
+        "p90": 9.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.6,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 2.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "brightness",
+      "size": 1.6,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 50,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 50,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 50,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 0.97,
+      "months_to_detect": {
+        "median": 2.0,
+        "p10": 1.0,
+        "p90": 5.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 50,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.005,
+        "wilson_95": [
+          0.001701877658278013,
+          0.014596206345285693
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 25,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 25,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.465,
+      "months_to_detect": {
+        "median": 4.0,
+        "p10": 1.0,
+        "p90": 8.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 25,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 25,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 10,
+      "share": 0.1,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 0.005,
+      "months_to_detect": {
+        "median": 2.0,
+        "p10": 2.0,
+        "p90": 2.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 10,
+      "share": 0.25,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 2.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 10,
+      "share": 0.5,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "jpeg",
+      "size": 10,
+      "share": 1.0,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "share_detected": 1.0,
+      "months_to_detect": {
+        "median": 1.0,
+        "p10": 1.0,
+        "p90": 1.0
+      },
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "age_mix",
+      "size": 0.5,
+      "share": null,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0016666666666666668,
+        "wilson_95": [
+          0.0002942682008495647,
+          0.009379560476138811
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "age_mix",
+      "size": 0.75,
+      "share": null,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.0033333333333333335,
+        "wilson_95": [
+          0.0009145966868046472,
+          0.012071359653471395
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    },
+    {
+      "shift": "age_mix",
+      "size": 0.9,
+      "share": null,
+      "repeats": 200,
+      "unshifted_month_alert_rate": {
+        "months": 600,
+        "rate": 0.0,
+        "wilson_95": [
+          4.336808689942018e-19,
+          0.00636170101370071
+        ]
+      },
+      "unshifted_month_warning_rate": {
+        "months": 600,
+        "rate": 0.005,
+        "wilson_95": [
+          0.001701877658278013,
+          0.014596206345285693
+        ]
+      },
+      "share_detected": 0.0,
+      "months_to_detect": null,
+      "paired_control_months_4_to_12_alert_rate": {
+        "months": 1800,
+        "rate": 0.0,
+        "wilson_95": [
+          2.168404344971009e-19,
+          0.002129598918967953
+        ]
+      },
+      "paired_control_share_alerting_by_month_12": 0.0,
+      "any_month_with_replacement": false
+    }
+  ],
+  "post_replay_rule_false_alarms": {
+    "months": 2400,
+    "rate": 0.02625,
+    "wilson_95": [
+      0.020571175292050832,
+      0.033442977074051264
+    ],
+    "by_signal": {
+      "ood": 0.0,
+      "embedding": 0.0,
+      "prediction_mix": 0.017916666666666668,
+      "confidence": 0.008333333333333333
+    }
+  },
+  "post_replay_parts": [
+    {
+      "first": 0,
+      "last": 600,
+      "seconds": 6315
+    },
+    {
+      "first": 600,
+      "last": 1200,
+      "seconds": 3618
+    },
+    {
+      "first": 1200,
+      "last": 1800,
+      "seconds": 3571
+    },
+    {
+      "first": 1800,
+      "last": 2400,
+      "seconds": 4719
+    }
+  ]
+}

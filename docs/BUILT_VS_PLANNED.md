@@ -120,6 +120,14 @@ Known limits:
   231655495601542): months 2 to 10 quarantined 1 to 9 of 300 images each, all near-duplicates,
   no spike (`results/phase3/rehearsal/month_02.json` to `month_10.json`).
 
+### Backlog item 15: detector quality on staged shifts (run 2026-12-20)
+
+- `scripts/detector_quality.py` and `detector-quality.yml` score staged (synthetic) blur,
+  brightness, JPEG and age-mix shifts with the shipped bundle on a GitHub runner and simulate
+  200 12-month sequences per cell under the monthly job's rule. Spec committed first (#75); run
+  50573124682 on code 11c0f9e; results in `results/phase3/detector_quality/results.json`, the
+  table in the README. Staged only: no real drift is in these numbers.
+
 ### Research Phase A: OMOP tables (built 2026-10-21)
 
 - `config/omop_concepts.csv`: 107 source values mapped to 67 OMOP concepts, each checked
@@ -421,9 +429,7 @@ Built and checked by tests in CI; what each item does is in `docs/BACKLOG.md` (i
 
 ## Not started
 
-- Phase 3's remaining items: CPU batch drift and the diagnosis_confirm_type ingest. (Staged
-  shifts for detector quality are built but not run: backlog item 15 in `docs/BACKLOG.md`,
-  waiting on owner step S17.)
+- Phase 3's remaining items: CPU batch drift and the diagnosis_confirm_type ingest.
 - Phase 4's runs: the Gemini eval and an LLM-written report (built, not run; owner steps S18
   and S19). Phase 5 is built except the optional demo recording.
 - Closed without being built (owner, 2026-11-03): the Gram backup detector (dropped: a CPU
