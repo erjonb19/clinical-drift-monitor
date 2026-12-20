@@ -19,8 +19,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 BUNDLE_DIR=/
 # (CVE-2026-124851, HIGH): both stamps are that package's first imports on snapshot.debian.org.
 # debian-security raised 2026-12-05 for openssl and libssl3t64 3.5.10-1~deb13u1 (CVE-2026-107494,
 # HIGH; CVE-2026-124709): that version's first import there (it is not in the debian archive).
+# debian-security raised 2026-12-20 for glibc 2.41-12+deb13u6 (libc-bin, CVE-2026-136270, HIGH;
+# first import there 20261208T173612Z) and shadow 1:4.17.5-0+deb13u1 (login.defs,
+# CVE-2026-150246, HIGH; first import 20261215T210359Z, not in the debian archive): the later stamp.
 ARG DEBIAN_SNAPSHOT=20261127T203736Z
-ARG DEBIAN_SECURITY_SNAPSHOT=20261204T051318Z
+ARG DEBIAN_SECURITY_SNAPSHOT=20261215T210359Z
 RUN sed -i \
       -e "s|^URIs: http://deb.debian.org/debian-security$|URIs: https://snapshot.debian.org/archive/debian-security/${DEBIAN_SECURITY_SNAPSHOT}|" \
       -e "s|^URIs: http://deb.debian.org/debian$|URIs: https://snapshot.debian.org/archive/debian/${DEBIAN_SNAPSHOT}|" \

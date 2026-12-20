@@ -1344,6 +1344,12 @@ change only the owner can make (repository settings, accounts, consoles).
       version's first import, 20261204T051318Z (snapshot.debian.org `srcfiles?fileinfo=1`); it
       is only in `debian-security`, so `debian` and the base digest are unchanged. The PR's own
       Trivy run is the check. `.trivyignore` stays empty.
+    - **2026-12-20:** Trivy failed again (seen on PR #197, a job-file change), 4 fixable HIGH:
+      `libc-bin` 2.41-12+deb13u5 (CVE-2026-136270, fixed in glibc 2.41-12+deb13u6) and
+      `login.defs` 1:4.17.4-2+deb13u1 (CVE-2026-150246, fixed in shadow 1:4.17.5-0+deb13u1).
+      `debian-security` is raised to 20261215T210359Z, shadow's first import there (glibc's is
+      20261208T173612Z); `debian` and the base digest are unchanged. The PR's own Trivy run is
+      the check. `.trivyignore` stays empty.
 40. [x] **`.gitignore` covers Section 3.1's secret and state files.**
     - **Done when:** `git check-ignore` matches `.env.local`, `x.pem`, `x.key`, `x.p12`,
       `secrets/a` and `.databrickscfg`, checked by a test.
