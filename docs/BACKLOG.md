@@ -426,8 +426,9 @@ gets a **Blocked:** line with the reason.
        run the backfill. Commands are in the daily report's "Waiting on the owner".
      - **2026-12-19 (owner):** the current notebook was staged for the real job at 11c0f9e
        (`stage_research_job.py monthly_drift ...`, no `--workspace-name`, so it replaced the
-       notebook job 524433148303929 runs). `databricks/monthly_drift_job.json` is now pinned to
-       the staged wheel and files (`config/slo.json` included); until it is redeployed the job
+       notebook job 524433148303929 runs). `databricks/monthly_drift_job.json` now pins both the
+       environment's installed wheel and the `wheel` parameter to the staging, with the staged
+       files (`config/slo.json` included); a test checks the two agree. Until it is redeployed the job
        would pass the 44451c6 wheel to the new notebook and fail on import. Still open: the
        redeploy, one scheduled run checking the targets, and the backfill.
 

@@ -15,7 +15,7 @@
       "spec": {
         "environment_version": "4",
         "dependencies": [
-          "/Volumes/workspace/cdm/raw/deploy/44451c6/cdm-0.1.0-py3-none-any.whl",
+          "/Volumes/workspace/cdm/raw/deploy/11c0f9e/cdm-0.1.0-py3-none-any.whl",
           "torch==2.14.0",
           "torchvision==0.29.0"
         ]

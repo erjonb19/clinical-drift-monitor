@@ -343,3 +343,27 @@ def test_the_rehearsal_stages_every_file_the_notebook_reads_and_differs_only_whe
     assert set(params) - set(real_params) <= {"tables"}
     for key in set(real_params) - named:
         assert params[key] == real_params[key], key
+
+
+def test_each_job_installs_the_wheel_its_notebooks_check() -> None:
+    """The notebook only hashes the ``wheel`` it is given; the environment installs the package.
+    A job pinned to new code in its parameters but an old wheel in its environment runs the new
+    notebook against the old package (caught in review of #197). Environments that list no
+    wheel are left to the notebook."""
+    checked = 0
+    for path in sorted((REPO / "databricks").glob("*_job.json")):
+        job = json.loads(path.read_text("utf-8"))
+        installed = {
+            env["environment_key"]: [
+                d for d in env["spec"].get("dependencies", []) if d.endswith(".whl")
+            ]
+            for env in job.get("environments", [])
+        }
+        for task in job["tasks"]:
+            wheel = task.get("notebook_task", {}).get("base_parameters", {}).get("wheel")
+            listed = installed.get(task.get("environment_key"), [])
+            if not wheel or not listed or "STAGE_FIRST" in wheel or "{{" in wheel:
+                continue
+            assert listed == [wheel], (path.name, task["task_key"], listed, wheel)
+            checked += 1
+    assert checked, "no job was checked"
