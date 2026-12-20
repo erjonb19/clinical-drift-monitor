@@ -10,9 +10,6 @@ Blocked items and decisions waiting on the owner, newest first. Each has a recom
 - **S15 (2026-12-04): did the rehearsal's failure email arrive, how many (the task ran three
   times; the incident is in #176), and what was the subject line?** Items 4 and 5 need the alert to
   reach you. Recommendation: check the inbox for 4 December around 05:25 to 05:34 UTC.
-- **Item 15 (2026-12-04): start the split detector-quality run (#177)?** About 3.3 hours of
-  free GitHub-hosted runners by the timing run's estimate. Recommendation: yes, once #177 is
-  merged.
 
 - **Phase F (2026-12-04): does governed-clinical-agent's plan note the cohort contract?** You
   reviewed `docs/cohort_contract.md` on 2026-12-04; PLAN.md's Done when also needs that line in
@@ -24,6 +21,7 @@ dropped and int8 kept for later; item 8, the Gemini-written report counts.
 
 | Date | Item | What changed | How to check |
 | --- | --- | --- | --- |
+| 2026-12-20 | 15 | Detector quality on staged shifts (GitHub Actions run 50573124682): 39 shift cells and a no-shift control, 200 sequences each; 0 alerts in 25,800 unshifted months; full-strength blur, JPEG and brightness x1.6 found in the first shifted month in at least 90% of sequences; 10% shares and the age mix almost never or never | Read the README's "Detector quality on staged shifts" table; open `results/phase3/detector_quality/results.json`; `pytest tests/test_detector_quality.py` |
 | 2026-12-04 | 52 | Briefing facts for six beats, with file pointers, and ten explain-it questions | Read `docs/briefing_facts.md`; open each pointer |
 | 2026-12-04 | 51 | Brief for the owner's hand-written incremental load; every table listed with its key and a blank grain line | Read `docs/briefs/incremental_load.md` |
 | 2026-12-04 | 50 | Eval report from committed runs only; the Gemini eval (S18) and detector quality (item 15) read pending | Read `docs/EVAL_REPORT.md`; follow each link |

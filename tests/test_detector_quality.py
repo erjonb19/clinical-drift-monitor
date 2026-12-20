@@ -7,6 +7,7 @@ they produce is made up and never reported.
 from __future__ import annotations
 
 import csv
+import hashlib
 import importlib.util
 import json
 from pathlib import Path
@@ -198,3 +199,29 @@ def test_combining_refuses_a_missing_or_overlapping_part() -> None:
             dq.combine_post_replay(parts, 36)
     with pytest.raises(ValueError):
         dq.post_replay_counts(np.random.default_rng(0), {}, {"ood": np.zeros(400)}, 7, 36, 30, 40)
+
+
+def test_the_committed_results_match_the_spec_and_are_labelled_staged() -> None:
+    """Item 15's committed run (GitHub Actions 50573124682): it ran the committed spec, every
+    planned cell is there, it says staged, and the README's two numbers agree with it."""
+    path = REPO / "results/phase3/detector_quality/results.json"
+    result = json.loads(path.read_text("utf-8"))
+    spec_path = REPO / "results/phase3/detector_quality/spec.json"
+    assert result["spec_sha256"] == hashlib.sha256(spec_path.read_bytes()).hexdigest()
+    assert result["staged"].startswith("every shift is staged")
+    spec = json.loads(spec_path.read_text("utf-8"))
+    image_cells = sum(
+        len(spec["shifts"][s]["sizes"]) * len(spec["share_shifted"])
+        for s in ("blur", "brightness", "jpeg")
+    )
+    cells = result["cells"]
+    assert len(cells) == 1 + image_cells + len(spec["shifts"]["age_mix"]["sizes"])
+    assert {c["repeats"] for c in cells} == {200}  # the spec's repeats per cell
+    months = sum(c["unshifted_month_alert_rate"]["months"] for c in cells)
+    alerts = sum(
+        round(c["unshifted_month_alert_rate"]["rate"] * c["unshifted_month_alert_rate"]["months"])
+        for c in cells
+    )
+    readme = (REPO / "README.md").read_text("utf-8")
+    assert f"{alerts} alerts in {months:,} unshifted months" in readme
+    assert "50573124682" in readme
