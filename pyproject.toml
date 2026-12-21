@@ -11,7 +11,7 @@ requires-python = ">=3.11"
 # does not install a deep learning stack just to decode images.
 dependencies = [
     "numpy>=1.26",
-    "pandas>=2.2",
+    "pandas>=3.1.2",
     "pillow>=10.0",
     "scikit-learn>=1.5",
 ]
@@ -36,7 +36,7 @@ cohort = [
 ]
 # The public cohort demo (app/cohort_demo.py). Not in CI: its logic is tested via cdm.demo.
 demo = [
-    "streamlit>=1.40",
+    "streamlit>=1.68.0",
 ]
 # BiomedCLIP for research Phase B (cdm.vlm), on the Databricks GPU job and locally. Not in CI.
 # transformers 5.10.1 (2026-11-13; 5.10.0 was yanked) is the first release that fixes all five
@@ -61,15 +61,15 @@ api = [
     "fastapi==0.138.2",
     "uvicorn==0.49.0",
     "python-multipart==0.0.34",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
 ]
 # Logging committed results files to Databricks MLflow (scripts/log_evidence.py). Not in CI.
 evidence = [
-    "mlflow-skinny>=2.16",
+    "mlflow-skinny>=3.18.1",
 ]
 dev = [
     "pytest>=8.0",
-    "ruff>=0.17.6",
+    "ruff>=0.17.7",
     "mypy>=1.11",
     "pandas-stubs",
     "types-PyYAML",
