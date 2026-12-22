@@ -48,7 +48,7 @@ demo = [
 # Bumped to 5.10.4 by Dependabot (#169, 2026-12-03); the offline check was not rerun on 5.10.4.
 vlm = [
     "open_clip_torch==3.3.0",
-    "transformers==5.10.4",
+    "transformers==5.25.0",
 ]
 # Phase 3 serving (cdm.serve_onnx): ONNX export and ONNX Runtime on CPU. In CI.
 serve = [
